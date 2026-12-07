@@ -989,7 +989,8 @@ BLOG_INFO = {
  'gg': dict(route='blog', brand='GreenGroup', h1='Blog de GreenGroup', strip_h='Noticias de servicios auxiliares.',
             lede='Cada lunes, una noticia sobre servicios auxiliares, controladores de acceso y el día a día del sector.'),
  'gs': dict(route='segblog', brand='Green Seguridad', h1='Blog de Green Seguridad', strip_h='Noticias de seguridad privada.',
-            lede='Cada lunes, una noticia sobre seguridad privada y el trabajo de los vigilantes de seguridad.'),
+            lede='Cada lunes, una noticia sobre seguridad privada y el trabajo de los vigilantes de seguridad.',
+            head=('gs-tres', 'alt_segblog', 'Vigilantes de Green Seguridad', 'center 30%')),
 }
 def bcard(b, cls='blog-card'):
     k = b['id']
@@ -1002,7 +1003,7 @@ def bcard(b, cls='blog-card'):
 def blog_index(part):
     i = BLOG_INFO[part]; r = i['route']
     crumb = crumbs(([('#/seguridad', 'gs_bc', 'Seguridad privada')] if part == 'gs' else []) + [(None, 'nav_blog', 'Blog')])
-    v = main(r, 'Blog', page_head(r, None, crumb, r + '_h1', i['h1'], i['lede'], i['lede']) + f"""
+    v = main(r, 'Blog', page_head(r, i.get('head'), crumb, r + '_h1', i['h1'], i['lede'], i['lede']) + f"""
 <section class="section section-paper blog-index">
 <div class="container">
 <div class="blog-grid">
