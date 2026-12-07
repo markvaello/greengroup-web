@@ -1,0 +1,4 @@
+# Netlify publica la carpeta deploy/ tal cual (la web ya va construida con construir.sh)
+[build]
+  publish = "deploy"
+  command = ""
