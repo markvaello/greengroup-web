@@ -1,0 +1,426 @@
+/* ==========================================================================
+   PHONES ONLY — inner pages (everything except Inicio, header and menu)
+   Keep the desktop arrangement (columns side by side, compact headers,
+   CTA bands) scaled down to a vertical phone, in the same visual language
+   as the Inicio phone layout.
+   ========================================================================== */
+@media (max-width:640px){
+
+/* ---------- Shared type & spacing ---------- */
+.route-view:not(#view-home) .section{padding-top:36px;padding-bottom:36px}
+.route-view:not(#view-home) .section-tight{padding-top:28px;padding-bottom:28px}
+.route-view:not(#view-home) .h-1{font-size:26px !important;line-height:1.1}
+.route-view:not(#view-home) .h-2{font-size:21px !important;line-height:1.12}
+.route-view:not(#view-home) .lede{font-size:12.8px !important;line-height:1.5}
+.route-view:not(#view-home) p{font-size:12.5px;line-height:1.5}
+.route-view:not(#view-home) .eyebrow{font-size:9.5px;letter-spacing:.12em}
+.route-view:not(#view-home) [style*="margin-bottom:56px"]{margin-bottom:18px !important}
+.route-view:not(#view-home) [style*="margin-bottom:36px"]{margin-bottom:14px !important}
+.route-view:not(#view-home) [style*="margin-bottom:64px"],.route-view:not(#view-home) [style*="margin-bottom:48px"],.route-view:not(#view-home) [style*="margin-bottom:40px"]{margin-bottom:18px !important}
+.route-view:not(#view-home) .lede[style*="margin-top:20px"],
+.route-view:not(#view-home) .lede[style*="margin-top:16px"],
+.route-view:not(#view-home) .lede[style*="margin-top:18px"]{margin-top:8px !important}
+.route-view:not(#view-home) [style*="margin-top:24px"]{margin-top:12px !important}
+
+/* Buttons & tags & check lists */
+.route-view:not(#view-home) .btn{padding:9px 13px;font-size:9.5px;letter-spacing:.07em;min-height:0;white-space:nowrap}
+.route-view:not(#view-home) .btn-line{padding:6px 0;font-size:9.5px}
+.route-view:not(#view-home) .tag-list{gap:5px}
+.route-view:not(#view-home) .tag{font-size:9px;padding:5px 8px;letter-spacing:.05em}
+.route-view:not(#view-home) .check-list{gap:6px}
+.route-view:not(#view-home) .check-list li{font-size:11.5px;line-height:1.35;gap:8px}
+.route-view:not(#view-home) .check-list li::before{width:9px;transform:translateY(-3px)}
+
+/* ---------- Page header (compact banner like desktop) ---------- */
+.route-view:not(#view-home) > .page-head{padding:40px 0 28px;min-height:0}
+.route-view:not(#view-home) > .page-head .breadcrumb{font-size:9.5px;margin-bottom:8px;gap:6px}
+.route-view:not(#view-home) > .page-head h1{font-size:27px !important;line-height:1.08;margin-top:6px !important}
+.route-view:not(#view-home) > .page-head .lede{font-size:12.5px !important;margin-top:8px;max-width:92%}
+.route-view:not(#view-home) > .page-head .sp-head-badge,
+.route-view:not(#view-home) > .page-head .eyebrow{margin-top:10px}
+
+/* ---------- Text | checks | photo blocks → text + photo side by side, checks below in 2 columns ---------- */
+.route-view:not(#view-home) .ctrl-feature-grid,
+.route-view:not(#view-home) .consj-feature-grid{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:14px 16px;align-items:start}
+.route-view:not(#view-home) .ctrl-feature-grid > div:first-child,
+.route-view:not(#view-home) .consj-feature-grid > div:first-child{grid-column:1;grid-row:1}
+.route-view:not(#view-home) .ctrl-feature-grid > div:nth-child(2),
+.route-view:not(#view-home) .consj-feature-grid > div:nth-child(2){grid-column:1 / -1;grid-row:2}
+.route-view:not(#view-home) .ctrl-feature-grid > .ctrl-img-col,
+.route-view:not(#view-home) .consj-feature-grid > .consj-img-col{display:block;grid-column:2;grid-row:1;max-width:none;width:100%}
+.route-view:not(#view-home) .ctrl-side-photo,
+.route-view:not(#view-home) .consj-side-photo{margin:0;aspect-ratio:4/5;border-radius:8px}
+.route-view:not(#view-home) .ctrl-feature-grid .check-list,
+.route-view:not(#view-home) .consj-feature-grid .check-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding-top:12px;border-top:1px solid rgba(var(--acc-bright-rgb),.22)}
+.route-view:not(#view-home) .ctrl-feature-grid .lede,
+.route-view:not(#view-home) .consj-feature-grid .lede{font-size:12px !important}
+
+/* Servicios summary blocks */
+#view-servicios .svc-sum .card-head{gap:8px;align-items:baseline}
+#view-servicios .svc-sum .card-head .service-card-num{font-size:12px}
+#view-servicios .svc-sum-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+#view-servicios .svc-sum .ctrl-side-photo{aspect-ratio:3/4}
+#view-servicios > .svc-sum{padding-top:22px !important;padding-bottom:22px !important}
+#view-servicios .svc-sum-note{font-size:9.5px;letter-spacing:.08em;margin-top:6px;line-height:1.35}
+
+/* ---------- Step / process grids ---------- */
+.route-view:not(#view-home) .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.route-view:not(#view-home) .sp-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.route-view:not(#view-home) .timeline-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.route-view:not(#view-home) .process-step{padding-top:10px}
+.route-view:not(#view-home) .process-step .step-num{font-size:12px !important;margin-bottom:6px}
+.route-view:not(#view-home) .process-step h3{font-size:13.5px;margin-bottom:5px;line-height:1.2}
+.route-view:not(#view-home) .process-step p{font-size:11px;line-height:1.45}
+
+/* ---------- Controladores: sectors ---------- */
+#view-controladores .head-right{margin-left:auto;text-align:right}
+.route-view:not(#view-home) .sector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.route-view:not(#view-home) .sector-tile{padding:14px 4px;font-size:9.5px;letter-spacing:.06em;min-height:0}
+.route-view:not(#view-home) .sector-tile span{font-size:9.5px}
+.route-view:not(#view-home) .sector-tile:last-child:nth-child(3n+1){grid-column:1 / -1}
+.route-view:not(#view-home) .sector-tile:last-child:nth-child(3n+2){grid-column:span 2}
+
+/* ---------- Eventos ---------- */
+.route-view:not(#view-home) .photo-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.route-view:not(#view-home) .photo-gallery figure{gap:6px}
+.route-view:not(#view-home) .photo-gallery figcaption{font-size:8.5px;letter-spacing:.06em}
+.route-view:not(#view-home) .phase-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.route-view:not(#view-home) .phase-card{padding:12px 9px}
+.route-view:not(#view-home) .phase-tag{font-size:8px;letter-spacing:.06em;margin-bottom:6px}
+.route-view:not(#view-home) .phase-card h3{font-size:12.5px;line-height:1.2;margin-bottom:6px}
+.route-view:not(#view-home) .phase-card p{font-size:10.5px !important;line-height:1.45}
+.route-view:not(#view-home) .phase-card h3[style]{margin-bottom:6px !important}
+
+/* ---------- Aparcacoches / Nosotros two-card grids ---------- */
+.route-view:not(#view-home) .about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.route-view:not(#view-home) .about-block{padding:14px 11px}
+.route-view:not(#view-home) .about-block h3{font-size:13.5px;line-height:1.2;margin-bottom:6px;margin-top:6px !important}
+.route-view:not(#view-home) .about-block p:not(.eyebrow){font-size:11px;line-height:1.45}
+.route-view:not(#view-home) .about-block-photo{margin-top:10px;border-radius:6px}
+#view-nosotros .about-block .std-head{gap:7px;margin-bottom:6px;align-items:flex-start}
+#view-nosotros .about-block .std-ico{width:22px;height:22px;flex:0 0 22px}
+#view-nosotros .about-block .std-head h3{margin-top:2px !important}
+.route-view:not(#view-home) .ap-suit-section{padding-top:30px;padding-bottom:30px}
+.route-view:not(#view-home) .ap-suit-grid{grid-template-columns:minmax(0,1fr) 36%;gap:16px}
+.route-view:not(#view-home) .ap-suit-photo{display:block;width:100%;border-radius:8px}
+
+/* ---------- Vigilantes badge ---------- */
+
+/* ---------- Seguridad Privada ---------- */
+#view-seguridad .sp-partner-sec{padding-top:24px;padding-bottom:0}
+#view-seguridad .sp-partner{padding:14px 14px 15px !important}
+#view-seguridad .sp-partner .h-2{font-size:17px !important}
+#view-seguridad .sp-partner .lede{font-size:11px !important;margin-top:6px !important}
+#view-seguridad .sp-intro{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#view-seguridad .sp-photo{margin-top:12px;border-radius:8px}
+#view-seguridad .sp-offer{height:auto}
+#view-seguridad .sp-offer-title{font-size:14px;margin-bottom:10px}
+#view-seguridad .sp-feats{gap:10px;justify-content:flex-start}
+#view-seguridad .sp-feat{grid-template-columns:24px 1fr;gap:7px}
+#view-seguridad .sp-feat .sp-ico{width:14px;height:14px;padding:4px;border-radius:6px}
+#view-seguridad .sp-feat h4{font-size:11px;margin:1px 0 2px}
+#view-seguridad .sp-feat p{font-size:10.5px;line-height:1.4}
+#view-seguridad .sp-sectors{grid-template-columns:repeat(3,minmax(0,1fr))}
+#view-seguridad .sp-sector{padding:12px 9px}
+#view-seguridad .sp-sector .sp-ico{width:20px;height:20px;margin-bottom:6px}
+#view-seguridad .sp-sector h3{font-size:11px;line-height:1.25;margin-bottom:4px}
+#view-seguridad .sp-sector p{font-size:10px;line-height:1.4}
+
+/* ---------- Contacto ---------- */
+#view-contacto .cg-section{padding-top:28px;padding-bottom:28px}
+#view-contacto .contact-info{padding:18px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+#view-contacto .contact-info > div:first-child,#view-contacto .contact-info > .contact-line:nth-of-type(4),#view-contacto .contact-info > .direct-contact{grid-column:1 / -1}
+#view-contacto .contact-info .h-3{font-size:17px}
+#view-contacto .contact-line{gap:3px}
+#view-contacto .contact-line b{font-size:9px}
+#view-contacto .contact-line a,#view-contacto .contact-line span{font-size:15px}
+#view-contacto .direct-contact{display:flex !important;flex-direction:row !important;gap:8px;padding-top:12px !important;margin-top:0 !important}
+#view-contacto .direct-contact .btn{flex:1 1 0;padding:9px 6px}
+#view-contacto .contact-form-wrap{padding:18px 16px}
+#view-contacto .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px}
+#view-contacto .form-grid .field.full{grid-column:1 / -1}
+#view-contacto .field{gap:5px}
+#view-contacto .field label{font-size:9.5px}
+#view-contacto .field input,#view-contacto .field select,#view-contacto .field textarea{font-size:12px;padding:9px 10px}
+#view-contacto .field textarea{min-height:84px}
+#view-contacto .check-row label{font-size:11.5px}
+#view-contacto .faq-wrap{gap:14px}
+#view-contacto .faq-item summary{font-size:13.5px;padding:12px 2px;gap:12px}
+#view-contacto .faq-a{padding-bottom:12px}
+#view-contacto .faq-a p{font-size:12px}
+
+/* ---------- Legal ---------- */
+#view-legal .legal-body h2{font-size:18px;margin-top:26px;margin-bottom:8px}
+#view-legal .legal-body h3{font-size:10.5px;margin:16px 0 6px}
+#view-legal .legal-body p,#view-legal .legal-body li{font-size:12px;line-height:1.55}
+#view-legal .legal-body p{margin-bottom:9px}
+
+/* ---------- Closing CTA bands (same as Inicio) ---------- */
+.route-view:not(#view-home) > .cta-band{padding-top:26px;padding-bottom:30px}
+.route-view:not(#view-home) > .cta-band .cta-inner{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.route-view:not(#view-home) > .cta-band .eyebrow{margin-bottom:6px}
+.route-view:not(#view-home) > .cta-band h2{font-size:26px !important;margin-top:0 !important;max-width:none}
+.route-view:not(#view-home) > .cta-band .lede{max-width:78% !important;margin-top:6px !important}
+.route-view:not(#view-home) > .cta-band .cta-actions{display:flex;flex-direction:row;gap:10px;width:auto}
+.route-view:not(#view-home) > .cta-band .cta-actions .btn{flex:0 0 auto;width:auto}
+.route-view:not(#view-home) > .cta-band .cta-actions .btn-brass{background:rgba(var(--acc-rgb),.82);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+}
+
+/* Phones: Contacto 3D gallery — the whole desktop ring scaled down proportionally so it fits the screen */
+@media (max-width:640px){
+#view-contacto .cg-stage{height:390px;zoom:.285}
+#view-contacto .cg-item{width:260px;height:340px;margin:-170px 0 0 -130px}
+#view-contacto .cg-item figcaption{padding:60px 18px 18px}
+#view-contacto .cg-item .cg-title{font-size:30px;line-height:1.1}
+#view-contacto .cg-item .cg-sub{font-size:22px;margin-top:6px;letter-spacing:.06em}
+#view-contacto .cg-section{padding-bottom:22px}
+}
+/* Phones: Contacto — no empty band between the gallery and the contact box */
+@media (max-width:640px){
+#view-contacto .cg-section{padding-top:24px !important;padding-bottom:0 !important}
+#view-contacto > section:nth-of-type(2){padding-top:14px !important}
+}
+@media (max-width:640px){#view-contacto .contact-info > div:first-child{text-align:center}#view-contacto .contact-info .h-3{text-wrap:balance}}
+@media (max-width:640px){#view-contacto .contact-form-wrap > h2{text-align:center}}
+@media (max-width:640px){#view-contacto > .page-head .lede{text-wrap:balance;max-width:none}}
+/* Phones: Nosotros — short texts, symmetric 2×2: Filosofía | Equipo, Compromiso | Forma de trabajar */
+@media (max-width:640px){
+#view-nosotros .about-grid > .about-block:nth-child(1){order:1}
+#view-nosotros .about-grid > .about-block:nth-child(4){order:2}
+#view-nosotros .about-grid > .about-block:nth-child(2){order:3}
+#view-nosotros .about-grid > .about-block:nth-child(3){order:4}
+#view-nosotros .about-grid > :not(.about-block){order:5}
+#view-nosotros .about-block .std-head{min-height:34px;align-items:center}
+#view-nosotros .about-block > p.only-mobile{font-size:11.5px;line-height:1.45;margin:0}
+}
+/* Phones: Contacto gallery a bit taller (cards keep their width, so the ring still fits) */
+@media (max-width:640px){
+#view-contacto .cg-stage{height:480px}
+#view-contacto .cg-item{height:430px;margin-top:-215px}
+}
+/* Phones: Contacto gallery edge to edge (no side margins) */
+@media (max-width:640px){#view-contacto .cg-stage{zoom:.318}}
+
+/* Phones: Contacto gallery photos wider, same proportion as desktop (260×340); a slightly deeper perspective lets the whole ring still fit edge to edge */
+@media (max-width:640px){
+#view-contacto .cg-item{width:260px;height:340px;margin:-170px 0 0 -130px}
+#view-contacto .cg-stage{perspective:1000px;height:400px;zoom:.384}
+}
+/* Phones: Eventos "Antes, durante y después" — each card lights up in accent with a slight zoom, left to right every 3 s */
+@media (max-width:640px){
+#view-eventos .phase-grid{overflow:visible}
+#view-eventos .phase-card{position:relative;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background-color .5s var(--ease)}
+#view-eventos .phase-card h3,#view-eventos .phase-card .phase-tag,#view-eventos .phase-card p{transition:color .5s var(--ease),text-shadow .5s var(--ease)}
+#view-eventos .phase-card.is-hot{z-index:2;transform:scale(1.05);box-shadow:0 0 0 1px rgba(var(--acc-bright-rgb),.75),0 0 22px rgba(var(--acc-bright-rgb),.35);background-image:radial-gradient(circle at 50% 0%,rgba(var(--acc-bright-rgb),.22),transparent 70%)}
+#view-eventos .phase-card.is-hot h3{color:var(--brass-bright);text-shadow:0 0 14px rgba(var(--acc-bright-rgb),.45)}
+#view-eventos .phase-card.is-hot .phase-tag{color:var(--brass-bright)}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#view-eventos .phase-card.is-hot{transform:none}}
+/* Phones: Eventos closing band without the small "Su evento, en buenas manos" label */
+@media (max-width:640px){#view-eventos > .cta-band .eyebrow{display:none}}
+/* Phones: Aparcacoches "Cada llegada…" — icons, short texts and an automatic accent highlight, one step after another */
+@media (max-width:640px){
+#view-aparcacoches .timeline-grid .process-step{position:relative;padding:10px 6px 8px;border-radius:6px;transform-origin:center top;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),background-color .5s var(--ease)}
+#view-aparcacoches .step-ico{width:24px;height:24px;color:var(--brass-bright);margin-bottom:6px;transition:filter .5s var(--ease),transform .5s var(--ease)}
+#view-aparcacoches .step-ico svg{width:100%;height:100%;display:block}
+#view-aparcacoches .process-step h3,#view-aparcacoches .process-step > p{transition:color .5s var(--ease),text-shadow .5s var(--ease)}
+#view-aparcacoches .process-step.is-hot{z-index:2;transform:scale(1.05);background:radial-gradient(circle at 30% 0%,rgba(var(--acc-bright-rgb),.2),transparent 75%);box-shadow:0 0 0 1px rgba(var(--acc-bright-rgb),.6),0 0 20px rgba(var(--acc-bright-rgb),.25)}
+#view-aparcacoches .process-step.is-hot .step-ico{filter:drop-shadow(0 0 6px rgba(var(--acc-bright-rgb),.6));transform:scale(1.1)}
+#view-aparcacoches .process-step.is-hot h3{color:var(--brass-bright);text-shadow:0 0 14px rgba(var(--acc-bright-rgb),.4)}
+#view-aparcacoches .process-step.is-hot > p{color:rgba(255,255,255,.92)}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#view-aparcacoches .process-step.is-hot{transform:none}}
+/* Phones: Seguridad intro — both columns the same height; the four features spread evenly next to text + photo */
+@media (max-width:640px){
+#view-seguridad .sp-intro{align-items:stretch}
+#view-seguridad .sp-offer{display:flex;flex-direction:column;height:100%}
+#view-seguridad .sp-feats{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#view-seguridad .sp-offer-title{font-size:21px !important;line-height:1.12;margin-bottom:12px;font-family:"Poppins",Arial,sans-serif}
+}
+/* Phones: Eventos — "Presentes en todo tipo de eventos" before the list of points */
+@media (max-width:640px){
+#view-eventos .ev-points-orig{display:none !important}
+#view-eventos .ctrl-feature-grid{grid-template-rows:auto}
+#view-eventos .ev-points-sec{padding-top:24px !important;padding-bottom:24px !important}
+#view-eventos .ev-points-sec .check-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px}
+}
+/* Phones: Eventos intro — photo exactly as tall as the text column (top = title, bottom = button) */
+@media (max-width:640px){
+#view-eventos .ctrl-feature-grid{align-items:stretch}
+#view-eventos .ctrl-feature-grid > .ctrl-img-col{align-self:stretch;display:flex !important}
+#view-eventos .ctrl-feature-grid .ctrl-side-photo{aspect-ratio:auto !important;height:100%;width:100%}
+#view-eventos .ctrl-feature-grid > div:first-child > :last-child{margin-bottom:0 !important}
+}
+/* Phones: Seguridad intro — left column tighter, photo taller */
+@media (max-width:640px){
+#view-seguridad .sp-intro > div:first-child .lede{margin-top:4px !important}
+#view-seguridad .sp-intro > div:first-child .h-2{line-height:1.05}
+#view-seguridad .sp-photo{margin-top:10px;aspect-ratio:4/5}
+#view-seguridad .sp-photo img{object-position:center 40%}
+}
+/* Phones: Aparcacoches closing band without the small "Cuide la llegada de sus clientes" label */
+@media (max-width:640px){#view-aparcacoches > .cta-band .eyebrow{display:none}}
+
+/* Phones: closing photo band of every inner page — same look as Inicio:
+   taller sharp photo (slightly dimmed) with soft dark fades top-left (title) and bottom-right (buttons),
+   title only (no eyebrow/subtitle) on top, the two small buttons side by side in the bottom-right corner */
+@media (max-width:640px){
+.route-view:not(#view-home) > .cta-band{min-height:320px;display:flex;flex-direction:column;padding-top:22px !important;padding-bottom:22px !important}
+.route-view:not(#view-home) > .cta-band .cta-inner{flex:1 1 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:10px}
+.route-view:not(#view-home) > .cta-band .eyebrow,.route-view:not(#view-home) > .cta-band .lede{display:none !important}
+.route-view:not(#view-home) > .cta-band h2{font-size:calc(clamp(2.1rem,4.4vw,3.4rem) - 9px) !important;line-height:1.08;margin-top:0 !important;text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
+.route-view:not(#view-home) > .cta-band .cta-actions{justify-self:end;flex-direction:row-reverse;align-items:center;gap:8px;margin-top:10px}
+.route-view:not(#view-home) > .cta-band .cta-actions .btn{padding:7px 10px;font-size:8.5px;letter-spacing:.07em;min-height:0;white-space:nowrap}
+.route-view:not(#view-home) > .cta-band .cta-actions .btn-ghost-dark{background:rgba(var(--ink-rgb),.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);position:relative;isolation:isolate;border-color:rgba(var(--acc-rgb),.28)}
+.route-view:not(#view-home) > .cta-band .cta-actions .btn-ghost-dark::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--cta-a),transparent 0deg,rgba(var(--acc-rgb),.0) 20deg,var(--brass) 70deg,var(--brass-bright) 110deg,var(--brass) 150deg,transparent 200deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:cta-border-spin 3s linear infinite}
+.route-view:not(#view-home) > .cta-band .cta-band-bg{-webkit-mask-image:none;mask-image:none}
+.route-view:not(#view-home) > .cta-band .cta-band-bg img{opacity:1;filter:brightness(.88)}
+.route-view:not(#view-home) > .cta-band .cta-band-bg::after{display:block;background:
+  radial-gradient(ellipse 95% 48% at 0% 0%,rgba(var(--ink-rgb),.72) 0%,rgba(var(--ink-rgb),.42) 45%,rgba(var(--ink-rgb),0) 100%),
+  radial-gradient(ellipse 90% 34% at 100% 100%,rgba(var(--ink-rgb),.72) 0%,rgba(var(--ink-rgb),.42) 45%,rgba(var(--ink-rgb),0) 100%)}
+.route-view:not(#view-home) > .cta-band::before{display:none}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.route-view:not(#view-home) > .cta-band .cta-actions .btn-ghost-dark::before{animation:none;background:var(--brass)}}
+/* Phones: Contacto 3D gallery — taller cards (more vertical) */
+@media (max-width:640px){
+#view-contacto .cg-item{height:470px !important;margin-top:-235px !important}
+#view-contacto .cg-stage{height:530px !important}
+}
+/* Phones: Contacto — the direct-contact box goes after the form */
+@media (max-width:640px){#view-contacto .contact-grid > .contact-info{order:2}}
+/* Phones: Contacto "Llamar ahora" — phone icon before the label */
+@media (max-width:640px){#view-contacto .direct-contact .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#view-contacto .btn .btn-ico{width:14px;height:14px;flex:none;color:var(--brass-bright)}}
+/* Phones: Contacto "Escribir por WhatsApp" — WhatsApp icon in black on the accent button */
+@media (max-width:640px){#view-contacto .btn .btn-ico-wa{fill:var(--ink);color:var(--ink);width:15px;height:15px}}
+/* Phones: Contacto direct-contact box — compact, ordered list: label on the left, number/email on the right, thin lines between */
+@media (max-width:640px){
+#view-contacto .contact-info{row-gap:0 !important}
+#view-contacto .contact-info > div:first-child{margin-bottom:10px}
+#view-contacto .contact-info > .contact-line{grid-column:1 / -1 !important;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(var(--acc-rgb),.22)}
+#view-contacto .contact-info > .contact-line:last-of-type{border-bottom:1px solid rgba(var(--acc-rgb),.22)}
+#view-contacto .contact-line b{font-size:9.5px;white-space:nowrap}
+#view-contacto .contact-line a{font-size:14.5px;white-space:nowrap;text-align:right}
+#view-contacto .direct-contact{margin-top:12px !important;padding-top:0 !important;border-top:0 !important}
+}
+/* Phones: Contacto gallery — caption subtitles 1px smaller on screen (gallery is drawn at 0.384 scale: 22px → 19.4px) */
+@media (max-width:640px){#view-contacto .cg-item .cg-sub{font-size:19.4px}}
+/* Phones: Contacto gallery — wider photos */
+@media (max-width:640px){#view-contacto .cg-item{width:340px !important;margin-left:-170px !important}}
+/* Phones: Contacto form — symmetric: equal field heights, even spacing, centred consent line, full-width button and centred note */
+@media (max-width:640px){
+#view-contacto .form-grid{row-gap:14px !important}
+#view-contacto .form-grid .field input:not([type=checkbox]),#view-contacto .form-grid .field select{height:40px;min-height:40px;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:38px}
+#view-contacto .form-grid .field select{color:var(--ink-text-dim)}
+#view-contacto .form-grid .field label{min-height:0}
+#view-contacto .field-check .check-row{justify-content:center;align-items:center}
+#view-contacto #quote-form > div:last-child{flex-direction:column;align-items:stretch !important;gap:10px !important;margin-top:14px !important}
+#view-contacto #quote-form > div:last-child .btn{width:100%;justify-content:center}
+#view-contacto #quote-form .form-note{text-align:center}
+}
+/* Phones: Contacto form — chosen service in accent with a soft glow pulse */
+@keyframes svc-pick{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--acc-bright-rgb),0)}35%{transform:scale(1.035);box-shadow:0 0 0 3px rgba(var(--acc-bright-rgb),.28),0 0 16px rgba(var(--acc-bright-rgb),.45)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--acc-bright-rgb),0)}}
+@media (max-width:640px){
+#view-contacto #f-servicio{transition:color .35s var(--ease),border-color .35s var(--ease)}
+#view-contacto #f-servicio.is-chosen{color:var(--brass-bright);border-color:var(--brass) !important;font-weight:600}
+#view-contacto #f-servicio.pulse{animation:svc-pick .7s cubic-bezier(.34,1.45,.64,1)}
+#view-contacto #f-servicio option{color:var(--ink-text);font-weight:400}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#view-contacto #f-servicio.pulse{animation:none}}
+/* Phones: Contacto form — while a service is chosen, its accent word gently "breathes" (brighter accent + soft glow, constant) */
+@keyframes svc-breathe{0%,100%{color:var(--brass-bright);text-shadow:0 0 0 rgba(var(--acc-bright-rgb),0);box-shadow:0 0 0 0 rgba(var(--acc-bright-rgb),0)}50%{color:var(--acc-light);text-shadow:0 0 8px rgba(var(--acc-bright-rgb),.65);box-shadow:0 0 10px rgba(var(--acc-bright-rgb),.22)}}
+@media (max-width:640px){
+#view-contacto #f-servicio.is-chosen:not(.pulse){animation:svc-breathe 2.6s ease-in-out infinite}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#view-contacto #f-servicio.is-chosen:not(.pulse){animation:none}}
+/* Phones: Contacto form — no "Su solicitud nos llegará directamente." note under the button */
+@media (max-width:640px){#view-contacto #quote-form .form-note[data-form-mode="direct"]{display:none !important}}
+/* Phones: inner pages — header photo a little taller (more photo below the title) */
+@media (max-width:640px){
+.route-view:not(#view-home):not(#view-legal) > .page-head{padding-bottom:72px}
+}
+/* Phones: inner page headers — no breadcrumb, title higher up, taller photo */
+@media (max-width:640px){
+.route-view:not(#view-home) > .page-head .breadcrumb{display:none !important}
+.route-view:not(#view-home) > .page-head{padding-top:18px}
+.route-view:not(#view-home) > .page-head h1{margin-top:0 !important}
+.route-view:not(#view-home):not(#view-legal) > .page-head{padding-bottom:175px}
+}
+/* Phones: Contacto gallery drawn at the same 0.384 scale with a 3D scale instead of CSS "zoom".
+   Safari/iOS never lets zoomed-down text go under 9 px, which made the captions bigger and broke them;
+   a transform has no such limit, so every browser now shows the gallery identically. */
+@media (max-width:640px){
+#view-contacto .cg-stage{--cg-k:.384;zoom:1 !important;height:calc(530px * .384) !important;perspective:calc(1000px * .384)}
+}
+/* Phones: Aparcacoches "Cada llegada…" — softer edge reflections on the step cards (thinner top light, gentler accent ring and glow) */
+@media (max-width:640px){
+#view-aparcacoches .timeline-grid .process-step{border-top-color:rgba(255,255,255,.08)}
+#view-aparcacoches .process-step.is-hot{box-shadow:0 0 0 1px rgba(var(--acc-bright-rgb),.28),0 0 12px rgba(var(--acc-bright-rgb),.1);background:radial-gradient(circle at 30% 0%,rgba(var(--acc-bright-rgb),.12),transparent 75%)}
+}
+/* Phones: Aparcacoches "Aparcacoches / Chófer" blocks — taller photos (portrait 4:5 instead of 16:10), so the people and cars are cropped much less */
+@media (max-width:640px){#view-aparcacoches .about-block-photo{aspect-ratio:4/5}}
+/* Phones: Aparcacoches "Cada llegada…" — number without the leading 0, beside the title; icon, title and text aligned on one left edge */
+@media (max-width:640px){
+#view-aparcacoches .timeline-grid{counter-reset:apc-step}
+#view-aparcacoches .timeline-grid .process-step{counter-increment:apc-step;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:5px;align-content:start}
+#view-aparcacoches .process-step .step-ico{grid-column:2;grid-row:1}
+#view-aparcacoches .timeline-grid .process-step .step-num{grid-column:1;grid-row:2;font-size:0 !important;margin:0;line-height:1.2;align-self:start}
+#view-aparcacoches .timeline-grid .process-step .step-num::after{content:counter(apc-step);font-size:13.5px;line-height:1.2}
+#view-aparcacoches .process-step h3{grid-column:2;grid-row:2;margin-bottom:4px}
+#view-aparcacoches .process-step > p{grid-column:2;grid-row:3}
+}
+/* Phones: inner page headers (with photo) — title and subtitle more compact: tighter title lines and a smaller gap before the subtitle */
+@media (max-width:640px){
+.route-view:not(#view-home):not(#view-legal) > .page-head h1{line-height:1 !important}
+.route-view:not(#view-home):not(#view-legal) > .page-head .lede{margin-top:3px !important}
+}
+/* Phones: Seguridad "Cómo trabajamos" — step numbers without the leading 0 (1, 2, 3…) */
+@media (max-width:640px){
+#view-seguridad .sp-steps{counter-reset:sp-step}
+#view-seguridad .sp-steps .process-step{counter-increment:sp-step}
+#view-seguridad .sp-steps .process-step .step-num{font-size:0 !important}
+#view-seguridad .sp-steps .process-step .step-num::after{content:counter(sp-step);font-size:12px}
+}
+/* Phones: Aparcacoches steps — the short texts start at the number's left edge */
+@media (max-width:640px){#view-aparcacoches .timeline-grid .process-step > p{grid-column:1 / -1}}
+/* Phones: Contacto form — required fields marked with a accent asterisk after the field title */
+@media (max-width:640px){
+#view-contacto .field label[for="f-nombre"]::after,#view-contacto .field label[for="f-email"]::after,
+#view-contacto .field label[for="f-telefono"]::after,#view-contacto .field label[for="f-servicio"]::after{content:"*";margin-left:2px;color:var(--brass-bright);font-weight:700}
+}
+/* Phones: Controladores "Entornos donde marcamos la diferencia." centred */
+@media (max-width:640px){#view-controladores .head-right{margin-left:auto;margin-right:auto;text-align:center}#view-controladores .head-right .h-1{text-wrap:balance}}
+/* Phones: Controladores sectors without "Establecimientos" (9 tiles, a full 3 × 3 grid) */
+@media (max-width:640px){#view-controladores .sector-grid > .sector-tile:nth-child(9){display:none}#view-controladores .sector-grid > .sector-tile:last-child{grid-column:auto !important}}
+/* Phones: Eventos "Planificar mi evento" — same border as the "Contactar" button of the closing band (dark fill, soft accent edge with a accent light running around it) */
+@media (max-width:640px){
+#view-eventos .btn-spin{background:rgba(var(--ink-rgb),.72);position:relative;isolation:isolate;border-color:rgba(var(--acc-rgb),.28);color:var(--ink-text)}
+#view-eventos .btn-spin::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--cta-a),transparent 0deg,rgba(var(--acc-rgb),.0) 20deg,var(--brass) 70deg,var(--brass-bright) 110deg,var(--brass) 150deg,transparent 200deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:cta-border-spin 3s linear infinite}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#view-eventos .btn-spin::before{animation:none}}
+
+/* Eventos: points list closer to the section above (phone) */
+@media (max-width:640px){#view-eventos > section:has(+ .ev-points-sec){padding-bottom:14px !important}#view-eventos .ev-points-sec{padding-top:8px !important}}
+
+/* Controladores CTA: shorter on phone so the wide photo keeps more of its framing */
+@media (max-width:640px){#view-controladores > .cta-band{min-height:250px !important}#view-controladores > .cta-band .cta-band-bg img{object-position:center 60% !important}}
+
+/* Eventos carousel: no CTA button on phone */
+@media (max-width:640px){#view-eventos .sq .sq-btn{display:none !important}}
+
+/* Eventos carousel closer to the tags (phone) */
+@media (max-width:640px){#view-eventos .sq{margin-top:14px !important}#view-eventos .sq-controls{margin-bottom:10px}}
+
+/* Eventos: tighter spacing around the carousel section (phone) */
+@media (max-width:640px){#view-eventos > section:has(.sq){padding-top:20px !important;padding-bottom:8px !important}#view-eventos > section:has(.sq) + section{padding-top:14px !important}}
+
+/* Controladores: bigger side photo (phone) */
+@media (max-width:640px){#view-controladores .ctrl-feature-grid{grid-template-columns:minmax(0,1fr) 46% !important}}
+@media (max-width:640px){#view-controladores .ctrl-feature-grid .ctrl-side-photo{aspect-ratio:2/3 !important}}

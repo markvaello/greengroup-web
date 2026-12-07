@@ -1,0 +1,17 @@
+/es  /  301
+/es/*  /:splat  301
+/index.html  /  301
+/index.php  /  301
+/auxiliares.php  /auxiliares-de-servicio/  301
+/controladores.php  /controladores-de-acceso/  301
+/porteria.php  /porteria-y-conserjeria/  301
+/parking.php  /parking/  301
+/limpieza.php  /limpieza/  301
+/contact.php  /contacto/  301
+/faq.php  /contacto/  301
+/trabajo.php  /sobre-nosotros/  301
+/privacidad.php  /aviso-legal/  301
+/terminos.php  /aviso-legal/  301
+/blog-1.php  /  301
+/blog-2.php  /  301
+/blog-3.php  /  301

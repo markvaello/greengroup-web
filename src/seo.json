@@ -1,0 +1,124 @@
+{
+ "es": {
+  "home": {
+   "title": "Empresa de Servicios Auxiliares | GREEN GROUP",
+   "desc": "Controladores de acceso, auxiliares de servicio, portería y conserjería, parking y limpieza para empresas, comunidades y eventos. Oficina en Terrassa (Barcelona).",
+   "slug": ""
+  },
+  "servicios": {
+   "title": "Nuestros servicios | GREEN GROUP",
+   "desc": "Controladores de acceso, auxiliares de servicio, portería y conserjería, parking y limpieza. Actuamos a nivel nacional, siendo Cataluña nuestra principal área de actividad.",
+   "slug": "servicios"
+  },
+  "controladores": {
+   "title": "Controladores de acceso | GREEN GROUP",
+   "desc": "Los controladores de acceso son la primera línea de atención en cualquier instalación: previenen conflictos, regulan el flujo de personas y garantizan que todo funcione correctamente.",
+   "slug": "controladores-de-acceso"
+  },
+  "auxiliares": {
+   "title": "Auxiliares de servicio | GREEN GROUP",
+   "desc": "Un pilar esencial para el buen funcionamiento de edificios, espacios públicos, oficinas, eventos y comunidades.",
+   "slug": "auxiliares-de-servicio"
+  },
+  "conserje": {
+   "title": "Portería y conserjería | GREEN GROUP",
+   "desc": "Servicios de portería y conserjería profesional para garantizar el funcionamiento diario y la atención personalizada en comunidades de vecinos, edificios de oficinas y espacios públicos.",
+   "slug": "porteria-y-conserjeria"
+  },
+  "parking": {
+   "title": "Gestión de parking | GREEN GROUP",
+   "desc": "Un servicio integral de control y gestión de aparcamientos, diseñado para garantizar la organización y el buen uso de las instalaciones.",
+   "slug": "parking"
+  },
+  "limpieza": {
+   "title": "Servicio de limpieza | GREEN GROUP",
+   "desc": "Especialistas en limpieza profesional para oficinas, comunidades, comercios, centros educativos, instalaciones industriales y espacios públicos.",
+   "slug": "limpieza"
+  },
+  "seguridad": {
+   "title": "Vigilantes de seguridad | GREEN SEGURIDAD",
+   "desc": "Green Seguridad, la empresa de seguridad privada del grupo, presta servicios de vigilantes de seguridad para eventos, empresas y comunidades.",
+   "slug": "seguridad-privada"
+  },
+  "segeventos": {
+   "title": "Seguridad para eventos | GREEN SEGURIDAD",
+   "desc": "Vigilantes de seguridad para conciertos, festivales, fiestas populares y eventos deportivos, coordinados con la organización de principio a fin.",
+   "slug": "seguridad-para-eventos"
+  },
+  "segempresas": {
+   "title": "Seguridad para empresas y comercios | GREEN SEGURIDAD",
+   "desc": "Vigilantes de seguridad para oficinas, naves industriales, comercios y centros logísticos, con servicio fijo o puntual.",
+   "slug": "seguridad-para-empresas"
+  },
+  "segcomunidades": {
+   "title": "Seguridad para comunidades | GREEN SEGURIDAD",
+   "desc": "Vigilantes de seguridad para comunidades de propietarios y urbanizaciones: portales, garajes, trasteros y zonas comunes.",
+   "slug": "seguridad-para-comunidades"
+  },
+  "segcontacto": {
+   "title": "Contacto | GREEN SEGURIDAD",
+   "desc": "Contacta con Green Seguridad: vigilantes de seguridad para eventos, empresas y comunidades. Pide presupuesto sin compromiso.",
+   "slug": "contacto-seguridad-privada"
+  },
+  "nosotros": {
+   "title": "Sobre nosotros | GREEN GROUP",
+   "desc": "Combinamos la frescura de una empresa joven con la experiencia de más de una década de nuestros profesionales en el sector de auxiliares de servicio y controladores de acceso.",
+   "slug": "sobre-nosotros"
+  },
+  "contacto": {
+   "title": "Contacto | GREEN GROUP",
+   "desc": "Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderte sin compromiso.",
+   "slug": "contacto"
+  },
+  "blog": {
+   "title": "Blog de noticias | GREEN GROUP",
+   "desc": "Cada lunes, una noticia sobre servicios auxiliares, controladores de acceso y el día a día del sector.",
+   "slug": "blog"
+  },
+  "segblog": {
+   "title": "Blog de noticias | GREEN SEGURIDAD",
+   "desc": "Cada lunes, una noticia sobre seguridad privada y el trabajo de los vigilantes de seguridad.",
+   "slug": "seguridad-privada/blog"
+  },
+  "gb20261207": {
+   "title": "Falta de controladores de acceso: por qué cuesta cubrir la puerta | GREEN GROUP",
+   "desc": "El ocio nocturno y los eventos necesitan cada vez más controladores habilitados, y no siempre hay personal disponible. Te contamos por qué pasa y cómo prepararte para las fechas fuertes.",
+   "slug": "blog/falta-de-controladores-de-acceso"
+  },
+  "gb20261130": {
+   "title": "El convenio de servicios auxiliares cierra su etapa 2024-2026 | GREEN GROUP",
+   "desc": "El II Convenio estatal de servicios auxiliares de información, recepción y control de accesos termina su vigencia este mes de diciembre. Repasamos qué regula y qué conviene tener en cuenta.",
+   "slug": "blog/convenio-servicios-auxiliares-2026"
+  },
+  "gb20261123": {
+   "title": "Cataluña celebra la prueba para habilitar nuevos controladores de acceso | GREEN GROUP",
+   "desc": "La Generalitat convocó este año la prueba PCA/02/2026 para obtener la habilitación de personal de control de acceso. Te explicamos para qué sirve y por qué es obligatoria.",
+   "slug": "blog/habilitacion-control-de-acceso-cataluna-2026"
+  },
+  "sb20261207": {
+   "title": "Vigilantes en Navidad: cómo reforzar la seguridad de comercios y eventos | GREEN SEGURIDAD",
+   "desc": "Más público, más horas de apertura y más eventos. Repasamos qué conviene revisar antes de las fiestas y cuándo tiene sentido contar con vigilantes de seguridad.",
+   "slug": "seguridad-privada/blog/vigilantes-de-seguridad-en-navidad"
+  },
+  "sb20261130": {
+   "title": "El sector de la seguridad privada sigue esperando su nuevo reglamento | GREEN SEGURIDAD",
+   "desc": "La Ley de Seguridad Privada es de 2014, pero buena parte de su desarrollo sigue dependiendo de un reglamento de 1994. Te contamos por qué el sector pide actualizarlo.",
+   "slug": "seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente"
+  },
+  "sb20261123": {
+   "title": "Nuevo convenio de seguridad privada 2026-2030: lo que debes saber | GREEN SEGURIDAD",
+   "desc": "El convenio estatal de empresas de seguridad para 2026-2030 ya está en vigor. Fija las condiciones de los vigilantes durante cinco años, con subidas salariales escalonadas.",
+   "slug": "seguridad-privada/blog/convenio-seguridad-privada-2026-2030"
+  },
+  "legal": {
+   "title": "Aviso legal, privacidad y cookies | GREEN GROUP",
+   "desc": "Información sobre el titular de este sitio web, el tratamiento de tus datos personales y el uso de cookies.",
+   "slug": "aviso-legal"
+  },
+  "404": {
+   "title": "Página no encontrada | GREEN GROUP",
+   "desc": "Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelve al inicio o consulta directamente nuestros servicios.",
+   "slug": ""
+  }
+ }
+}

@@ -1,0 +1,417 @@
+
+/* =====================================================================
+   GREEN — tema propio del grupo Green (va después de style.css)
+   - Green Group (servicios auxiliares): cabecera blanca, verde esmeralda.
+   - Green Seguridad (seguridad privada): cabecera negra, verde lima.
+     Se activa con la clase .part-gs en <html> y <body>.
+   ===================================================================== */
+
+/* ---- Green Seguridad: cambia el acento y los oscuros ---- */
+.part-gs, html.part-gs body{
+  --ink:#0D100F; --ink-rgb:13,16,15;
+  --ink-2:#121614;
+  --navy:#161A18; --navy-rgb:22,26,24;
+  --navy-soft:#1E2420;
+  --line-dark:#2A302C;
+  --brass:#6CC04A; --acc-rgb:108,192,74;
+  --brass-bright:#8AD964; --acc-bright-rgb:138,217,100;
+  --brass-deep:#4A8F2E; --acc-deep-rgb:74,143,46;
+  --acc-light:#C9F2B4; --acc-light-rgb:201,242,180;
+  --acc-darkest:#1F3A14;
+  --on-acc:#0D100F;
+}
+
+body{background:var(--ink);font-family:"Inter",Arial,Helvetica,sans-serif}
+h1,h2,h3,h4{font-family:"Poppins",Arial,sans-serif;font-weight:600;letter-spacing:-.015em}
+.h-display{font-weight:700;letter-spacing:-.02em}
+
+/* ---- Botones: redondeados, en Poppins ---- */
+.btn{font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:14.5px;letter-spacing:.01em;text-transform:none;border-radius:999px;padding:15px 28px}
+.btn-brass{background:var(--brass);border-color:var(--brass);color:var(--on-acc)}
+.btn-brass:hover{background:var(--brass-deep);border-color:var(--brass-deep);color:#fff}
+.part-gs .btn-brass:hover{background:var(--brass-bright);border-color:var(--brass-bright);color:var(--on-acc)}
+.btn-gs{background:#6CC04A;border-color:#6CC04A;color:#0D100F}
+.btn-gs:hover{background:#8AD964;border-color:#8AD964;color:#0D100F}
+.btn-line{border-radius:0;padding:6px 2px;text-transform:none;letter-spacing:0;font-size:15px}
+.btn-ghost-dark{border-color:rgba(255,255,255,.45)}
+
+/* ---- Barra superior ---- */
+.announce-bar{background:var(--navy);border-top:0;border-bottom:0}
+.announce-item{font-family:"Inter",Arial,sans-serif;font-weight:500;font-size:12.5px;letter-spacing:0;color:#D6DEDC}
+.announce-whatsapp{border-radius:999px;color:var(--on-acc)}
+.announce-whatsapp-ico{fill:currentColor}
+.part-gs .announce-bar{background:#000}
+
+/* ---- Cabecera: blanca en Green Group, negra en Green Seguridad ---- */
+.site-header{background:#fff;border-bottom:1px solid #E3E9E7;box-shadow:0 10px 30px -24px rgba(18,26,31,.45)}
+.part-gs .site-header{background:#0D100F;border-bottom:1px solid #222824;box-shadow:none}
+.site-header .container{height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-gg{flex-direction:column;align-items:flex-start;gap:5px}
+.brand-logo{display:block;height:40px;width:auto}
+.brand-logo-white{display:none}
+.brand-tag{display:block;font-family:"Inter",Arial,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.06em;color:var(--brass-deep);white-space:nowrap;line-height:1}
+.brand-gs .brand-mark{height:54px;width:54px}
+.brand-gs .brand-word{display:flex;flex-direction:column;font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;line-height:1;color:#fff}
+.brand-gs .brand-word-sub{font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.14em;color:#6CC04A;margin-top:3px}
+.brand-gs .brand-tag{color:rgba(255,255,255,.6);margin-top:7px;font-size:10.5px}
+/* qué logo se ve en cada parte */
+.brand-gs{display:none}
+.part-gs .brand-gs{display:flex}
+.part-gs .brand-gg{display:none}
+.nav-gs{display:none}
+.part-gs .nav-gg{display:none}
+.part-gs .nav-gs{display:flex}
+.only-gs{display:none}
+.part-gs .only-gs{display:block}
+.part-gs .only-gg{display:none}
+
+.nav-link{font-family:"Poppins",Arial,sans-serif;font-weight:500;font-size:14.5px;letter-spacing:0;text-transform:none;color:#3E4C55}
+.nav-link:hover,.nav-link.active{color:#0F1A20}
+.nav-link.active{box-shadow:inset 0 -2px 0 var(--brass)}
+.part-gs .nav-link{color:rgba(255,255,255,.72)}
+.part-gs .nav-link:hover,.part-gs .nav-link.active{color:#fff}
+.nav-switch{margin-left:12px;padding:8px 18px !important;border-radius:999px;line-height:1.1;font-size:12.5px !important;text-align:center;box-shadow:none !important}
+.nav-to-gs{background:#0D100F;color:#fff !important}
+.nav-to-gs:hover{background:#000;color:#8AD964 !important}
+.nav-to-gs::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6CC04A;margin-right:8px;vertical-align:middle}
+.nav-to-gg{background:#fff;color:#1E2A31 !important}
+.nav-to-gg:hover{background:#E8F5EF}
+.nav-to-gg::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00A86F;margin-right:8px;vertical-align:middle}
+.nav-link-2l br{display:none}
+.dropdown{background:#fff;border:1px solid #E3E9E7;border-radius:14px;box-shadow:0 24px 48px -20px rgba(18,26,31,.35)}
+.dropdown a{border-radius:10px}
+.dropdown a:hover{background:#EEF7F3}
+.dropdown a strong{font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:14px;letter-spacing:0;color:#1E2A31}
+.dropdown a small{color:#66737B}
+.burger span{background:#1E2A31}
+.part-gs .burger span{background:#fff}
+
+/* ---- Menú del móvil ---- */
+.mobile-menu{background:#1E2A31}
+.part-gs .mobile-menu{background:#0D100F}
+.mobile-menu .brand-logo-color{display:none}
+.mobile-menu .brand-logo-white{display:block}
+.mobile-menu .brand-gg .brand-tag{color:#00D084}
+
+/* ---- Pie ---- */
+.site-footer{background:#121A1F}
+.part-gs .site-footer{background:#0A0C0B}
+.site-footer .brand-logo-color{display:none}
+.site-footer .brand-logo-white{display:block;height:42px}
+.site-footer .brand-gg .brand-tag{color:#00D084}
+.footer-partner{color:var(--ink-text-dim)}
+
+/* ---- Secciones: la web es sobre todo clara ---- */
+.section-paper,.section-paper2,.section-gold{
+  --ink:#1E2A31;
+  --body-text:#2F3E47;
+  --body-dim:#5F6D75;
+  --paper:#F6F8F7;
+  --paper-2:#E8EEEB;
+  --white:#FFFFFF;
+  --line-light:#DBE3E0;
+  color:var(--body-text);
+}
+.part-gs .section-paper,.part-gs .section-paper2{--ink:#121614}
+.route-view > section.section.section-paper,.route-view > section.section.section-gold{background:#F6F8F7 !important;background-image:none !important}
+.route-view > section.section.section-paper2{background:#E9EFEC !important;background-image:none !important}
+.part-gs .route-view > section.section.section-paper2{background:#EEF2EC !important}
+.route-view > section.section.gs-band{background:#0D100F !important}
+.section-paper h2,.section-paper h3,.section-paper2 h2,.section-paper2 h3,.section-gold h2,.section-gold h3{color:#1E2A31}
+.section-paper .lede,.section-paper2 .lede,.section-gold .lede{color:var(--body-dim)}
+.route-view > section.section.section-navy{background:var(--navy) !important;background-image:none !important}
+.section-gold .grid-4{background:transparent}
+.section-paper .btn-ghost-light,.section-paper2 .btn-ghost-light{border-color:rgba(30,42,49,.3);color:#1E2A31}
+.section-paper .btn-ghost-light:hover,.section-paper2 .btn-ghost-light:hover{border-color:var(--brass-deep);color:var(--brass-deep)}
+.section-paper .btn-line,.section-paper2 .btn-line{color:#1E2A31;border-color:#1E2A31}
+.section-paper .btn-line:hover,.section-paper2 .btn-line:hover{color:var(--brass-deep);border-color:var(--brass-deep)}
+.section-paper .tag,.section-paper2 .tag{color:#2F3E47}
+.section-paper .faq-item summary:hover{color:var(--brass-deep)}
+
+/* ---- Portada: foto del equipo (sin vídeo) con un movimiento lento ---- */
+.hero{background:var(--ink)}
+.hero-bg-img{animation:hero-drift 26s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes hero-drift{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.2%,-1%)}}
+@media (prefers-reduced-motion: reduce){.hero-bg-img{animation:none}}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:"Inter",Arial,sans-serif;font-weight:600;font-size:15px;color:var(--brass-bright)}
+.hero-kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.hero-figure{border-radius:16px;background:rgba(18,26,31,.55)}
+.hero-stat b{font-family:"Poppins",Arial,sans-serif;font-size:15px;letter-spacing:0;text-transform:none;color:#fff}
+.hero-stat span{color:#BFCAC8}
+.hero-stat:hover b{color:var(--brass-bright)}
+
+/* ---- Tarjetas de servicios (Inicio) ---- */
+.grid-svc{grid-template-columns:repeat(3,1fr);gap:22px;background:transparent}
+.section-gold .service-card{background:#fff;border-radius:16px;box-shadow:0 18px 40px -28px rgba(18,26,31,.45);backdrop-filter:none}
+.section-gold .service-card:hover{background:#fff}
+.section-gold .service-card p{color:#5F6D75}
+.section-gold .service-card h3{color:#1E2A31}
+.service-card-num{font-family:"Poppins",Arial,sans-serif;font-weight:600;color:var(--brass-deep)}
+.service-card-media{border:0;border-radius:12px;background:#1E2A31}
+.service-card-cta{background:#1E2A31;border-top:0;font-family:"Poppins",Arial,sans-serif;font-weight:600;letter-spacing:.02em;text-transform:none;font-size:14px}
+.service-card-link:hover .service-card-cta{color:#00D084}
+.service-card-gs .service-card{background:#0D100F !important}
+.service-card-gs .service-card h3{color:#fff !important}
+.service-card-gs .service-card p{color:#B9C2BD !important}
+.service-card-gs .service-card-num{color:#6CC04A}
+.service-card-gs .service-card-media{background:#000}
+.service-card-gs .service-card-cta{background:#000}
+.service-card-gs:hover .service-card-cta{color:#8AD964}
+
+/* ---- Tarjetas de valores ---- */
+.value-card{border-radius:0}
+.why-sec .grid-3{gap:1px;background:var(--line-dark)}
+.std-ico{color:var(--brass-bright)}
+
+/* ---- Cifras ---- */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stat{background:#fff;border-radius:16px;padding:34px 30px;box-shadow:0 18px 40px -30px rgba(18,26,31,.45);display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--brass)}
+.stat-num{font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;color:#1E2A31;letter-spacing:-.02em}
+.stat span{font-family:"Poppins",Arial,sans-serif;font-weight:500;font-size:16px;color:#5F6D75}
+
+/* ---- Opiniones ---- */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi{margin:0;background:#fff;border-radius:16px;padding:28px 28px 24px;box-shadow:0 18px 40px -30px rgba(18,26,31,.45);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.testi blockquote{margin:0}
+.testi blockquote p{font-size:16.5px;line-height:1.6;color:#2F3E47}
+.testi figcaption{display:flex;flex-direction:column;gap:2px;border-top:1px solid #E3E9E7;padding-top:14px}
+.testi figcaption b{font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:15px;color:#1E2A31}
+.testi figcaption span{font-size:13.5px;color:var(--brass-deep);font-weight:600}
+
+/* ---- Banda de Green Seguridad en Inicio ---- */
+.gs-band{background:#0D100F;color:#fff;overflow:hidden}
+.gs-band-grid{display:grid;grid-template-columns:auto 1fr minmax(0,.9fr);gap:48px;align-items:center}
+.gs-band-logo img{width:150px;height:150px;display:block}
+.gs-band h2{color:#fff}
+.gs-band .lede{color:#B9C2BD}
+.gs-band-kicker{font-family:"Inter",Arial,sans-serif;font-weight:600;font-size:15px;color:#8AD964;margin-bottom:12px}
+.gs-band-photo{border-radius:16px;overflow:hidden;aspect-ratio:4/5;max-height:440px;border:1px solid #2A302C}
+.gs-band-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---- Dos empresas / diferencias ---- */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.diff-card{display:flex;flex-direction:column;gap:12px;border-radius:16px;padding:34px;text-decoration:none;transition:transform .25s var(--ease)}
+a.diff-card:hover{transform:translateY(-3px)}
+.diff-card h3{font-size:22px}
+.diff-card p{font-size:16px;line-height:1.6}
+.diff-gs{background:#0D100F;color:#B9C2BD}
+.diff-gs h3{color:#fff !important}
+.diff-gs .btn-line{color:#8AD964 !important;border-color:#8AD964 !important}
+.diff-gg{background:#fff;color:#5F6D75;box-shadow:0 18px 40px -30px rgba(18,26,31,.45)}
+.diff-gg h3{color:#1E2A31 !important}
+.diff-logo{width:64px;height:64px}
+.diff-logo-gg{width:60px;height:auto}
+.diff-logo-wide{height:36px;width:auto;align-self:flex-start;margin-bottom:6px}
+.diff-card .btn-line{align-self:flex-start;margin-top:auto}
+
+/* ---- Habilitación (Green Seguridad) ---- */
+.sp-partner{border-color:rgba(var(--acc-rgb),.45);background:rgba(255,255,255,.03)}
+.gs-data{margin-top:22px;display:grid;gap:8px;color:var(--ink-text-dim);font-size:15.5px}
+.gs-data b{color:#fff;font-weight:600}
+.sp-sector{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.sp-sector-more{margin-top:auto;font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:14px;color:var(--brass-bright)}
+.sp-steps-4{grid-template-columns:repeat(4,1fr)}
+.sp-feat h4{font-family:"Poppins",Arial,sans-serif;font-size:16px;color:var(--brass-deep)}
+
+/* ---- Páginas de servicio ---- */
+.list-title{font-family:"Poppins",Arial,sans-serif;font-size:17px;font-weight:600;color:#1E2A31;margin:0 0 16px}
+.section-dark .list-title{color:#fff}
+.feat-p{font-size:16.5px;line-height:1.65}
+.svc-feature .consj-img-col{display:block}
+.svc-feature .consj-feature-grid{grid-template-columns:1.1fr 1fr .75fr;gap:48px;align-items:start}
+.svc-feature .consj-side-photo{margin-left:0;border-radius:16px}
+.svc-sum-note{display:inline-block;margin-top:12px;font-weight:600;font-size:14px;color:#4A8F2E}
+.svc-sum-gs .service-card-num{color:#4A8F2E}
+.tag{border-radius:999px}
+.tag-band .tag{color:#fff;border-color:rgba(255,255,255,.25)}
+
+/* ---- Trabaja con nosotros ---- */
+.jobs-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start}
+.jobs-sec .lede,.jobs-sec p{color:var(--ink-text-dim)}
+.jobs-sec a:not(.btn){color:var(--brass-bright)}
+.jobs-sec .check-list li{color:#fff}
+
+/* ---- Contacto ---- */
+.contact-line span{color:var(--ink-text-dim)}
+.form-note[data-form-mode="demo"]{color:#F1C27A;font-size:13.5px}
+.form-success a{color:var(--brass-bright)}
+.faq-a a{color:var(--brass-deep);text-decoration:underline;text-underline-offset:2px}
+
+/* ---- Teléfono ---- */
+@media (max-width:640px){
+  .site-header .container{height:68px}
+  .brand-logo{height:30px}
+  .brand-tag{font-size:10px}
+  .brand-gs .brand-mark{height:44px;width:44px}
+  .brand-gs .brand-word{font-size:17px}
+  .grid-svc{grid-template-columns:1fr 1fr;gap:12px}
+  .stats-row{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .stat{padding:18px 12px;border-radius:12px}
+  .stat-num{font-size:30px}
+  .stat span{font-size:12.5px;line-height:1.3}
+  .testi-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 18px}
+  .testi{flex:0 0 84%;scroll-snap-align:center}
+  .gs-band-grid{grid-template-columns:1fr;gap:26px}
+  .gs-band-logo img{width:96px;height:96px}
+  .gs-band-photo{aspect-ratio:4/3}
+  .diff-grid{grid-template-columns:1fr}
+  .diff-card{padding:26px}
+  .jobs-grid{grid-template-columns:1fr;gap:36px}
+  .sp-steps-4{grid-template-columns:1fr}
+  .svc-feature .consj-feature-grid{grid-template-columns:1fr;gap:28px}
+  .svc-feature .consj-side-photo{aspect-ratio:4/3}
+}
+
+/* Inicio: tarjetas de servicios blancas (la de Green Seguridad, negra) */
+#servicios-preview .grid-svc .service-card{background:#fff;border-radius:16px}
+#servicios-preview .grid-svc .service-card:hover{background:#fff}
+#servicios-preview .grid-svc .service-card-gs .service-card,#servicios-preview .grid-svc .service-card-link.service-card-gs .service-card{background:#0D100F}
+#servicios-preview .service-card-media{margin-left:0;margin-right:0}
+#servicios-preview .grid-svc > a{order:0 !important}
+@media (max-width:640px){
+  .svc-feature .consj-side-photo{aspect-ratio:4/3}
+  #view-home .hero-figure{background:rgba(18,26,31,.5)}
+}
+.svc-feature .consj-feature-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.72fr)}
+.svc-feature .consj-side-photo{width:100%}
+@media (max-width:640px){
+  #view-seguridad .two-col.sp-intro{grid-template-columns:1fr !important;gap:30px}
+}
+
+/* ---- Portada: las fotos cambian cada 5 s con un leve zoom inverso ---- */
+.hero-bg-slides{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.6s ease-in-out}
+.hero-bg-slides img.is-on{opacity:1;animation:hero-zoom-out 5s ease-out both}
+@keyframes hero-zoom-out{from{transform:scale(1.1)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.hero-bg-slides img.is-on{animation:none}}
+
+/* ---- Partes que solo se ven en Green Group o en Green Seguridad (dentro de una línea) ---- */
+.only-gs-i{display:none}
+.part-gs .only-gs-i{display:inline}
+.part-gs .only-gg-i{display:none}
+.part-gs .page-head-bg.only-gg{display:none}
+
+/* ---- Green Seguridad: fotos del equipo ---- */
+.gs-mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gs-tile{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#0D100F;box-shadow:0 18px 40px -30px rgba(13,16,15,.6)}
+.gs-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.gs-tile:hover img{transform:scale(1.05)}
+
+/* ---- Nosotros: CEO ---- */
+.ceo-card{margin:0 auto;max-width:860px;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;background:#fff;border-radius:18px;padding:28px;box-shadow:0 18px 40px -30px rgba(18,26,31,.45)}
+.ceo-photo{border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.ceo-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ceo-kicker{font-family:"Inter",Arial,sans-serif;font-weight:600;font-size:14px;color:var(--brass-deep)}
+.ceo-quote{margin:10px 0 18px}
+.ceo-quote p{font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25;color:#1E2A31}
+.ceo-name{display:flex;flex-direction:column;gap:2px}
+.ceo-name b{font-family:"Poppins",Arial,sans-serif;font-size:17px;color:#1E2A31}
+.ceo-name span{font-size:14.5px;color:#5F6D75}
+.route-view > section.section.ceo-sec{padding-top:56px;padding-bottom:56px}
+
+@media (max-width:640px){
+  .gs-mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px}
+  .gs-tile{flex:0 0 70%;scroll-snap-align:center}
+  .ceo-card{grid-template-columns:110px 1fr;gap:18px;padding:18px;border-radius:14px}
+  .ceo-quote p{font-size:18px}
+  .ceo-kicker{font-size:12.5px}
+}
+
+/* ---- Inicio (ordenador): título de la portada en 3 líneas como máximo ---- */
+@media (min-width:641px){
+  #view-home .hero-grid{grid-template-columns:1.45fr .75fr}
+  #view-home .hero h1{font-size:56px;line-height:1.06}
+  /* «Bienvenidos a GreenGroup» quitado en ordenador (pedido en la vista de ordenador) */
+  #view-home .hero-kicker{display:none}
+}
+
+/* ---- Cifras: números con el mismo ancho (cuentan hacia arriba en ordenador) ---- */
+.stat-num{font-variant-numeric:tabular-nums}
+
+/* ---- Reseñas de Google (Inicio) ---- */
+.greviews{margin-top:56px}
+.greviews-head{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:22px}
+.greviews-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.greviews-score b{font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:34px;line-height:1;color:#1E2A31}
+.grev-stars{color:#F5B301;letter-spacing:2px;font-size:18px;line-height:1}
+.greviews-count{font-size:15px;color:#5F6D75;font-weight:500}
+.greviews-viewport{overflow:hidden;margin:0 -28px;padding:6px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.greviews-track{display:flex;width:max-content;animation:grev-slide 70s linear infinite}
+.greviews-viewport:hover .greviews-track{animation-play-state:paused}
+.greviews-group{display:flex;gap:18px;padding-right:18px}
+@keyframes grev-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.grev{margin:0;flex:none;width:320px;background:#fff;border-radius:16px;padding:22px 22px 18px;box-shadow:0 18px 40px -30px rgba(18,26,31,.45);display:flex;flex-direction:column;gap:12px}
+.grev blockquote{margin:0;flex:1}
+.grev blockquote p{font-size:15.5px;line-height:1.55;color:#2F3E47}
+.grev figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #E3E9E7;padding-top:12px}
+.grev figcaption b{font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:14.5px;color:#1E2A31}
+.grev figcaption span{font-size:12.5px;color:#7D8A90}
+@media (prefers-reduced-motion: reduce){.greviews-track{animation:none}.greviews-viewport{overflow-x:auto}.greviews-group[aria-hidden]{display:none}}
+@media (max-width:640px){
+  /* Reseñas de Google: pedidas en la vista de ordenador, de momento ocultas en móvil */
+  .greviews{margin-top:40px;display:none}
+  .greviews-viewport{margin:0 -20px}
+  .grev{width:260px;padding:18px}
+  .greviews-track{animation-duration:55s}
+}
+
+/* ---- Inicio (ordenador): tarjeta «Vigilantes de seguridad» con fondo blanco como las demás
+        y «Ver servicio» en verde (pedido en la vista de ordenador; en móvil sigue negra) ---- */
+@media (min-width:641px){
+  #servicios-preview .grid-svc .service-card-link.service-card-gs .service-card{background:#fff !important}
+  #servicios-preview .grid-svc .service-card-gs .service-card h3{color:#1E2A31 !important}
+  #servicios-preview .grid-svc .service-card-gs .service-card p{color:#5F6D75 !important}
+  #servicios-preview .grid-svc .service-card-gs .service-card-media{background:#1E2A31}
+  #servicios-preview .grid-svc .service-card-gs .service-card-cta{background:#1E2A31;color:#8AD964}
+}
+
+/* ================= BLOG ================= */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.blog-card,.blog-mini{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#1E2A31;
+  box-shadow:0 12px 30px -18px rgba(18,26,31,.35);transition:transform .25s ease,box-shadow .25s ease}
+.blog-card:hover,.blog-mini:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(18,26,31,.45)}
+.blog-card-img{aspect-ratio:16/10;overflow:hidden;background:#1E2A31}
+.blog-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.blog-card-body time{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brass-deep,#007A52)}
+.blog-card-body h3{font-family:"Poppins",sans-serif;font-size:20px;line-height:1.3;font-weight:600;margin:0;color:#1E2A31}
+.blog-card-x{font-size:15px;line-height:1.6;color:#5F6D75;margin:0}
+/* entrada */
+.blog-post-wrap{max-width:780px}
+.blog-post-date{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brass-deep,#007A52);margin:0 0 18px}
+.blog-post-body p{font-size:18px;line-height:1.75;color:#33424B;margin:0 0 20px}
+.blog-post-src{margin-top:28px;padding-top:20px;border-top:1px solid #DDE3E0}
+.blog-post-src h4{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#5F6D75;margin:0 0 8px}
+.blog-post-src ul{margin:0;padding-left:18px}
+.blog-post-src li{font-size:14px;line-height:1.6;color:#5F6D75}
+.blog-post-src a{color:#007A52}
+.part-gs .blog-post-src a{color:#4A8F2E}
+.blog-post-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.blog-post-actions .btn-ghost-dark{color:#1E2A31;border-color:#1E2A31}
+/* previsualización antes del pie */
+.blog-strip{background:#EEF2F0;padding:64px 0}
+body.no-blog-strip .blog-strip{display:none}
+.blog-strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.blog-strip-head .h-1{color:#1E2A31;margin:6px 0 8px}
+.blog-strip-head .eyebrow{color:var(--brass-deep,#007A52)}
+.blog-strip-p{color:#5F6D75;margin:0;max-width:60ch}
+.blog-strip-list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.blog-mini{flex-direction:row;align-items:stretch}
+.blog-mini .blog-card-img{aspect-ratio:auto;width:120px;flex:none}
+.blog-mini .blog-card-body{padding:14px 16px;gap:6px;justify-content:center}
+.blog-mini .blog-card-body h3{font-size:16px}
+.blog-mini .blog-card-body time{font-size:12px}
+.part-gs .blog-card-body time,.part-gs .blog-post-date,.part-gs .blog-strip-head .eyebrow{color:#4A8F2E}
+@media (max-width:640px){
+  .blog-grid{grid-template-columns:1fr;gap:20px}
+  .blog-post-body p{font-size:16px}
+  .blog-strip{padding:44px 0}
+  .blog-strip-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px}
+  .blog-strip-list{grid-template-columns:1fr;gap:14px}
+  .blog-mini .blog-card-img{width:104px}
+}
+@media (max-width:640px){
+  main[id^="view-gb"] > .page-head .lede, main[id^="view-sb"] > .page-head .lede{display:none !important}
+  #view-blog > .page-head .lede, #view-segblog > .page-head .lede{white-space:normal !important;text-wrap:balance}
+}

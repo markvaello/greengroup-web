@@ -1,0 +1,66 @@
+<!--PREVIEW-KEEP-START--><script>
+/* Preview only (not in the public site): when a new version of the preview loads,
+   come back to the same page and the same spot you were looking at.
+   It remembers the page (#/route), the section at the top of the screen and how far
+   into it you were, so the spot is found again even if heights changed slightly. */
+(function(){
+  var K='green-preview-pos', MAX=6*60*60*1000;
+  function read(){ try{ return JSON.parse(localStorage.getItem(K)||'null'); }catch(e){ return null; } }
+  function view(){ return document.querySelector('main.route-view:not([hidden])'); }
+  function blocks(){
+    var v=view(), list=[];
+    if(!v) return list;
+    Array.prototype.forEach.call(v.children,function(c){ if(c.offsetParent!==null || getComputedStyle(c).position==='fixed') list.push(c); });
+    var f=document.querySelector('.site-footer'); if(f) list.push(f);
+    return list;
+  }
+  /* the preview viewer hides or resizes the page while it swaps in a new version: a position read
+     then (page not laid out, or jumped back to the top on its own) must never overwrite the real one */
+  var lastUser=0;
+  ['wheel','touchstart','touchmove','keydown','mousedown','pointerdown'].forEach(function(ev){ window.addEventListener(ev,function(){ lastUser=Date.now(); },{passive:true,capture:true}); });
+  function laidOut(){
+    var v=view();
+    return !document.hidden && window.innerHeight>50 && document.documentElement.clientHeight>50 && v && v.getBoundingClientRect().height>200;
+  }
+  function save(force){
+    try{
+      if(!laidOut()) return;
+      var y=window.scrollY||document.documentElement.scrollTop||0, idx=-1, off=0;
+      var prev=read();
+      /* a jump to the very top that the visitor didn't make (no recent touch/scroll/click) is not saved */
+      if(!force && y<5 && prev && prev.h===(location.hash||'') && (prev.y||0)>50 && Date.now()-lastUser>1500) return;
+      var bl=blocks();
+      for(var i=0;i<bl.length;i++){
+        var top=bl[i].getBoundingClientRect().top+y;
+        if(top<=y+1){ idx=i; off=y-top; } else break;
+      }
+      localStorage.setItem(K, JSON.stringify({h:location.hash||'', y:y, i:idx, o:off, t:Date.now()}));
+    }catch(e){}
+  }
+  var saved=read(), restoring=false;
+  if(saved && Date.now()-saved.t<MAX){
+    restoring=true;
+    if(saved.h && saved.h!==location.hash){ try{ history.replaceState(null,'',location.pathname+location.search+saved.h); }catch(e){} }
+    var done=false, start=Date.now();
+    var stop=function(){ done=true; restoring=false; };
+    ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev,stop,{once:true,passive:true}); });
+    var target=function(){
+      var bl=blocks();
+      if(saved.i>=0 && bl[saved.i]){ return bl[saved.i].getBoundingClientRect().top+(window.scrollY||0)+(saved.o||0); }
+      return saved.y||0;
+    };
+    var go=function(){
+      if(done) return;
+      var y=Math.round(target());
+      if(Math.abs((window.scrollY||0)-y)>2) window.scrollTo(0,y);
+      if(Date.now()-start<6000) setTimeout(go,200); else { done=true; restoring=false; }
+    };
+    document.addEventListener('DOMContentLoaded',function(){ setTimeout(go,80); });
+    window.addEventListener('load',function(){ setTimeout(go,150); });
+  }
+  var tm=null;
+  window.addEventListener('scroll',function(){ if(restoring) return; clearTimeout(tm); tm=setTimeout(function(){ save(); },150); },{passive:true});
+  window.addEventListener('hashchange',function(){ setTimeout(function(){ save(true); },800); });
+  window.addEventListener('pagehide',function(){ save(); });
+})();
+</script><!--PREVIEW-KEEP-END-->

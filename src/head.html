@@ -1,0 +1,61 @@
+<script>
+/* iPhone / iPad (Safari and every iOS browser — they all use Safari's engine):
+   - phone held upright: normal phone page, and no automatic zoom-in when tapping a form field
+     (iOS zooms in on fields with text under 16 px and leaves the page zoomed; pinch-zoom still works);
+   - phone sideways or iPad: the desktop design is shown by letting iOS fit the 1470 px page to the screen
+     (as iOS does with any desktop site) instead of CSS zoom, because Safari never lets zoomed-down text go
+     under 9 px — with CSS zoom the small texts grew and the layout broke. */
+(function(){
+  var ua=navigator.userAgent||'', ios=/iP(hone|od|ad)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!ios) return;
+  document.documentElement.className+=' is-ios'; window.__ios=true;
+  function width(){
+    var sw=screen.width||0, sh=screen.height||0;
+    var land=window.matchMedia ? window.matchMedia('(orientation: landscape)').matches : (Math.abs(window.orientation||0)===90);
+    var w=land ? Math.max(sw,sh) : Math.min(sw,sh);
+    if(window.outerWidth>0) w=Math.min(w, window.outerWidth);
+    return w;
+  }
+  var last='';
+  function fix(){
+    var m=document.querySelector('meta[name=viewport]');
+    if(!m){ m=document.createElement('meta'); m.name='viewport'; (document.head||document.documentElement).appendChild(m); }
+    var c = width()>640 ? 'width=1470' : 'width=device-width,initial-scale=1,maximum-scale=1';
+    if(c!==last || m.content!==c){ m.content=c; last=c; }
+  }
+  fix(); document.addEventListener('DOMContentLoaded', fix);
+  window.addEventListener('orientationchange', function(){ fix(); setTimeout(fix,120); });
+  window.addEventListener('resize', fix);
+})();
+</script>
+<script>
+/* Fixed design width: on screens wider than a phone, the whole page is scaled so it keeps
+   exactly the layout designed on a 1470 px wide MacBook Air (bigger or smaller, same structure). */
+(function(){
+  var D=1470, de=document.documentElement;
+  function fit(){
+    var z=parseFloat(de.style.zoom)||1;
+    /* visible width in screen px = window width minus a classic (non-overlay) scrollbar */
+    if(window.__sb==null){ de.style.overflowY='scroll'; window.__sb=Math.max(0,(window.innerWidth||0)-de.clientWidth); }
+    /* iOS: the layout width (pinch-zooming changes innerWidth there, and must not rescale the page) */
+    var w=window.__ios ? (de.clientWidth||window.innerWidth||0) : (window.innerWidth||0)-window.__sb;
+    if(!w) return;
+    var nz = w>640 ? w/D : 1;
+    de.style.setProperty('--vw', nz===1 ? '1vw' : (D/100)+'px');
+    de.style.setProperty('--vh', ((window.innerHeight||0)/nz/100 || 0) ? ((window.innerHeight/nz)/100)+'px' : '1vh');
+    if(Math.abs(nz-z)<0.0005) return;
+    de.style.zoom = nz===1 ? '' : nz;
+    window.__sz = nz; window.__szMode = 'scaled';
+    try{ window.dispatchEvent(new Event('green:zoom')); }catch(e){}
+  }
+  /* conversions for scripts: __k = getBoundingClientRect units per CSS px, __vz = screen px per CSS px */
+  window.__k=function(){var b=document.body;return b&&b.offsetWidth?(b.getBoundingClientRect().width/b.offsetWidth)||1:1;};
+  window.__vz=function(){return (window.innerWidth/(de.clientWidth||window.innerWidth))||1;};
+  window.__sz=1; fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit,150); });
+})();
+</script>
+<title>GREEN GROUP</title>
+<link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
