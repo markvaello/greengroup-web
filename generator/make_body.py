@@ -565,8 +565,8 @@ def gs_note():
 {T('h2', 'gs_hab_h', 'Empresa de seguridad privada.', 'h-2', 'style="color:var(--ink-text)"')}
 {T('p', 'gs_hab_p', 'Green Seguridad es la empresa de seguridad privada del grupo Green. Sus servicios los prestan vigilantes de seguridad habilitados.', 'lede', 'style="margin-top:18px;color:var(--ink-text-dim)"')}
 <ul class="gs-data">
-{T('li', 'gs_hab_l1', f'<b>Razón social:</b> {P}')}
-{T('li', 'gs_hab_l2', f'<b>Nº de habilitación / inscripción en el Registro Nacional de Seguridad Privada:</b> {P}')}
+{T('li', 'gs_hab_l1', '<b>Razón social:</b> Green Seguridad y Vigilancia SL')}
+{T('li', 'gs_hab_l2', '<b>Nº de habilitación / inscripción en el Registro Nacional de Seguridad Privada:</b> RSP 2026/003')}
 </ul>
 </div>
 </div>
@@ -911,7 +911,7 @@ legal_items = [
  ('h2', 'lg_h1', '1. Aviso legal'), ('h3', 'lg_h1a', 'Datos identificativos'),
  ('p', 'lg_p1', 'En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:'),
  ('ul', None, [('lg_li1', f'Titular: {P} (razón social de GreenGroup)'), ('lg_li2', f'CIF: {P}'), ('lg_li3', 'Domicilio: Pº del Vint i Dos de Juliol, 618, local, 08222 Terrassa (Barcelona)'), ('lg_li4', f'Datos registrales: {P}'), ('lg_li5', f'Email: {EMAIL}'), ('lg_li6', f'Teléfono: +34 {TEL}')]),
- ('p', 'lg_p1b', f'Los servicios de seguridad privada que aparecen en esta web los presta Green Seguridad ({P}: razón social, CIF y nº de inscripción en el Registro Nacional de Seguridad Privada), empresa de seguridad privada del grupo.'),
+ ('p', 'lg_p1b', f'Los servicios de seguridad privada que aparecen en esta web los presta Green Seguridad y Vigilancia SL (CIF: {P}; nº de inscripción en el Registro Nacional de Seguridad Privada: RSP 2026/003), empresa de seguridad privada del grupo.'),
  ('h3', 'lg_h1b', 'Condiciones de uso'),
  ('p', 'lg_p2', 'Este sitio web informa sobre los servicios de las empresas del grupo Green. El acceso es gratuito y atribuye la condición de usuario, que acepta estas condiciones. El usuario se compromete a hacer un uso adecuado de los contenidos y a no emplearlos para actividades ilícitas o contrarias a la buena fe.'),
  ('h3', 'lg_h1c', 'Propiedad intelectual e industrial'),
@@ -1088,7 +1088,7 @@ footer = f'''<footer class="site-footer">
 <div class="footer-legal only-mobile"><h4 data-i18n="lg_bc">Legal</h4><a class="footer-legal-link" data-route="legal" href="#/legal"><span>Aviso legal</span><span>Privacidad</span><span>Cookies</span></a></div>
 </div>
 </div>
-{T('p', 'ft_partner', f'Los servicios de seguridad privada los presta Green Seguridad ({P}), empresa de seguridad privada con nº de habilitación {P}. Los servicios auxiliares los presta GreenGroup y no incluyen funciones de vigilancia.', 'footer-partner')}
+{T('p', 'ft_partner', f'Los servicios de seguridad privada los presta Green Seguridad y Vigilancia SL, empresa de seguridad privada con nº de habilitación RSP 2026/003. Los servicios auxiliares los presta GreenGroup y no incluyen funciones de vigilancia.', 'footer-partner')}
 <div class="footer-bottom">
 {T('span', 'ft_copy', f'© 2026 GreenGroup ({P}). Todos los derechos reservados.')}
 <span class="footer-bottom-links"><a data-i18n="ft_legal2" data-route="legal" href="#/legal">{reg('ft_legal2', 'Aviso legal — Política de privacidad — Política de cookies')}</a><button class="link-btn" data-cookie-settings="" data-i18n="ck_settings" hidden="" type="button">{reg('ck_settings', 'Configurar cookies')}</button></span>

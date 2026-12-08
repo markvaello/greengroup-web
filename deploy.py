@@ -267,7 +267,7 @@ BUSINESS = {
 SECURITY = {
     '@type': 'Organization', '@id': SITE + '/#green-seguridad',
     'name': 'Green Seguridad', 'url': SITE + '/' + SEO['es']['seguridad']['slug'] + '/',
-    # legalName, taxID y nº de habilitación: PENDIENTES
+    'legalName': 'Green Seguridad y Vigilancia SL',   # nº de habilitación: RSP 2026/003; taxID (CIF): PENDIENTE
     'telephone': '+34640297039', 'email': 'info@greengroupsl.com', 'areaServed': AREA,
 }
 def plain(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
