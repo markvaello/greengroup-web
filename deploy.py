@@ -20,10 +20,10 @@ SITE_NAME = 'GreenGroup'   # name Google shows above the address (WebSite struct
 SITE = 'https://greengroup-demo.netlify.app'   # DEMO en Netlify (dirección gratuita). Dominio definitivo pendiente
 DEMO = True   # demo: oculta para Google (noindex). Poner False al publicar en el dominio definitivo
 ROUTES = ['home', 'servicios', 'controladores', 'auxiliares', 'conserje', 'parking', 'limpieza',
-          'seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'segcontacto', 'nosotros', 'contacto', 'legal']
+          'seginicio', 'seguridad', 'segservicios', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles', 'segcontacto', 'nosotros', 'contacto', 'legal']
 SERVICE_ROUTES = ['controladores', 'auxiliares', 'conserje', 'parking', 'limpieza',
-                  'seguridad', 'segeventos', 'segempresas', 'segcomunidades']
-GS_ROUTES = ['seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'segcontacto']   # Green Seguridad
+                  'seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles']
+GS_ROUTES = ['seginicio', 'seguridad', 'segservicios', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles', 'segcontacto']   # Green Seguridad
 BLOG = json.load(open(os.path.join(ROOT, 'src', 'blog.json'), encoding='utf-8'))['posts']   # blog: índices + una página por entrada
 ROUTES += ['blog', 'segblog'] + [b['id'] for b in BLOG]
 GS_ROUTES += ['segblog'] + [b['id'] for b in BLOG if b['part'] == 'gs']
@@ -266,7 +266,7 @@ BUSINESS = {
 }
 SECURITY = {
     '@type': 'Organization', '@id': SITE + '/#green-seguridad',
-    'name': 'Green Seguridad', 'url': SITE + '/' + SEO['es']['seguridad']['slug'] + '/',
+    'name': 'Green Seguridad', 'url': SITE + '/' + SEO['es']['seginicio']['slug'] + '/',
     'legalName': 'Green Seguridad y Vigilancia SL',   # nº de habilitación: RSP 2026/003; taxID (CIF): PENDIENTE
     'telephone': '+34640297039', 'email': 'info@greengroupsl.com', 'areaServed': AREA,
 }
@@ -282,8 +282,8 @@ def ld_json(L, route, page_url):
                       'inLanguage': L, 'publisher': {'@id': SITE + '/#business'}})
     else:
         crumbs = [(plain(T('nav_inicio')) or 'Inicio', SITE + URLS[L]['home'])]
-        if gs and route != 'seguridad':
-            crumbs.append((title('seguridad'), SITE + URLS[L]['seguridad']))
+        if gs and route != 'seginicio':
+            crumbs.append((title('seginicio'), SITE + URLS[L]['seginicio']))
         elif route in SERVICE_ROUTES and not gs:
             crumbs.append((plain(T('nav_servicios')) or title('servicios'), SITE + URLS[L]['servicios']))
         crumbs.append((title(route), page_url))

@@ -1,4 +1,4 @@
-window.__SEO_URLS__ = {"es":{"home":"/","servicios":"/servicios/","controladores":"/controladores-de-acceso/","auxiliares":"/auxiliares-de-servicio/","conserje":"/porteria-y-conserjeria/","parking":"/parking/","limpieza":"/limpieza/","seguridad":"/seguridad-privada/","segeventos":"/seguridad-para-eventos/","segempresas":"/seguridad-para-empresas/","segcomunidades":"/seguridad-para-comunidades/","segcontacto":"/contacto-seguridad-privada/","nosotros":"/sobre-nosotros/","contacto":"/contacto/","legal":"/aviso-legal/","blog":"/blog/","segblog":"/seguridad-privada/blog/","gb20261207":"/blog/falta-de-controladores-de-acceso/","gb20261130":"/blog/convenio-servicios-auxiliares-2026/","gb20261123":"/blog/habilitacion-control-de-acceso-cataluna-2026/","sb20261207":"/seguridad-privada/blog/vigilantes-de-seguridad-en-navidad/","sb20261130":"/seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente/","sb20261123":"/seguridad-privada/blog/convenio-seguridad-privada-2026-2030/"}};
+window.__SEO_URLS__ = {"es":{"home":"/","servicios":"/servicios/","controladores":"/controladores-de-acceso/","auxiliares":"/auxiliares-de-servicio/","conserje":"/porteria-y-conserjeria/","parking":"/parking/","limpieza":"/limpieza/","seginicio":"/seguridad-privada/","seguridad":"/seguridad-privada/vigilantes-de-seguridad/","segservicios":"/seguridad-privada/servicios/","segeventos":"/seguridad-para-eventos/","segempresas":"/seguridad-para-empresas/","segcomunidades":"/seguridad-para-comunidades/","seghoteles":"/seguridad-para-hoteles-y-establecimientos/","segcontacto":"/contacto-seguridad-privada/","nosotros":"/sobre-nosotros/","contacto":"/contacto/","legal":"/aviso-legal/","blog":"/blog/","segblog":"/seguridad-privada/blog/","gb20261207":"/blog/falta-de-controladores-de-acceso/","gb20261130":"/blog/convenio-servicios-auxiliares-2026/","gb20261123":"/blog/habilitacion-control-de-acceso-cataluna-2026/","sb20261207":"/seguridad-privada/blog/vigilantes-de-seguridad-en-navidad/","sb20261130":"/seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente/","sb20261123":"/seguridad-privada/blog/convenio-seguridad-privada-2026-2030/"}};
 
 window.__GREEN_CONFIG__ = {"formEndpoint":"","formMailto":"","analyticsId":""};
 window.__I18N_ICONS__ = {"t4":"<svg aria-hidden=\"true\" class=\"nav-caret\" fill=\"none\" viewbox=\"0 0 10 6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 1l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.4\"><\/path><\/svg>"};
@@ -309,7 +309,7 @@ document.documentElement.classList.add('js');
     return h || 'home';
   }
 
-  var GS_ROUTES = ['seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'segcontacto'];
+  var GS_ROUTES = ['seginicio', 'seguridad', 'segservicios', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles', 'segcontacto'];
   /* blog pages of Green Seguridad carry data-part="gs" */
   Array.prototype.forEach.call(document.querySelectorAll('main[data-part="gs"]'), function(m){ var r = m.id.replace(/^view-/, ''); if (GS_ROUTES.indexOf(r) === -1) GS_ROUTES.push(r); });
   var VIEW_ALIAS = {segcontacto: 'contacto'};   /* Contacto de Green Seguridad = la página Contacto con el aspecto de Green Seguridad */
@@ -1341,7 +1341,7 @@ document.documentElement.classList.add('js');
    (its width is set to the title's, and the letter size eased down only if it would need a 3rd line) */
 (function(){
   function phone(){ var b = document.querySelector('.site-header .burger'); return !!b && getComputedStyle(b).display !== 'none'; }
-  function run(){ ['servicios','controladores','auxiliares','conserje','parking','limpieza','seguridad','segeventos','segempresas','segcomunidades','nosotros','contacto'].forEach(one); }
+  function run(){ ['servicios','controladores','auxiliares','conserje','parking','limpieza','seginicio','seguridad','segservicios','segeventos','segempresas','segcomunidades','seghoteles','nosotros','contacto'].forEach(one); }
   function one(id){
     var h = document.querySelector('#view-' + id + ' > .page-head h1');
     var l = document.querySelector('#view-' + id + ' > .page-head .lede:not(.only-mobile)');

@@ -3153,3 +3153,8 @@ body.no-blog-strip .blog-strip{display:none}
   #view-blog > .page-head .lede, #view-segblog > .page-head .lede{white-space:normal !important;text-wrap:balance}
 }
 
+/* Seguridad privada: 4 servicios */
+.sp-sectors.sp-sectors-4,#view-seguridad .sp-sectors{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){.sp-sectors.sp-sectors-4,#view-seguridad .sp-sectors{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+#view-seginicio .sp-intro .btn-ghost-dark{color:#0D100F;border-color:#0D100F}
+

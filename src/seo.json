@@ -35,10 +35,20 @@
    "desc": "Especialistas en limpieza profesional para oficinas, comunidades, comercios, centros educativos, instalaciones industriales y espacios públicos.",
    "slug": "limpieza"
   },
+  "seginicio": {
+   "title": "Empresa de seguridad privada | GREEN SEGURIDAD",
+   "desc": "Green Seguridad es la empresa de seguridad privada del grupo Green. Protegemos eventos, empresas, comunidades, hoteles y establecimientos en toda Cataluña.",
+   "slug": "seguridad-privada"
+  },
   "seguridad": {
    "title": "Vigilantes de seguridad | GREEN SEGURIDAD",
    "desc": "Green Seguridad, la empresa de seguridad privada del grupo, presta servicios de vigilantes de seguridad para eventos, empresas y comunidades.",
-   "slug": "seguridad-privada"
+   "slug": "seguridad-privada/vigilantes-de-seguridad"
+  },
+  "segservicios": {
+   "title": "Servicios de seguridad privada | GREEN SEGURIDAD",
+   "desc": "Vigilantes de seguridad habilitados para eventos, empresas, comunidades, hoteles y establecimientos, en toda Cataluña.",
+   "slug": "seguridad-privada/servicios"
   },
   "segeventos": {
    "title": "Seguridad para eventos | GREEN SEGURIDAD",
@@ -54,6 +64,11 @@
    "title": "Seguridad para comunidades | GREEN SEGURIDAD",
    "desc": "Vigilantes de seguridad para comunidades de propietarios y urbanizaciones: portales, garajes, trasteros y zonas comunes.",
    "slug": "seguridad-para-comunidades"
+  },
+  "seghoteles": {
+   "title": "Seguridad para hoteles y establecimientos | GREEN SEGURIDAD",
+   "desc": "Vigilantes de seguridad para hoteles, restaurantes, locales de ocio y establecimientos abiertos al público, con un trato discreto y cercano con los clientes.",
+   "slug": "seguridad-para-hoteles-y-establecimientos"
   },
   "segcontacto": {
    "title": "Contacto | GREEN SEGURIDAD",

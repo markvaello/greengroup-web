@@ -8,8 +8,8 @@ Para añadir un idioma: añade su bloque en SLUG y en TITLES (y sus textos en sr
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = ['home', 'servicios', 'controladores', 'auxiliares', 'conserje', 'parking', 'limpieza',
-     'seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'segcontacto', 'nosotros', 'contacto', 'legal', '404']
-GS = {'seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'segcontacto'}
+     'seginicio', 'seguridad', 'segservicios', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles', 'segcontacto', 'nosotros', 'contacto', 'legal', '404']
+GS = {'seginicio', 'seguridad', 'segservicios', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles', 'segcontacto'}
 # blog (src/blog.json): índices y una página por entrada
 BLOG = json.load(open(os.path.join(ROOT, 'src', 'blog.json'), encoding='utf-8'))['posts']
 R = R[:-2] + ['blog', 'segblog'] + [b['id'] for b in BLOG] + R[-2:]
@@ -18,14 +18,16 @@ GS |= {'segblog'} | {b['id'] for b in BLOG if b['part'] == 'gs'}
 SLUG = {
  'es': dict(servicios='servicios', controladores='controladores-de-acceso', auxiliares='auxiliares-de-servicio',
             conserje='porteria-y-conserjeria', parking='parking', limpieza='limpieza',
-            seguridad='seguridad-privada', segeventos='seguridad-para-eventos', segempresas='seguridad-para-empresas',
+            seginicio='seguridad-privada', seguridad='seguridad-privada/vigilantes-de-seguridad', segservicios='seguridad-privada/servicios',
+            seghoteles='seguridad-para-hoteles-y-establecimientos', segeventos='seguridad-para-eventos', segempresas='seguridad-para-empresas',
             segcomunidades='seguridad-para-comunidades', segcontacto='contacto-seguridad-privada', nosotros='sobre-nosotros', contacto='contacto', legal='aviso-legal'),
 }
 TITLES = {
  'es': dict(home='Empresa de Servicios Auxiliares', servicios='Nuestros servicios',
             controladores='Controladores de acceso', auxiliares='Auxiliares de servicio',
             conserje='Portería y conserjería', parking='Gestión de parking', limpieza='Servicio de limpieza',
-            seguridad='Vigilantes de seguridad', segeventos='Seguridad para eventos',
+            seginicio='Empresa de seguridad privada', seguridad='Vigilantes de seguridad', segservicios='Servicios de seguridad privada',
+            seghoteles='Seguridad para hoteles y establecimientos', segeventos='Seguridad para eventos',
             segempresas='Seguridad para empresas y comercios', segcomunidades='Seguridad para comunidades',
             segcontacto='Contacto',
             nosotros='Sobre nosotros', contacto='Contacto', legal='Aviso legal, privacidad y cookies',

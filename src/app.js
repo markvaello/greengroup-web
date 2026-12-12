@@ -304,7 +304,7 @@ document.documentElement.classList.add('js');
     return h || 'home';
   }
 
-  var GS_ROUTES = ['seguridad', 'segeventos', 'segempresas', 'segcomunidades', 'segcontacto'];
+  var GS_ROUTES = ['seginicio', 'seguridad', 'segservicios', 'segeventos', 'segempresas', 'segcomunidades', 'seghoteles', 'segcontacto'];
   /* blog pages of Green Seguridad carry data-part="gs" */
   Array.prototype.forEach.call(document.querySelectorAll('main[data-part="gs"]'), function(m){ var r = m.id.replace(/^view-/, ''); if (GS_ROUTES.indexOf(r) === -1) GS_ROUTES.push(r); });
   var VIEW_ALIAS = {segcontacto: 'contacto'};   /* Contacto de Green Seguridad = la página Contacto con el aspecto de Green Seguridad */
@@ -1336,7 +1336,7 @@ document.documentElement.classList.add('js');
    (its width is set to the title's, and the letter size eased down only if it would need a 3rd line) */
 (function(){
   function phone(){ var b = document.querySelector('.site-header .burger'); return !!b && getComputedStyle(b).display !== 'none'; }
-  function run(){ ['servicios','controladores','auxiliares','conserje','parking','limpieza','seguridad','segeventos','segempresas','segcomunidades','nosotros','contacto'].forEach(one); }
+  function run(){ ['servicios','controladores','auxiliares','conserje','parking','limpieza','seginicio','seguridad','segservicios','segeventos','segempresas','segcomunidades','seghoteles','nosotros','contacto'].forEach(one); }
   function one(id){
     var h = document.querySelector('#view-' + id + ' > .page-head h1');
     var l = document.querySelector('#view-' + id + ' > .page-head .lede:not(.only-mobile)');

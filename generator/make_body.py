@@ -182,7 +182,7 @@ def brands(where):
 <img alt="GreenGroup" class="brand-logo brand-logo-color" src="@@ASSET:logo-gg@@" width="700" height="146"/><img alt="" aria-hidden="true" class="brand-logo brand-logo-white" src="@@ASSET:logo-gg-white@@" width="700" height="146"/>
 <span class="brand-tag" data-i18n="brand_tag_gg">{reg('brand_tag_gg', 'Servicios auxiliares')}</span>
 </a>'''
-    gs = f'''<a aria-label="Green Seguridad — Seguridad privada" class="brand brand-gs" data-i18n-attr-aria-label="{A('a_brand_gs', 'Green Seguridad — Seguridad privada')}" data-route="seguridad" href="#/seguridad">
+    gs = f'''<a aria-label="Green Seguridad — Seguridad privada" class="brand brand-gs" data-i18n-attr-aria-label="{A('a_brand_gs', 'Green Seguridad — Seguridad privada')}" data-route="seginicio" href="#/seginicio">
 <img alt="" aria-hidden="true" class="brand-mark" src="@@ASSET:logo-gs@@" width="399" height="400"/>
 <span class="brand-word"><span class="brand-word-main">GREEN</span><span class="brand-word-sub">SEGURIDAD</span><span class="brand-tag" data-i18n="brand_tag_gs">{reg('brand_tag_gs', 'Seguridad privada')}</span></span>
 </a>'''
@@ -196,9 +196,12 @@ SVC_GG = [('controladores', 'svc_ctrl', 'Controladores de acceso', 'svc_ctrl_s',
 SVC_GS = [('seguridad', 'gs_vig', 'Vigilantes de seguridad', 'gs_vig_s', 'Seguridad privada con vigilantes habilitados'),
           ('segeventos', 'gs_ev', 'Seguridad para eventos', 'gs_ev_s', 'Conciertos, festivales, fiestas y deporte'),
           ('segempresas', 'gs_emp', 'Empresas y comercios', 'gs_emp_s', 'Oficinas, naves, comercios y centros logísticos'),
-          ('segcomunidades', 'gs_com', 'Comunidades y urbanizaciones', 'gs_com_s', 'Portales, garajes y zonas comunes')]
+          ('segcomunidades', 'gs_com', 'Comunidades y urbanizaciones', 'gs_com_s', 'Portales, garajes y zonas comunes'),
+          ('seghoteles', 'gs_hot', 'Hoteles y establecimientos', 'gs_hot_s', 'Hoteles, restaurantes, ocio y locales')]
+SVC_GS_DD = SVC_GS[1:]   # desplegable «Servicios» de Green Seguridad
 GG_ROUTES = 'servicios,' + ','.join(r for r, *_ in SVC_GG)
-GS_ROUTES = ','.join(r for r, *_ in SVC_GS)
+GS_ROUTES = 'seginicio,segservicios,' + ','.join(r for r, *_ in SVC_GS)
+GS_SVC_ROUTES = 'segservicios,' + ','.join(r for r, *_ in SVC_GS_DD)
 
 def dd(items):
     return '\n'.join(f'<li><a data-route="{r}" href="#/{r}">{T("strong", k, t)}{T("small", ks, s)}</a></li>' for r, k, t, ks, s in items)
@@ -229,13 +232,17 @@ header = f'''<a class="skip-link" data-i18n="skip" data-skip-link="" href="#">{r
 <li><a class="nav-link" data-i18n="nav_nosotros" data-route="nosotros" href="#/nosotros">{reg('nav_nosotros', 'Nosotros')}</a></li>
 <li><a class="nav-link" data-i18n="nav_blog" data-route="blog" data-route-group="BLOGGG" href="#/blog">{reg('nav_blog', 'Blog')}</a></li>
 <li><a class="nav-link" data-i18n="nav_contacto" data-route="contacto" href="#/contacto">{reg('nav_contacto', 'Contacto')}</a></li>
-<li><a class="nav-link nav-link-2l nav-switch nav-to-gs" data-i18n="nav_to_gs" data-route="seguridad" data-route-group="{GS_ROUTES}" href="#/seguridad">{reg('nav_to_gs', 'Seguridad privada')}</a></li>
+<li><a class="nav-link nav-link-2l nav-switch nav-to-gs" data-i18n="nav_to_gs" data-route="seginicio" data-route-group="{GS_ROUTES}" href="#/seginicio">{reg('nav_to_gs', 'Seguridad privada')}</a></li>
 </ul>
 <ul class="nav-desktop nav-gs">
+<li><a class="nav-link" data-i18n="nav_inicio" data-route="seginicio" href="#/seginicio">Inicio</a></li>
 <li><a class="nav-link" data-i18n="nav_gs_inicio" data-route="seguridad" href="#/seguridad">{reg('nav_gs_inicio', 'Vigilantes')}</a></li>
-<li><a class="nav-link" data-i18n="nav_gs_ev" data-route="segeventos" href="#/segeventos">{reg('nav_gs_ev', 'Eventos')}</a></li>
-<li><a class="nav-link" data-i18n="nav_gs_emp" data-route="segempresas" href="#/segempresas">{reg('nav_gs_emp', 'Empresas')}</a></li>
-<li><a class="nav-link" data-i18n="nav_gs_com" data-route="segcomunidades" href="#/segcomunidades">{reg('nav_gs_com', 'Comunidades')}</a></li>
+<li class="has-dropdown">
+<a class="nav-link" data-route="segservicios" data-route-group="{GS_SVC_ROUTES}" href="#/segservicios"><span data-i18n="nav_servicios">Servicios</span> {svg('caret')}</a>
+<ul class="dropdown">
+{dd(SVC_GS_DD)}
+</ul>
+</li>
 <li><a class="nav-link" data-i18n="nav_blog" data-route="segblog" data-route-group="BLOGGS" href="#/segblog">Blog</a></li>
 <li><a class="nav-link" data-i18n="nav_contacto" data-route="segcontacto" href="#/segcontacto">Contacto</a></li>
 <li><a class="nav-link nav-link-2l nav-switch nav-to-gg" data-i18n="nav_to_gg" data-route="home" href="#/">{reg('nav_to_gg', 'Servicios auxiliares')}</a></li>
@@ -270,7 +277,7 @@ mobile = f'''<div aria-label="Menú" aria-modal="true" class="mobile-menu" data-
 <ul class="mobile-nav">
 <li><a data-i18n="nav_inicio" data-route="home" href="#/">Inicio</a></li>
 {mob_group('mob-servicios', 'mob_servicios', 'Servicios auxiliares', SVC_GG, ('mob_todos', 'Todos los servicios', 'servicios'))}
-{mob_group('mob-seguridad', 'mob_seguridad', 'Seguridad privada', SVC_GS, None)}
+{mob_group('mob-seguridad', 'mob_seguridad', 'Seguridad privada', [('seguridad', 'nav_gs_inicio', 'Vigilantes'), ('segservicios', 'mob_gs_servicios', 'Todos los servicios')] + SVC_GS_DD, ('mob_gs_inicio', 'Inicio seguridad privada', 'seginicio'))}
 <li><a data-i18n="nav_nosotros" data-route="nosotros" href="#/nosotros">Nosotros</a></li>
 <li class="only-gg"><a data-i18n="nav_blog" data-route="blog" href="#/blog">Blog</a></li>
 <li class="only-gs"><a data-i18n="nav_blog" data-route="segblog" href="#/segblog">Blog</a></li>
@@ -295,6 +302,7 @@ mobile = f'''<div aria-label="Menú" aria-modal="true" class="mobile-menu" data-
 # ------------------------------------------------------------------ INICIO
 hero_stats = '\n'.join(f'<a class="hero-stat" data-route="{r}" href="#/{r}"><b data-i18n="{k}">{t}</b><span data-i18n="{ks}">{s}</span></a>' for r, k, t, ks, s in SVC_GG[:4])
 for r, k, t, ks, s in SVC_GG + SVC_GS: reg(k, t); reg(ks, s)
+reg('mob_gs_servicios', 'Todos los servicios')
 
 def svc_card(n, route, tkey, title, dkey, desc, dkey_m, desc_m, photo, extra_cls=''):
     pn, ak, alt, pos = photo
@@ -420,7 +428,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 {T('p', 'gsb_kicker', 'Del mismo grupo', 'gs-band-kicker')}
 {T('h2', 'gsb_h', '¿Necesitas vigilantes de seguridad?', 'h-1')}
 {T('p', 'gsb_p', 'La seguridad privada del grupo la presta Green Seguridad: vigilantes de seguridad para eventos, empresas y comunidades.', 'lede', 'style="margin-top:16px"')}
-<div class="cta-actions" style="margin-top:28px">{btn('#/seguridad', 'btn_conocer_gs', 'Conocer Green Seguridad', 'btn-gs')}</div>
+<div class="cta-actions" style="margin-top:28px">{btn('#/seginicio', 'btn_conocer_gs', 'Conocer Green Seguridad', 'btn-gs')}</div>
 </div>
 <div class="gs-band-photo">{img('gs-confeti', *ALT['gsconfeti'], pos='center 30%')}</div>
 </div>
@@ -572,7 +580,7 @@ def gs_note():
 </div>
 </section>'''
 
-seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-dos', *ALT['gsdos'], 'center 35%'), crumbs([(None, 'gs_bc', 'Seguridad privada')]), 'seg_h1', 'Vigilantes de seguridad para proteger lo que importa.',
+seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-dos', *ALT['gsdos'], 'center 35%'), crumbs([('#/seginicio', 'gs_bc', 'Seguridad privada'), (None, 'nav_gs_inicio', 'Vigilantes')]), 'seg_h1', 'Vigilantes de seguridad para proteger lo que importa.',
   'Green Seguridad, la empresa de seguridad privada del grupo, presta servicios de vigilantes de seguridad para eventos, empresas y comunidades.',
   'Vigilantes de seguridad para eventos, empresas y comunidades.') + '\n' + gs_note() + f'''
 <section class="section section-paper">
@@ -623,7 +631,8 @@ seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-d
 <div class="sp-sectors">''' + ''.join(f'<a class="sp-sector reveal" href="#/{r}">{svg(ic, "sp-ico")}{T("h3", k, t)}{T("p", k + "_d", d)}<span class="sp-sector-more" data-i18n="btn_ver_mas">{reg("btn_ver_mas", "Ver más →")}</span></a>' for r, ic, k, t, d in [
   ('segeventos', 'ticket', 'gs_ev', 'Seguridad para eventos', 'Conciertos, festivales, fiestas populares y eventos deportivos.'),
   ('segempresas', 'building', 'gs_emp', 'Empresas y comercios', 'Oficinas, naves industriales, comercios y centros logísticos.'),
-  ('segcomunidades', 'key', 'gs_com', 'Comunidades y urbanizaciones', 'Portales, garajes, trasteros y zonas comunes.')]) + f'''</div>
+  ('segcomunidades', 'key', 'gs_com', 'Comunidades y urbanizaciones', 'Portales, garajes, trasteros y zonas comunes.'),
+  ('seghoteles', 'bed', 'gs_hot', 'Hoteles y establecimientos', 'Hoteles, restaurantes, locales de ocio y comercios abiertos al público.')]) + f'''</div>
 </div>
 </section>
 <section class="section section-paper2 diff-sec">
@@ -651,7 +660,7 @@ seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-d
 
 def gs_page(route, title, crumb_key, crumb_text, head, h1, lede, lede_m, feat, band, extra, cta_args):
     return main(route, title,
-        page_head(route, head, crumbs([('#/seguridad', 'gs_bc', 'Seguridad privada'), (None, crumb_key, crumb_text)]), route + '_h1', h1, lede, lede_m) + '\n' +
+        page_head(route, head, crumbs([('#/seginicio', 'gs_bc', 'Seguridad privada'), ('#/segservicios', 'nav_servicios', 'Servicios'), (None, crumb_key, crumb_text)]), route + '_h1', h1, lede, lede_m) + '\n' +
         feature(*feat) + '\n' + band + '\n' + extra + '\n' + cta(*cta_args))
 
 segeventos = gs_page('segeventos', 'Seguridad para eventos', 'gs_ev', 'Seguridad para eventos',
@@ -700,6 +709,66 @@ segcomunidades = gs_page('segcomunidades', 'Seguridad para comunidades y urbaniz
   tagband('sco_amb', '¿Dónde trabajamos?', ['Comunidades de propietarios', 'Urbanizaciones', 'Garajes', 'Complejos residenciales']),
   '',
   (('gs-igualada', *ALT['gsigualada'], 'center 30%'), 'sco_cta', '¿Necesitas vigilantes para tu comunidad?', 'Cuéntanos cómo es la comunidad y qué horario necesitáis cubrir.', [GS_PRES(), GS_CONT()]))
+
+
+seghoteles = gs_page('seghoteles', 'Seguridad para hoteles y establecimientos', 'gs_hot', 'Hoteles y establecimientos',
+  ('gs-ig-lobby', *ALT['iglobby'], 'center 40%'), 'Seguridad para hoteles y establecimientos.',
+  'Vigilantes de seguridad para hoteles, restaurantes, locales de ocio y establecimientos abiertos al público, con un trato discreto y cercano con los clientes.',
+  'Vigilantes para hoteles, restaurantes y locales.',
+  ('sho', 'Seguridad que cuida la experiencia.', ['En un hotel o un establecimiento abierto al público, la seguridad tiene que proteger sin molestar. Nuestros vigilantes trabajan con discreción, conocen el espacio y se coordinan con recepción y dirección.', 'Adaptamos el servicio a los horarios del establecimiento: noches, fines de semana, temporada alta o eventos puntuales.'],
+   'Qué hacemos', ['Vigilancia de accesos, vestíbulos y zonas comunes', 'Rondas por plantas, parking y zonas técnicas', 'Prevención de hurtos e intrusiones', 'Actuación ante incidencias y emergencias', 'Apoyo en eventos y celebraciones del establecimiento', 'Coordinación con recepción y dirección'],
+   ph('ignoche', 'gs-ig-noche', 'center 50%')),
+  tagband('sho_amb', '¿Dónde trabajamos?', ['Hoteles', 'Apartamentos turísticos', 'Restaurantes', 'Locales de ocio', 'Comercios', 'Centros culturales']),
+  '',
+  (('gs-ig-casal', *ALT['igcasal'], 'center 40%'), 'sho_cta', '¿Necesitas vigilantes para tu establecimiento?', 'Cuéntanos cómo es tu hotel o establecimiento y qué horario necesitas cubrir.', [GS_PRES(), GS_CONT()]))
+
+segservicios = main('segservicios', 'Servicios de seguridad privada', page_head('segservicios', None, crumbs([('#/seginicio', 'gs_bc', 'Seguridad privada'), (None, 'nav_servicios', 'Servicios')]), 'segservicios_h1', 'Servicios de seguridad privada.',
+  'Vigilantes de seguridad habilitados para eventos, empresas, comunidades, hoteles y establecimientos, en toda Cataluña.',
+  'Vigilantes para eventos, empresas, comunidades y hoteles.',
+  slides=[('gs-dos', 'center 35%'), ('gs-ig-festival', 'center 40%'), ('gs-igualada', 'center 30%'), ('gs-ig-noche', 'center 50%')]) + '\n' +
+  svc_sum(1, 'segeventos', 'gs_ev', 'Seguridad para eventos', 'Vigilantes para conciertos, festivales, fiestas populares y eventos deportivos, coordinados con la organización.', ['Conciertos', 'Festivales', 'Fiestas mayores', 'Deporte'], ['Vigilancia de accesos y perímetros', 'Control de aforos', 'Protección de escenarios y zonas técnicas', 'Actuación ante incidencias'], ph('igfest', 'gs-ig-festival', 'center 40%'), 'section-paper', gs=True) + '\n' +
+  svc_sum(2, 'segempresas', 'gs_emp', 'Empresas y comercios', 'Vigilantes para oficinas, naves, comercios y centros logísticos, con servicio fijo o puntual.', ['Oficinas', 'Naves', 'Comercios', 'Logística'], ['Protección de instalaciones', 'Control de accesos de personas y vehículos', 'Rondas de vigilancia', 'Prevención de hurtos'], ph('igcasal', 'gs-ig-casal', 'center 35%'), 'section-paper2', gs=True) + '\n' +
+  svc_sum(3, 'segcomunidades', 'gs_com', 'Comunidades y urbanizaciones', 'Vigilancia de portales, garajes, trasteros y zonas comunes, en coordinación con la administración de fincas.', ['Comunidades', 'Urbanizaciones', 'Garajes', 'Residenciales'], ['Vigilancia de zonas comunes', 'Control de accesos', 'Rondas periódicas', 'Coordinación con conserjería'], ph('gsigualada', 'gs-igualada', 'center 30%'), 'section-paper', gs=True) + '\n' +
+  svc_sum(4, 'seghoteles', 'gs_hot', 'Hoteles y establecimientos', 'Vigilantes discretos para hoteles, restaurantes, locales de ocio y establecimientos abiertos al público.', ['Hoteles', 'Restaurantes', 'Ocio', 'Comercios'], ['Vigilancia de accesos y vestíbulos', 'Rondas por plantas y parking', 'Prevención de hurtos e intrusiones', 'Coordinación con recepción'], ph('iglobby', 'gs-ig-lobby', 'center 40%'), 'section-paper2', gs=True) + '\n' +
+  cta(('gs-pirotecnia', 'alt_gspiro', 'Vigilante de Green Seguridad junto al escenario de un concierto', 'center 40%'), 'sgs_cta', '¿Necesitas vigilantes de seguridad?', 'Cuéntanos tu caso y te preparamos una propuesta a medida, sin compromiso.', [GS_PRES(), GS_CONT()]))
+
+seginicio = main('seginicio', 'Green Seguridad', page_head('seginicio', None, crumbs([(None, 'gs_bc', 'Seguridad privada')]), 'seginicio_h1', 'Seguridad privada con vigilantes habilitados.',
+  'Green Seguridad es la empresa de seguridad privada del grupo Green. Protegemos eventos, empresas, comunidades, hoteles y establecimientos en toda Cataluña.',
+  'Vigilantes de seguridad habilitados en toda Cataluña.',
+  slides=[('gs-pirotecnia', 'center 40%'), ('gs-dos', 'center 35%'), ('gs-ig-festival', 'center 40%'), ('gs-tres', 'center 30%'), ('gs-ig-noche', 'center 50%'), ('gs-igualada', 'center 30%')]) + f"""
+<section class="section section-paper">
+<div class="container">
+<div class="two-col sp-intro reveal">
+<div>
+{T('h2', 'sgi_h2', 'Tu seguridad, en buenas manos.', 'h-2')}
+{T('p', 'sgi_p1', 'Ponemos a tu disposición vigilantes de seguridad habilitados por el Ministerio del Interior, seleccionados para cada servicio y supervisados en todo momento.', 'lede', 'style="margin-top:20px;color:var(--body-dim)"')}
+{T('p', 'sgi_p2', 'Estudiamos cada espacio, definimos contigo el plan de seguridad y te damos un único interlocutor durante todo el servicio.', 'lede', 'style="margin-top:14px;color:var(--body-dim)"')}
+<div class="cta-actions" style="margin-top:28px">{btn('#/seguridad', 'btn_ver_vig', 'Conoce a nuestros vigilantes')}{btn('#/segservicios', 'btn_ver_svcs', 'Ver servicios', 'btn-ghost-dark')}</div>
+</div>
+<div class="sp-photo">{img('gs-ig-festival', *ALT['igfest'], pos='center 40%')}</div>
+</div>
+</div>
+</section>
+<section class="section section-navy">
+<div class="container">
+<div class="reveal" style="max-width:640px;margin-bottom:48px">
+{T('h2', 'sgi_svc_h', 'Nuestros servicios.', 'h-1', 'style="color:var(--ink-text)"')}
+</div>
+<div class="sp-sectors sp-sectors-4">""" + ''.join(f'<a class="sp-sector reveal" href="#/{r}">{svg(ic, "sp-ico")}{T("h3", k, t)}{T("p", k + "_d", d)}<span class="sp-sector-more" data-i18n="btn_ver_mas">Ver más →</span></a>' for r, ic, k, t, d in [
+  ('segeventos', 'ticket', 'gs_ev', 'Seguridad para eventos', 'Conciertos, festivales, fiestas populares y eventos deportivos.'),
+  ('segempresas', 'building', 'gs_emp', 'Empresas y comercios', 'Oficinas, naves industriales, comercios y centros logísticos.'),
+  ('segcomunidades', 'key', 'gs_com', 'Comunidades y urbanizaciones', 'Portales, garajes, trasteros y zonas comunes.'),
+  ('seghoteles', 'bed', 'gs_hot', 'Hoteles y establecimientos', 'Hoteles, restaurantes, locales de ocio y comercios abiertos al público.')]) + """</div>
+</div>
+</section>
+""" + why('sgi_why', '¿Por qué Green Seguridad?', [
+  ('Vigilantes habilitados', 'Todo nuestro personal de seguridad está habilitado por el Ministerio del Interior.'),
+  ('Empresa autorizada', 'Inscrita en el Registro Nacional de Seguridad Privada con el nº RSP 2026/003.'),
+  ('Servicio a medida', 'Estudiamos cada espacio y adaptamos el número de vigilantes, los turnos y el protocolo.'),
+  ('Respuesta rápida', 'Actuación ágil ante incidencias y cobertura de bajas para que el servicio no se detenga.'),
+  ('Un solo interlocutor', 'Una persona de contacto que conoce tu servicio y responde cuando lo necesitas.'),
+  ('Grupo Green', 'Si lo necesitas, coordinamos vigilantes con controladores y auxiliares de GreenGroup.')], ['shield', 'medal', 'sliders', 'bolt', 'headset', 'people']) + '\n' + gs_note() + '\n' + \
+  cta(('gs-dos', *ALT['gsdos'], 'center 35%'), 'sgi_cta', '¿Hablamos de tu seguridad?', 'Cuéntanos qué necesitas y te preparamos una propuesta sin compromiso.', [GS_PRES(), GS_CONT()]))
 
 # ------------------------------------------------------------------ NOSOTROS
 def about_block(i, ic, t, d, alt=False):
@@ -755,7 +824,7 @@ nosotros = main('nosotros', 'Nosotros', page_head('nosotros', ('gg-hotelarts', *
 {T('p', 'grp_gg_d', 'Controladores de acceso, auxiliares de servicio, portería y conserjería, parking y limpieza.')}
 <span class="btn btn-line" data-i18n="btn_ver_servicios">{reg('btn_ver_servicios', 'Ver servicios →')}</span>
 </a>
-<a class="diff-card diff-gs" href="#/seguridad">
+<a class="diff-card diff-gs" href="#/seginicio">
 <img alt="Green Seguridad" class="diff-logo" src="@@ASSET:logo-gs@@" loading="lazy" width="399" height="400"/>
 {T('h3', 'grp_gs_t', 'Seguridad privada')}
 {T('p', 'grp_gs_d', 'Vigilantes de seguridad para eventos, empresas y comunidades.')}
@@ -824,7 +893,7 @@ cont_head = f'''<header class="page-head">
 {slides('only-gg', [('gg-hotelarts', 'center 45%'), ('gg-igualada', 'center 40%'), ('gg-cycling', 'center 50%'), ('gg-malalts', 'center 45%')])}
 {slides('only-gs', [('gs-dos', 'center 35%'), ('gs-ig-festival', 'center 45%'), ('gs-confeti', 'center 30%'), ('gs-ig-noche', 'center 55%')])}
 <div class="container page-head-inner">
-<p class="breadcrumb"><a data-i18n="nav_inicio" href="#/">Inicio</a> <span data-i18n="bc_sep">/</span> <span class="only-gs-i"><a data-i18n="gs_bc" href="#/seguridad">Seguridad privada</a> <span data-i18n="bc_sep">/</span> </span><span data-i18n="nav_contacto">Contacto</span></p>
+<p class="breadcrumb"><a data-i18n="nav_inicio" href="#/">Inicio</a> <span data-i18n="bc_sep">/</span> <span class="only-gs-i"><a data-i18n="gs_bc" href="#/seginicio">Seguridad privada</a> <span data-i18n="bc_sep">/</span> </span><span data-i18n="nav_contacto">Contacto</span></p>
 {T('h1', 'cont_h1', 'Contacta con nosotros.', 'h-display', 'style="margin-top:20px"')}
 {T('p', 'contacto_lede', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderte sin compromiso.', 'lede only-desktop')}
 {T('p', 'contacto_lede_m', 'Presupuestos, información o visitas, sin compromiso.', 'lede only-mobile')}
@@ -1002,7 +1071,7 @@ def bcard(b, cls='blog-card'):
 </div></a>"""
 def blog_index(part):
     i = BLOG_INFO[part]; r = i['route']
-    crumb = crumbs(([('#/seguridad', 'gs_bc', 'Seguridad privada')] if part == 'gs' else []) + [(None, 'nav_blog', 'Blog')])
+    crumb = crumbs(([('#/seginicio', 'gs_bc', 'Seguridad privada')] if part == 'gs' else []) + [(None, 'nav_blog', 'Blog')])
     v = main(r, 'Blog', page_head(r, i.get('head'), crumb, r + '_h1', i['h1'], i['lede'], i['lede']) + f"""
 <section class="section section-paper blog-index">
 <div class="container">
@@ -1014,7 +1083,7 @@ def blog_index(part):
     return v.replace('<main ', '<main data-part="gs" ', 1) if part == 'gs' else v
 def blog_post(b):
     k = b['id']; part = b['part']; i = BLOG_INFO[part]
-    crumb = crumbs(([('#/seguridad', 'gs_bc', 'Seguridad privada')] if part == 'gs' else []) + [('#/' + i['route'], 'nav_blog', 'Blog'), (None, k + '_bc', fecha(b['date']))])
+    crumb = crumbs(([('#/seginicio', 'gs_bc', 'Seguridad privada')] if part == 'gs' else []) + [('#/' + i['route'], 'nav_blog', 'Blog'), (None, k + '_bc', fecha(b['date']))])
     paras = '\n'.join(T('p', f'{k}_p{n}', t) for n, t in enumerate(b['body']))
     src = ''.join(f'<li><a href="{html.escape(u)}" rel="noopener" target="_blank">{html.escape(t)}</a></li>' for t, u in b.get('sources', []))
     cta_r = '#/segcontacto' if part == 'gs' else '#/contacto'
@@ -1104,7 +1173,7 @@ footer = f'''<footer class="site-footer">
 </div>
 </div>'''
 
-body = '\n'.join([header, mobile, home, servicios, controladores, auxiliares, conserje, parking, limpieza, seguridad, segeventos, segempresas, segcomunidades, nosotros, contacto, legal, e404] + blog_views + [blog_strip_html, footer]) + '\n'
+body = '\n'.join([header, mobile, home, servicios, controladores, auxiliares, conserje, parking, limpieza, seginicio, seguridad, segservicios, segeventos, segempresas, segcomunidades, seghoteles, nosotros, contacto, legal, e404] + blog_views + [blog_strip_html, footer]) + '\n'
 body = body.replace('BLOGGG', ','.join(b['id'] for b in bposts('gg'))).replace('BLOGGS', ','.join(b['id'] for b in bposts('gs')))
 open(OUT, 'w', encoding='utf-8').write(body)
 TITLES = {r: t for r, t in re.findall(r'data-page-title="([^"]*)" hidden="" id="view-([a-z0-9]+)"', body)[::1] and [(m[1], html.unescape(m[0])) for m in re.findall(r'data-page-title="([^"]*)" hidden="" id="view-([a-z0-9]+)"', body)]}
