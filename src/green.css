@@ -506,3 +506,32 @@ body.no-blog-strip .blog-strip{display:none}
 .blog-month + .blog-month{margin-top:64px}
 .blog-month-h{font-family:"Poppins",sans-serif;font-weight:600;font-size:26px;color:#1E2A31;margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid rgba(30,42,49,.14)}
 @media (max-width:640px){.blog-month + .blog-month{margin-top:40px}.blog-month-h{font-size:21px;margin-bottom:16px}}
+/* Portada: tarjetas de los 6 servicios más compactas */
+#servicios-preview .grid-svc{gap:18px}
+#servicios-preview .grid-svc .service-card{padding:24px 22px 22px;gap:8px}
+#servicios-preview .service-card p{flex:0 1 auto;font-size:14.5px;line-height:1.5;min-height:4.5em}
+#servicios-preview .service-card-media{margin-top:12px}
+#servicios-preview .service-card-img{aspect-ratio:16/10}
+#servicios-preview .service-card-cta{padding:10px 12px}
+#view-home .home-svc-head{margin-bottom:36px !important}
+@media (min-width:641px){#servicios-preview .service-card h3{font-size:20px}}
+@media (max-width:640px){
+  #servicios-preview .grid-svc{gap:10px}
+  #servicios-preview .grid-svc .service-card{padding:14px 10px 10px;gap:4px}
+  #servicios-preview .service-card p{font-size:12px;min-height:0}
+  #servicios-preview .service-card-media{margin-top:8px}
+  #servicios-preview .service-card-img{aspect-ratio:4/3}
+  #servicios-preview .service-card-cta{padding:7px 8px}
+  #view-home .home-svc-head{margin-bottom:20px !important}
+}
+@media (min-width:641px){
+  #servicios-preview .grid-4 .service-card-img{aspect-ratio:16/10}
+  #servicios-preview .service-card p{min-height:6em}
+}
+#servicios-preview .service-card h3{margin:0}
+#servicios-preview .service-card > *{margin-top:0;margin-bottom:0}
+@media (min-width:641px){#servicios-preview .grid-4 .card-head{min-height:0}}
+@media (max-width:640px){
+  #servicios-preview .grid-4 .service-card .card-head{min-height:2.3em;align-items:center}
+  #servicios-preview .grid-4 .service-card > p.only-mobile{font-size:12.5px;line-height:1.45;min-height:4.35em;margin:0}
+}

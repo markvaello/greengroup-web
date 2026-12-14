@@ -3356,6 +3356,35 @@ body.no-blog-strip .blog-strip{display:none}
 .blog-month + .blog-month{margin-top:64px}
 .blog-month-h{font-family:"Poppins",sans-serif;font-weight:600;font-size:26px;color:#1E2A31;margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid rgba(30,42,49,.14)}
 @media all{.blog-month + .blog-month{margin-top:40px}.blog-month-h{font-size:21px;margin-bottom:16px}}
+/* Portada: tarjetas de los 6 servicios más compactas */
+#servicios-preview .grid-svc{gap:18px}
+#servicios-preview .grid-svc .service-card{padding:24px 22px 22px;gap:8px}
+#servicios-preview .service-card p{flex:0 1 auto;font-size:14.5px;line-height:1.5;min-height:4.5em}
+#servicios-preview .service-card-media{margin-top:12px}
+#servicios-preview .service-card-img{aspect-ratio:16/10}
+#servicios-preview .service-card-cta{padding:10px 12px}
+#view-home .home-svc-head{margin-bottom:36px !important}
+@media not all{#servicios-preview .service-card h3{font-size:20px}}
+@media all{
+  #servicios-preview .grid-svc{gap:10px}
+  #servicios-preview .grid-svc .service-card{padding:14px 10px 10px;gap:4px}
+  #servicios-preview .service-card p{font-size:12px;min-height:0}
+  #servicios-preview .service-card-media{margin-top:8px}
+  #servicios-preview .service-card-img{aspect-ratio:4/3}
+  #servicios-preview .service-card-cta{padding:7px 8px}
+  #view-home .home-svc-head{margin-bottom:20px !important}
+}
+@media not all{
+  #servicios-preview .grid-4 .service-card-img{aspect-ratio:16/10}
+  #servicios-preview .service-card p{min-height:6em}
+}
+#servicios-preview .service-card h3{margin:0}
+#servicios-preview .service-card > *{margin-top:0;margin-bottom:0}
+@media not all{#servicios-preview .grid-4 .card-head{min-height:0}}
+@media all{
+  #servicios-preview .grid-4 .service-card .card-head{min-height:2.3em;align-items:center}
+  #servicios-preview .grid-4 .service-card > p.only-mobile{font-size:12.5px;line-height:1.45;min-height:4.35em;margin:0}
+}
 
 /* copia automática: primera sección de la portada de seguridad privada */
 #view-seginicio .hero::before{background-image:radial-gradient(circle at 82% 12%, rgba(var(--acc-rgb),.18), transparent 42%)}
@@ -3586,7 +3615,7 @@ html.mobile-preview .wa-float{right:max(18px,calc(50% - 195px + 18px))}
 </div>
 <main class="route-view" data-page-title="GREEN GROUP" hidden="" id="view-home">
 <section class="hero">
-<div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="assets/gg-hotelarts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-malalts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gs-dos.webp" style="object-position:center 35%"/><img alt="" decoding="async" src="assets/gg-costabreve.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-parking.webp" style="object-position:center 55%"/><img alt="" decoding="async" src="assets/gs-igualada.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-conserje-2.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/hero-poster.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-tres.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-cycling.webp" style="object-position:center 50%"/><img alt="" decoding="async" src="assets/gg-clotilde.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-azul.webp" style="object-position:center 100%"/><img alt="" decoding="async" src="assets/gg-conserje-1.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-lasala.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-igualada.webp" style="object-position:center 40%"/></div>
+<div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="assets/gg-hotelarts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-malalts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-costabreve.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-parking.webp" style="object-position:center 55%"/><img alt="" decoding="async" src="assets/hero-poster.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-tres.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-cycling.webp" style="object-position:center 50%"/><img alt="" decoding="async" src="assets/gg-clotilde.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-azul.webp" style="object-position:center 72%"/><img alt="" decoding="async" src="assets/gg-lasala.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-igualada.webp" style="object-position:center 40%"/></div>
 <div class="hero-bg-overlay"></div>
 <div class="container hero-grid">
 <div>
@@ -4408,7 +4437,7 @@ html.mobile-preview .wa-float{right:max(18px,calc(50% - 195px + 18px))}
 </main>
 <main class="route-view" data-page-title="Green Seguridad" hidden="" id="view-seginicio">
 <section class="hero">
-<div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="assets/gs-pirotecnia.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-dos.webp" style="object-position:center 35%"/><img alt="" decoding="async" src="assets/gs-ig-festival.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-tres.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gs-ig-noche.webp" style="object-position:center 50%"/><img alt="" decoding="async" src="assets/gs-igualada.webp" style="object-position:center 30%"/></div>
+<div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="assets/gs-tres.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gs-ig-festival.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-ig-noche.webp" style="object-position:center 50%"/><img alt="" decoding="async" src="assets/gs-pirotecnia.webp" style="object-position:center 62%"/><img alt="" decoding="async" src="assets/gs-dos.webp" style="object-position:center 42%"/><img alt="" decoding="async" src="assets/gs-igualada.webp" style="object-position:center 46%"/></div>
 <div class="hero-bg-overlay"></div>
 <div class="container hero-grid">
 <div>
