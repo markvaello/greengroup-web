@@ -405,9 +405,9 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 <div class="container gs-band-grid reveal">
 <div class="gs-band-logo"><img alt="Green Seguridad" src="@@ASSET:logo-gs@@" loading="lazy" width="399" height="400"/></div>
 <div>
-{T('p', 'gsb_kicker', 'Del mismo grupo', 'gs-band-kicker')}
-{T('h2', 'gsb_h', '¿Necesitas vigilantes de seguridad?', 'h-1')}
-{T('p', 'gsb_p', 'La seguridad privada del grupo la presta Green Seguridad: vigilantes de seguridad para eventos, empresas y comunidades.', 'lede', 'style="margin-top:16px"')}
+<h2 class="h-1 gsb-h">{T('span', 'gsb_h1', '¿Necesita vigilantes')} {T('span', 'gsb_h2', 'de seguridad?')}</h2>
+{T('p', 'gsb_p2', 'Empresa de seguridad privada RSP 2026/003.', 'lede', 'style="margin-top:16px"')}
+{T('p', 'gsb_p3', 'Servicios de vigilancia y seguridad.', 'lede', 'style="margin-top:2px"')}
 <div class="cta-actions" style="margin-top:28px">{btn('#/seginicio', 'btn_conocer_gs', 'Conocer Green Seguridad', 'btn-gs')}</div>
 </div>
 <div class="gs-band-photo">{img('gs-confeti', *ALT['gsconfeti'], pos='center 30%')}</div>
