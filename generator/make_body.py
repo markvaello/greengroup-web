@@ -347,22 +347,13 @@ ALT = {
 def ph(k, name, pos='center 50%'): a, t = ALT[k]; return (name, a, t, pos)
 
 def home_why(w):
-    """Inicio: «¿Por qué escogernos?» con Transparencia y seriedad + foto, los 6 puntos y debajo las cifras."""
-    intro = f"""<div class="two-col why-us reveal">
-<div>
-{T('h3', 'whyus_t', 'Transparencia y seriedad', 'why-us-sub')}
-{T('p', 'whyus_p', 'La satisfacción de nuestros clientes es nuestra mejor carta de presentación. Nos esforzamos cada día por ofrecer un servicio eficaz, cercano y de calidad, lo que se refleja en la confianza que depositan en nosotros año tras año.', 'lede')}
-</div>
-<div class="why-us-photo">{img('gs-tres', *ALT['gstres'], pos='center 40%')}</div>
-</div>
-"""
+    """Inicio: «¿Por qué escogernos?»: los 6 puntos y debajo las cifras."""
     stats = f"""<div class="stats-row why-stats reveal">
 <div class="stat"><b class="stat-num" data-count="80">80</b>{T('span', 'stat_aux', 'Auxiliares')}</div>
 <div class="stat"><b class="stat-num" data-count="120">120</b>{T('span', 'stat_cli', 'Clientes')}</div>
 <div class="stat"><b class="stat-num" data-count="540">540</b>{T('span', 'stat_proj', 'Proyectos realizados')}</div>
 </div>
 """
-    w = w.replace('<div class="grid-3">', intro + '<div class="grid-3">', 1)
     i = w.rindex('</div>\n</section>')
     return w[:i] + stats + w[i:]
 
