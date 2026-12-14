@@ -3165,4 +3165,8 @@ body.no-blog-strip .blog-strip{display:none}
 @media (max-width:640px){
   #view-home .why-stats{margin-top:32px}
 }
+.stat-fig{display:flex;align-items:baseline}
+.stat-plus{font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:clamp(2.6rem,calc(5 * var(--vw, 1vw)),3.8rem);line-height:1;color:#1E2A31;margin-right:2px}
+#view-home .why-stats .stat-plus{color:var(--brass-bright,#00D084)}
+@media (max-width:640px){.stat-plus{font-size:30px}}
 

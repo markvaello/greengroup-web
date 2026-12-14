@@ -3278,6 +3278,10 @@ body.no-blog-strip .blog-strip{display:none}
 @media all{
   #view-home .why-stats{margin-top:32px}
 }
+.stat-fig{display:flex;align-items:baseline}
+.stat-plus{font-family:"Poppins",Arial,sans-serif;font-weight:700;font-size:clamp(2.6rem,calc(5 * var(--vw, 1vw)),3.8rem);line-height:1;color:#1E2A31;margin-right:2px}
+#view-home .why-stats .stat-plus{color:var(--brass-bright,#00D084)}
+@media all{.stat-plus{font-size:30px}}
 
 </style>
 
@@ -3545,9 +3549,9 @@ html.mobile-preview .wa-float{right:max(18px,calc(50% - 195px + 18px))}
 <p data-i18n="home_why_d6">El cliente es el centro de todo lo que hacemos: adaptamos nuestras soluciones a sus protocolos y necesidades.</p>
 </div></div>
 <div class="stats-row why-stats reveal">
-<div class="stat"><b class="stat-num" data-count="80">80</b><span data-i18n="stat_aux">Auxiliares</span></div>
-<div class="stat"><b class="stat-num" data-count="120">120</b><span data-i18n="stat_cli">Clientes</span></div>
-<div class="stat"><b class="stat-num" data-count="540">540</b><span data-i18n="stat_proj">Proyectos realizados</span></div>
+<div class="stat"><b class="stat-num" data-count="100">100</b><span data-i18n="stat_aux">Auxiliares</span></div>
+<div class="stat"><b class="stat-num" data-count="210">210</b><span data-i18n="stat_cli">Clientes</span></div>
+<div class="stat"><div class="stat-fig"><b class="stat-plus">+</b><b class="stat-num" data-count="1000">1000</b></div><span data-i18n="stat_proj">Proyectos realizados</span></div>
 </div>
 </div>
 </section>
