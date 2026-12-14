@@ -396,21 +396,9 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 <div class="stat"><b class="stat-num" data-count="120">120</b>{T('span', 'stat_cli', 'Clientes')}</div>
 <div class="stat"><b class="stat-num" data-count="540">540</b>{T('span', 'stat_proj', 'Proyectos realizados')}</div>
 </div>
-<div class="reveal" style="max-width:700px;margin:72px 0 40px">
-{T('h2', 'testi_h', 'Lo que dicen nuestros clientes.', 'h-1')}
-{T('p', 'testi_p', 'La satisfacción de nuestros clientes es nuestra mejor carta de presentación.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
-</div>
-<div class="testi-grid reveal">
-''' + '\n'.join(f'''<figure class="testi">
-<blockquote>{T('p', f'testi_q{i+1}', q)}</blockquote>
-<figcaption><b>{org}</b>{T('span', f'testi_r{i+1}', role)}</figcaption>
-</figure>''' for i, (q, org, role) in enumerate([
-  ('«Desde que contratamos sus auxiliares, la atención en nuestra recepción ha mejorado notablemente. Son puntuales, educados y muy resolutivos.»', 'Ajuntament de Terrassa', 'Turismo'),
-  ('«Excelente servicio. Los auxiliares se adaptaron perfectamente a nuestras rutinas y siempre están atentos a cualquier necesidad. Muy recomendables.»', 'Ajuntament de Bossòst', 'Alcalde'),
-  ('«Valoramos mucho la discreción y profesionalidad de su equipo. Da tranquilidad contar con personas tan implicadas.»', 'Ajuntament de Les', 'Concejal'),
-  ('«Hace tiempo que trabajamos con GreenGroup y estamos muy satisfechos de su compromiso y seriedad.»', 'Ajuntament de Sant Celoni', 'Turismo'),
-  ('«Todo ha sido muy fácil. Se adaptaron a nuestras necesidades.»', 'Ajuntament de Sant Climent', 'Turismo'),
-  ('«Trato amable y de confianza. Personal muy atento.»', 'Ajuntament de Piera', 'Turismo')])) + f'''
+<div class="reveal" style="max-width:700px;margin:72px 0 0">
+{T('h2', 'grev_h', 'Opiniones en Google.', 'h-1')}
+{T('p', 'grev_p', 'Lo que dicen de nosotros quienes ya han trabajado con GreenGroup.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
 </div>
 <div class="greviews reveal">
 <div class="greviews-head">

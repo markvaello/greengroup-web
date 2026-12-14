@@ -350,7 +350,7 @@ a.diff-card:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){.greviews-track{animation:none}.greviews-viewport{overflow-x:auto}.greviews-group[aria-hidden]{display:none}}
 @media (max-width:640px){
   /* Reseñas de Google: pedidas en la vista de ordenador, de momento ocultas en móvil */
-  .greviews{margin-top:40px;display:none}
+  .greviews{margin-top:32px}
   .greviews-viewport{margin:0 -20px}
   .grev{width:260px;padding:18px}
   .greviews-track{animation-duration:55s}
