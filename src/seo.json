@@ -82,7 +82,7 @@
   },
   "contacto": {
    "title": "Contacto | GREEN GROUP",
-   "desc": "Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderle sin compromiso.",
+   "desc": "Reciba su presupuesto o más información ahora sin ningún compromiso.",
    "slug": "contacto"
   },
   "blog": {
@@ -96,14 +96,14 @@
    "slug": "seguridad-privada/blog"
   },
   "gb20261214": {
-   "title": "Conserje en la comunidad: cómo se decide y cómo se reparte su coste | GREEN GROUP",
-   "desc": "Muchas comunidades se plantean contratar un conserje o cambiar cómo lo pagan. Le explicamos qué conviene saber antes de llevarlo a la junta.",
-   "slug": "blog/conserje-en-la-comunidad-como-se-decide-y-se-reparte"
+   "title": "Cenas de empresa, cotillones y Fin de Año: cómo preparar el acceso a sus fiestas | GREEN GROUP",
+   "desc": "Llegan las semanas con más celebraciones del año. Le contamos qué conviene tener previsto en la puerta y en la sala para que la fiesta salga bien.",
+   "slug": "blog/cenas-de-empresa-y-fin-de-ano-control-de-acceso"
   },
   "sb20261214": {
-   "title": "El nuevo perfil del vigilante de seguridad: más formación y más tecnología | GREEN SEGURIDAD",
-   "desc": "El sector de la seguridad privada necesita más profesionales y cada vez mejor preparados. Le contamos cómo está cambiando el trabajo del vigilante.",
-   "slug": "seguridad-privada/blog/nuevo-perfil-del-vigilante-de-seguridad"
+   "title": "Vacaciones de Navidad: cómo proteger las instalaciones que se quedan vacías | GREEN SEGURIDAD",
+   "desc": "Oficinas cerradas, naves sin actividad y vecinos de viaje. Le explicamos cómo reforzar la seguridad durante las fiestas.",
+   "slug": "seguridad-privada/blog/vacaciones-de-navidad-instalaciones-vacias"
   },
   "gb20261207": {
    "title": "Falta de controladores de acceso: por qué cuesta cubrir la puerta | GREEN GROUP",

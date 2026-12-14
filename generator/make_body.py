@@ -434,7 +434,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 </div>
 </div>
 </section>
-{cta(('gg-cycling', *ALT['cycling'], 'center 55%'), 'home_cta', '¿Hablamos de su próximo servicio?', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderle sin compromiso.', [CTA_PRES(), CTA_CONT()])}''')
+{cta(('gg-cycling', *ALT['cycling'], 'center 55%'), 'home_cta', '¿Hablamos de su próximo servicio?', 'Reciba su presupuesto o más información ahora sin ningún compromiso.', [CTA_PRES(), CTA_CONT()])}''')
 
 # ------------------------------------------------------------------ SERVICIOS
 def svc_sum(n, route, tkey, title, lede, tag_items, checks, photo, sec, gs=False):
@@ -897,7 +897,7 @@ cont_head = f'''<header class="page-head">
 <div class="container page-head-inner">
 <p class="breadcrumb"><a data-i18n="nav_inicio" href="#/">Inicio</a> <span data-i18n="bc_sep">/</span> <span class="only-gs-i"><a data-i18n="gs_bc" href="#/seginicio">Seguridad privada</a> <span data-i18n="bc_sep">/</span> </span><span data-i18n="nav_contacto">Contacto</span></p>
 {T('h1', 'cont_h1', 'Contacte con nosotros.', 'h-display', 'style="margin-top:20px"')}
-{T('p', 'contacto_lede', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderle sin compromiso.', 'lede only-desktop')}
+{T('p', 'contacto_lede', 'Reciba su presupuesto o más información ahora sin ningún compromiso.', 'lede only-desktop')}
 {T('p', 'contacto_lede_m', 'Presupuestos, información o visitas, sin compromiso.', 'lede only-mobile')}
 </div>
 </header>'''
