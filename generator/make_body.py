@@ -346,6 +346,26 @@ ALT = {
 }
 def ph(k, name, pos='center 50%'): a, t = ALT[k]; return (name, a, t, pos)
 
+def home_why(w):
+    """Inicio: «¿Por qué escogernos?» con Transparencia y seriedad + foto, los 6 puntos y debajo las cifras."""
+    intro = f"""<div class="two-col why-us reveal">
+<div>
+{T('h3', 'whyus_t', 'Transparencia y seriedad', 'why-us-sub')}
+{T('p', 'whyus_p', 'La satisfacción de nuestros clientes es nuestra mejor carta de presentación. Nos esforzamos cada día por ofrecer un servicio eficaz, cercano y de calidad, lo que se refleja en la confianza que depositan en nosotros año tras año.', 'lede')}
+</div>
+<div class="why-us-photo">{img('gs-tres', *ALT['gstres'], pos='center 40%')}</div>
+</div>
+"""
+    stats = f"""<div class="stats-row why-stats reveal">
+<div class="stat"><b class="stat-num" data-count="80">80</b>{T('span', 'stat_aux', 'Auxiliares')}</div>
+<div class="stat"><b class="stat-num" data-count="120">120</b>{T('span', 'stat_cli', 'Clientes')}</div>
+<div class="stat"><b class="stat-num" data-count="540">540</b>{T('span', 'stat_proj', 'Proyectos realizados')}</div>
+</div>
+"""
+    w = w.replace('<div class="grid-3">', intro + '<div class="grid-3">', 1)
+    i = w.rindex('</div>\n</section>')
+    return w[:i] + stats + w[i:]
+
 home = main('home', 'GREEN GROUP', f'''<section class="hero">
 <div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="@@ASSET:gg-hotelarts@@" style="object-position:center 45%"/><img alt="" decoding="async" src="@@ASSET:gg-malalts@@" style="object-position:center 45%"/><img alt="" decoding="async" src="@@ASSET:gs-dos@@" style="object-position:center 35%"/><img alt="" decoding="async" src="@@ASSET:gg-costabreve@@" style="object-position:center 40%"/><img alt="" decoding="async" src="@@ASSET:gg-parking@@" style="object-position:center 55%"/><img alt="" decoding="async" src="@@ASSET:gs-igualada@@" style="object-position:center 30%"/><img alt="" decoding="async" src="@@ASSET:gg-conserje-2@@" style="object-position:center 45%"/><img alt="" decoding="async" src="@@ASSET:hero-poster@@" style="object-position:center 40%"/><img alt="" decoding="async" src="@@ASSET:gs-tres@@" style="object-position:center 30%"/><img alt="" decoding="async" src="@@ASSET:gg-cycling@@" style="object-position:center 50%"/><img alt="" decoding="async" src="@@ASSET:gg-clotilde@@" style="object-position:center 30%"/><img alt="" decoding="async" src="@@ASSET:gg-azul@@" style="object-position:center 100%"/><img alt="" decoding="async" src="@@ASSET:gg-conserje-1@@" style="object-position:center 45%"/><img alt="" decoding="async" src="@@ASSET:gg-lasala@@" style="object-position:center 40%"/><img alt="" decoding="async" src="@@ASSET:gg-igualada@@" style="object-position:center 40%"/></div>
 <div class="hero-bg-overlay"></div>
@@ -381,22 +401,17 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 </div>
 </div>
 </section>
-{why('home_why', '¿Por qué escogernos?', [
+{home_why(why('home_why', '¿Por qué escogernos?', [
   ('Seriedad', 'Ofrecemos un servicio serio, cercano y de calidad, con una visión moderna, flexible y adaptada a las necesidades reales de cada cliente.'),
   ('Experiencia', 'Combinamos la frescura de una empresa joven con más de una década de experiencia de nuestros profesionales.'),
   ('Personal formado', 'Personal seleccionado, motivado, uniformado y en constante formación, con formación específica en todo tipo de eventos.'),
   ('Cobertura 24/7', 'Turnos de mañana, tarde, noche y fines de semana, desde pocas horas hasta coberturas fijas o de larga duración.'),
   ('Supervisión', 'Supervisión constante, seguimiento de calidad y cobertura ante incidencias o bajas.'),
   ('Atención personalizada', 'El cliente es el centro de todo lo que hacemos: adaptamos nuestras soluciones a sus protocolos y necesidades.')],
-  ['shield', 'medal', 'person', 'clock', 'eye', 'headset'])}
+  ['shield', 'medal', 'person', 'clock', 'eye', 'headset']))}
 <section class="section section-paper stats-sec">
 <div class="container">
-<div class="stats-row reveal">
-<div class="stat"><b class="stat-num" data-count="80">80</b>{T('span', 'stat_aux', 'Auxiliares')}</div>
-<div class="stat"><b class="stat-num" data-count="120">120</b>{T('span', 'stat_cli', 'Clientes')}</div>
-<div class="stat"><b class="stat-num" data-count="540">540</b>{T('span', 'stat_proj', 'Proyectos realizados')}</div>
-</div>
-<div class="reveal" style="max-width:700px;margin:72px 0 0">
+<div class="reveal" style="max-width:700px">
 {T('h2', 'grev_h', 'Opiniones en Google.', 'h-1')}
 {T('p', 'grev_p', 'Lo que dicen de nosotros quienes ya han trabajado con GreenGroup.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
 </div>
