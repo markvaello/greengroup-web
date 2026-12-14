@@ -140,13 +140,13 @@ def faq(prefix, title, lede, qa, sec='section-paper', sid=None):
 </div>
 </section>'''
 
-def place_pills(prefix, places):
-    return '<div class="place-pills">' + ''.join(T('span', f'{prefix}_pl{i+1}', t, 'place-pill') for i, t in enumerate(places)) + '</div>'
+def place_pills(prefix, places, extra=''):
+    return f'<div class="place-pills{extra}">' + ''.join(T('span', f'{prefix}_pl{i+1}', t, 'place-pill') for i, t in enumerate(places)) + '</div>'
 
 def feature(prefix, h2, paras, list_title, items, photo, sec='section-paper', places=None):
     n, akey, alt, pos = photo
     ps = '\n'.join(T('p', f'{prefix}_p{i+1}', p, 'lede' if i == 0 else 'feat-p', 'style="margin-top:20px;color:var(--body-dim)"') for i, p in enumerate(paras))
-    if places: ps += '\n' + place_pills(prefix, places)
+    if places: ps += '\n' + place_pills(prefix, places, ' place-pills-d')
     lt = T('h3', prefix + '_lt', list_title, 'list-title') if list_title else ''
     return f'''<section class="section {sec} consj-feature-section svc-feature">
 <div class="container">
@@ -158,6 +158,7 @@ def feature(prefix, h2, paras, list_title, items, photo, sec='section-paper', pl
 <div>{lt}{checklist(prefix + '_f', items)}</div>
 <div class="consj-img-col"><div class="consj-side-photo">{img(n, akey, alt, pos=pos)}</div></div>
 </div>
+{place_pills(prefix, places, ' place-pills-m') if places else ''}
 </div>
 </section>'''
 
@@ -389,22 +390,22 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 {T('p', 'home_svc_p_m', 'Profesionalidad, confianza y atención personalizada desde el primer día.', 'lede only-mobile', 'style="margin-top:18px"')}
 </div>
 <div class="grid-4 grid-svc">
-{svc_card(1, 'controladores', 'svc_ctrl', 'Controladores de acceso', 'hc_ctrl', 'La primera línea de atención en cualquier instalación: prevenir conflictos, regular el flujo de personas y garantizar que todo funcione correctamente.', 'hc_ctrl_m', 'Control del flujo de personas y prevención de conflictos.', ph('costabreve', 'gg-costabreve', 'center 40%'))}
-{svc_card(2, 'auxiliares', 'svc_aux', 'Auxiliares de servicio', 'hc_aux', 'Profesionales polivalentes y discretos para edificios, espacios públicos, oficinas, eventos y comunidades.', 'hc_aux_m', 'Atención y apoyo operativo para todo tipo de instalaciones.', ph('clotilde', 'gg-clotilde', 'center 40%'))}
-{svc_card(3, 'conserje', 'svc_cons', 'Portería y conserjería', 'hc_cons', 'Funcionamiento diario y atención personalizada en comunidades de vecinos, edificios de oficinas y espacios públicos.', 'hc_cons_m', 'Atención diaria en comunidades y edificios.', ph('conserje1', 'gg-conserje-1', 'center 45%'))}
-{svc_card(4, 'parking', 'svc_park', 'Parking', 'hc_park', 'Control y gestión de aparcamientos para garantizar la organización y el buen uso de las instalaciones.', 'hc_park_m', 'Control y gestión de aparcamientos.', ph('parking', 'gg-parking', 'center 55%'))}
-{svc_card(5, 'limpieza', 'svc_limp', 'Limpieza', 'hc_limp', 'Limpieza profesional de oficinas, comunidades, comercios, centros educativos e instalaciones industriales.', 'hc_limp_m', 'Limpieza diaria, por horas o puntual.', ph('ph', 'ph-limpieza-v'))}
-{svc_card(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'hc_gs', 'Green Seguridad, empresa de seguridad privada.', 'hc_gs_m', 'Green Seguridad, empresa de seguridad privada.', ph('gsdos', 'gs-dos', 'center 40%'), ' service-card-gs')}
+{svc_card(1, 'controladores', 'svc_ctrl', 'Controladores de acceso', 'hc_ctrl', 'Control del flujo de personas y prevención de conflictos en cada instalación.', 'hc_ctrl_m', 'Control del flujo de personas.', ph('costabreve', 'gg-costabreve', 'center 40%'))}
+{svc_card(2, 'auxiliares', 'svc_aux', 'Auxiliares de servicio', 'hc_aux', 'Apoyo polivalente y discreto en edificios, oficinas, eventos y comunidades.', 'hc_aux_m', 'Apoyo operativo en instalaciones.', ph('clotilde', 'gg-clotilde', 'center 40%'))}
+{svc_card(3, 'conserje', 'svc_cons', 'Portería y conserjería', 'hc_cons', 'Atención diaria y personalizada en comunidades, oficinas y espacios públicos.', 'hc_cons_m', 'Atención en comunidades y edificios.', ph('conserje1', 'gg-conserje-1', 'center 45%'))}
+{svc_card(4, 'parking', 'svc_park', 'Parking', 'hc_park', 'Control y gestión de aparcamientos para un uso ordenado de las instalaciones.', 'hc_park_m', 'Control y gestión de aparcamientos.', ph('parking', 'gg-parking', 'center 55%'))}
+{svc_card(5, 'limpieza', 'svc_limp', 'Limpieza', 'hc_limp', 'Limpieza profesional de oficinas, comunidades, comercios e instalaciones.', 'hc_limp_m', 'Limpieza diaria, por horas o puntual.', ph('ph', 'ph-limpieza-v'))}
+{svc_card(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'hc_gs', 'Green Seguridad, empresa de seguridad privada.', 'hc_gs_m', 'Green Seguridad, seguridad privada.', ph('gsdos', 'gs-dos', 'center 40%'), ' service-card-gs')}
 </div>
 </div>
 </section>
 {home_why(why('home_why', '¿Por qué escogernos?', [
-  ('Seriedad', 'Ofrecemos un servicio serio, cercano y de calidad, con una visión moderna, flexible y adaptada a las necesidades reales de cada cliente.'),
-  ('Experiencia', 'Combinamos la frescura de una empresa joven con más de una década de experiencia de nuestros profesionales.'),
-  ('Personal formado', 'Personal seleccionado, motivado, uniformado y en constante formación, con formación específica en todo tipo de eventos.'),
-  ('Cobertura 24/7', 'Turnos de mañana, tarde, noche y fines de semana, desde pocas horas hasta coberturas fijas o de larga duración.'),
-  ('Supervisión', 'Supervisión constante, seguimiento de calidad y cobertura ante incidencias o bajas.'),
-  ('Atención personalizada', 'El cliente es el centro de todo lo que hacemos: adaptamos nuestras soluciones a sus protocolos y necesidades.')],
+  ('Seriedad', 'Un servicio serio, cercano y de calidad.'),
+  ('Experiencia', 'Más de una década de experiencia.'),
+  ('Personal formado', 'Personal seleccionado y formado.'),
+  ('Cobertura 24/7', 'Mañana, tarde, noche y fines de semana.'),
+  ('Supervisión', 'Seguimiento constante y cobertura ante bajas.'),
+  ('Atención personalizada', 'Soluciones adaptadas a sus protocolos.')],
   ['shield', 'medal', 'person', 'clock', 'eye', 'headset']))}
 <section class="section gs-band">
 <div class="container gs-band-grid reveal">
@@ -449,7 +450,7 @@ def svc_sum(n, route, tkey, title, lede, tag_items, checks, photo, sec, gs=False
 {T('p', 'svs_' + route, lede, 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
 <div style="margin-top:24px">{tags('svs_' + route + '_tag', tag_items)}</div>
 <div class="svc-sum-actions">
-<a class="btn btn-ghost-light" href="#/{route}"><span class="btn-label" data-i18n="btn_ver_completo">{reg('btn_ver_completo', 'Ver servicio completo')}</span></a>
+<a class="btn btn-ghost-light" href="#/{route}"><span class="btn-label" data-i18n="btn_ver_completo">{reg('btn_ver_completo', 'Ver servicio')}</span></a>
 {btn('#/segcontacto' if gs else '#/contacto', 'btn_presupuesto', 'Solicitar presupuesto')}
 </div>
 </div>
@@ -481,7 +482,7 @@ servicios = main('servicios', 'Servicios', page_head('servicios', None, crumbs([
 </div>''' for i, (t, d) in enumerate([
   ('Personal seleccionado', 'Personal seleccionado, formado y uniformado, con experiencia y formación continua.'),
   ('Flexibilidad horaria', 'Flexibilidad horaria y cobertura 24/7 si se requiere: mañana, tarde, noche o fines de semana.'),
-  ('Supervisión constante', 'Supervisión constante, seguimiento de calidad y cobertura ante incidencias o bajas.'),
+  ('Supervisión constante', 'Seguimiento constante y cobertura ante bajas.'),
   ('A medida', 'Adaptación total a los protocolos del cliente, con una atención cercana, profesional y resolutiva.')])) + f'''</div>
 </div>
 </section>
@@ -502,7 +503,7 @@ controladores = svc_page('controladores', 'Controladores de acceso', 'svc_ctrl',
   ('ctrl', 'Una presencia activa y preventiva.', ['GreenGroup es una empresa especializada en la prestación de servicios de controladores de acceso, orientada a garantizar el cumplimiento normativo en todo tipo de instalaciones.', 'Contamos con un equipo humano profesional, discreto y capacitado para adaptarse a las necesidades específicas de cada cliente.'],
    'Funciones principales', ['Control de entrada y salida de personas', 'Verificación de credenciales, invitaciones o listas de acceso', 'Supervisión del cumplimiento de normas internas', 'Realización de rondas de inspección preventiva', 'Atención y orientación a visitantes', 'Detección de comportamientos sospechosos'],
    ph('costabreve', 'gg-costabreve', 'center 40%')),
-  ['Locales de ocio y espectáculos', 'Festivales y conciertos', 'Eventos', 'Restaurantes y clubs'],
+  ['Ocio y espectáculos', 'Festivales y conciertos', 'Eventos', 'Restaurantes y clubs'],
   [('Personal cualificado', 'Personal cualificado y uniformado.'), ('Formación', 'Formación en normativa de control de acceso y primeros auxilios.'), ('Atención al cliente', 'Atención al cliente profesional y resolutiva.'), ('Supervisión continua', 'Supervisión continua y cobertura ante incidencias o bajas.'), ('Legalidad', 'Cumplimiento de la legislación vigente y de los protocolos del cliente.'), ('Cobertura 24/7', 'Servicio puntual o permanente, de día, de noche y en fin de semana.')],
   faq('ctrl_faq', 'Preguntas frecuentes.', 'Un controlador de accesos aporta tranquilidad, organización y presencia profesional en entornos donde es clave mantener el orden.', [
     ('¿Qué funciones realiza un controlador de acceso?', 'Verifica credenciales o autorizaciones, controla el flujo de visitantes con amabilidad y firmeza, supervisa zonas comunes y actúa ante incidencias, ofrece atención al público con buena presencia y trato cordial, y se coordina con el personal de seguridad o emergencias si es necesario.'),
@@ -519,7 +520,7 @@ auxiliares = svc_page('auxiliares', 'Auxiliares de servicio', 'svc_aux', 'Auxili
   ('aux', 'Eficacia y profesionalidad.', ['En GreenGroup nos especializamos en la prestación de auxiliares de servicio. Nuestro equipo está formado por profesionales polivalentes, discretos y orientados a la atención y el apoyo operativo, garantizando orden, eficiencia y una imagen cuidada en todo momento.', 'Nuestros auxiliares de servicio actúan como un soporte clave para la actividad diaria de empresas e instalaciones, adaptándose a múltiples entornos y necesidades.'],
    'Funciones principales', ['Atención y orientación al público o visitantes', 'Rondas de supervisión y control de instalaciones', 'Gestión de llaves, paquetería y correspondencia', 'Apertura y cierre de espacios comunes', 'Revisión del estado de limpieza y mantenimiento', 'Apoyo en eventos, reuniones y montajes logísticos', 'Comunicación y gestión de incidencias'],
    ph('azul', 'gg-azul', 'center 40%')),
-  ['Edificios administrativos y residenciales', 'Hospitales y centros de salud', 'Ferias, congresos y eventos culturales', 'Polígonos industriales y centros logísticos'],
+  ['Edificios y residencias', 'Centros de salud', 'Ferias y congresos', 'Polígonos y logística'],
   [('Personal seleccionado', 'Personal seleccionado, formado y uniformado.'), ('Flexibilidad horaria', 'Flexibilidad horaria y cobertura 24/7 si se requiere.'), ('Supervisión constante', 'Supervisión constante y seguimiento de calidad.'), ('Protocolos del cliente', 'Adaptación total a los protocolos del cliente.'), ('Atención cercana', 'Atención cercana y profesional, con capacidad resolutiva.'), ('Ámbito nacional', 'Actuamos a nivel nacional, siendo Cataluña nuestra principal área de actividad.')],
   faq('aux_faq', 'Preguntas frecuentes.', 'Un auxiliar de servicios es un profesional polivalente que presta apoyo en tareas de atención, control, mantenimiento básico y gestión operativa.', [
     ('¿Qué funciones realiza un auxiliar de servicio?', 'Control de accesos y atención al visitante, apertura y cierre de instalaciones, supervisión de zonas comunes, gestión de llaves, paquetería o correspondencia, comprobación del estado general de las instalaciones, apoyo logístico o administrativo básico y comunicación de incidencias al personal correspondiente.'),
@@ -536,7 +537,7 @@ conserje = svc_page('conserje', 'Portería y conserjería', 'svc_cons', 'Porter�
   ('cons', 'Amabilidad y profesionalidad.', ['En GreenGroup tenemos una larga experiencia ofreciendo servicios de portería y conserjería. Nuestro equipo humano destaca por su responsabilidad, discreción y trato amable, siendo el primer punto de contacto y referencia en cualquier inmueble.', 'Nuestros porteros y conserjes se encargan de múltiples tareas de gestión, supervisión y apoyo diario.'],
    'Funciones principales', ['Supervisión de entradas y salidas', 'Recepción de visitas y atención al público', 'Gestión de llaves, paquetería y correspondencia', 'Supervisión del estado de las instalaciones comunes', 'Apertura y cierre de puertas, garajes y zonas comunes', 'Comunicación de averías e incidencias', 'Apoyo en tareas básicas de mantenimiento y limpieza', 'Supervisión de entradas de proveedores o empresas externas'],
    ph('conserje1', 'gg-conserje-1', 'center 45%')),
-  ['Comunidades de propietarios', 'Fincas y residencias', 'Urbanizaciones privadas', 'Oficinas y edificios corporativos'],
+  ['Comunidades de vecinos', 'Fincas y residencias', 'Urbanizaciones', 'Oficinas y empresas'],
   [('Experiencia', 'Personal con experiencia y formación continua.'), ('Buena presencia', 'Buena presencia y protocolos de actuación adaptados al cliente.'), ('Todos los turnos', 'Cobertura en turnos de mañana, tarde, noche o fines de semana.'), ('Trato cercano', 'Trato cercano y profesional, orientado al bienestar de residentes y visitantes.'), ('Supervisión periódica', 'Supervisión periódica y atención al cliente permanente.'), ('Ámbito nacional', 'Actuamos a nivel nacional, siendo Cataluña nuestra principal área de actividad.')],
   '',
   (('gg-igualada', *ALT['igualada'], 'center 45%'), 'cons_cta', '¿Necesita portería o conserjería?', 'Cuéntenos el tipo de inmueble y el horario que necesita cubrir.', [CTA_PRES(), CTA_CONT()]))
@@ -548,7 +549,7 @@ parking = svc_page('parking', 'Parking', 'svc_park', 'Parking',
   ('park', 'Atención y supervisión de calidad.', ['Nuestro personal está formado específicamente para entornos de aparcamiento, con conocimientos en atención al cliente, resolución de incidencias y uso de sistemas electrónicos de control.'],
    '¿Qué ofrecemos?', ['Supervisión de accesos y salidas de vehículos y peatones', 'Control de barreras y sistemas de ticketing', 'Atención al usuario', 'Inspección de plazas ocupadas y libres', 'Gestión de abonados y reservas', 'Revisión de las cámaras de la instalación', 'Apoyo en eventos con alta afluencia de vehículos'],
    ph('parking', 'gg-parking', 'center 55%')),
-  ['Parkings públicos y privados', 'Centros comerciales', 'Oficinas y sedes corporativas', 'Hoteles y gimnasios'],
+  ['Parkings y garajes', 'Centros comerciales', 'Oficinas y sedes', 'Hoteles y gimnasios'],
   [('Menos incidencias', 'Reducción de incidencias y del uso indebido de plazas.'), ('Mejor experiencia', 'Mejoras en la experiencia del usuario.'), ('Imagen profesional', 'Imagen profesional y organizada de su aparcamiento.'), ('Servicio flexible', 'Servicio flexible según horarios o necesidades de rotación.'), ('Personal formado', 'Formación específica en atención al cliente y sistemas de control.'), ('Grandes eventos', 'Apoyo en eventos con alta afluencia de vehículos.')],
   '',
   (('gg-cycling', *ALT['cycling'], 'center 60%'), 'park_cta', '¿Interesado en este servicio?', 'Cuéntenos cómo es su aparcamiento y le preparamos un presupuesto sin compromiso.', [CTA_PRES(), CTA_CONT()]))
@@ -560,7 +561,7 @@ limpieza = svc_page('limpieza', 'Limpieza', 'svc_limp', 'Limpieza',
   ('limp', 'Limpieza diaria, por horas o puntual.', ['Somos una empresa comprometida con la calidad, la puntualidad y la confianza, y contamos con personal cualificado, productos específicos y maquinaria adaptada a cada tipo de servicio.', 'Nos adaptamos a sus horarios y espacios para garantizar resultados impecables, sin interferir en su actividad.'],
    'Funciones principales', ['Limpieza diaria, periódica o puntual de todo tipo de instalaciones', 'Limpieza de oficinas, portales, escaleras y zonas comunes', 'Tratamiento de suelos: abrillantado, pulido y decapado', 'Limpieza de cristales, escaparates y fachadas', 'Servicios especiales tras obras o mudanzas'],
    ph('ph', 'ph-limpieza-v')),
-  ['Oficinas', 'Comunidades', 'Comercios', 'Centros educativos', 'Instalaciones industriales', 'Espacios públicos'],
+  ['Oficinas y comercios', 'Comunidades', 'Centros educativos', 'Naves industriales'],
   [('Experiencia', 'Experiencia demostrada en el sector.'), ('Personal de confianza', 'Personal de confianza, cualificado y con buena presencia.'), ('Flexibilidad', 'Flexibilidad horaria y adaptabilidad a cada cliente.'), ('Control de calidad', 'Control de calidad y supervisión continua.'), ('Productos responsables', 'Productos eficaces y respetuosos con el medio ambiente.'), ('Sin interrupciones', 'Trabajamos sin interferir en su actividad.')],
   '',
   (('gg-igualada', *ALT['igualada'], 'center 45%'), 'limp_cta', '¿Interesado en este servicio?', 'Cuéntenos qué espacio necesita limpiar y con qué frecuencia.', [CTA_PRES(), CTA_CONT()]))
@@ -658,7 +659,7 @@ segeventos = gs_page('segeventos', 'Seguridad para eventos', 'gs_ev', 'Seguridad
   ('sev', 'Cada evento, bajo control.', ['Estudiamos el recinto, el aforo y los accesos para dimensionar el equipo de vigilantes y definir el protocolo de actuación junto con la organización.', 'Si el evento lo necesita, coordinamos a los vigilantes con los controladores de acceso y auxiliares de GreenGroup, con un único interlocutor.'],
    'Qué hacemos', ['Vigilancia de accesos, perímetros y zonas restringidas', 'Control de aforos', 'Protección de escenarios, zonas técnicas y camerinos', 'Prevención y actuación ante incidencias', 'Coordinación con la organización y los servicios de emergencia', 'Apoyo en la salida ordenada del público'],
    ph('igfest', 'gs-ig-festival', 'center 40%')),
-  ['Conciertos', 'Festivales', 'Fiestas mayores', 'Eventos deportivos', 'Ferias', 'Eventos privados'],
+  ['Conciertos y festivales', 'Fiestas mayores', 'Eventos deportivos', 'Ferias y actos privados'],
   f'''<section class="section section-paper2">
 <div class="container">
 <div class="reveal" style="max-width:640px;margin-bottom:56px">
@@ -683,7 +684,7 @@ segempresas = gs_page('segempresas', 'Seguridad para empresas y comercios', 'gs_
   ('sem', 'Protección de su actividad.', ['Un vigilante visible disuade, detecta y actúa ante cualquier incidencia. Adaptamos el servicio a los horarios y a la forma de trabajar de cada empresa.'],
    'Qué hacemos', ['Vigilancia y protección de instalaciones', 'Control de accesos de personas y vehículos', 'Rondas de vigilancia', 'Prevención de hurtos en comercios', 'Actuación ante incidencias', 'Servicio diurno, nocturno y en fines de semana'],
    ph('igcasal', 'gs-ig-casal', 'center 35%')),
-  ['Oficinas', 'Naves industriales', 'Polígonos', 'Centros logísticos', 'Comercios', 'Centros comerciales'],
+  ['Oficinas y comercios', 'Naves y polígonos', 'Centros logísticos', 'Centros comerciales'],
   '',
   (('gs-dos', *ALT['gsdos'], 'center 35%'), 'sem_cta', '¿Necesita vigilantes para su empresa?', 'Cuéntenos cómo es su instalación y qué horario necesita cubrir.', [GS_PRES(), GS_CONT()]))
 
@@ -694,7 +695,7 @@ segcomunidades = gs_page('segcomunidades', 'Seguridad para comunidades y urbaniz
   ('sco', 'Tranquilidad para los vecinos.', ['Vigilancia adaptada a cada comunidad, en coordinación con la administración de fincas y con el personal de conserjería si lo hay.'],
    'Qué hacemos', ['Vigilancia de portales, garajes, trasteros y zonas comunes', 'Control de accesos', 'Rondas periódicas', 'Actuación ante incidencias', 'Coordinación con conserjes y administradores de fincas'],
    ph('ph', 'ph-comunidades-v')),
-  ['Comunidades de propietarios', 'Urbanizaciones', 'Garajes', 'Complejos residenciales'],
+  ['Comunidades de vecinos', 'Urbanizaciones', 'Garajes', 'Complejos residenciales'],
   '',
   (('gs-igualada', *ALT['gsigualada'], 'center 30%'), 'sco_cta', '¿Necesita vigilantes para su comunidad?', 'Cuéntenos cómo es la comunidad y qué horario necesitan cubrir.', [GS_PRES(), GS_CONT()]))
 
@@ -706,7 +707,7 @@ seghoteles = gs_page('seghoteles', 'Seguridad para hoteles y establecimientos', 
   ('sho', 'Seguridad que cuida la experiencia.', ['En un hotel o un establecimiento abierto al público, la seguridad tiene que proteger sin molestar. Nuestros vigilantes trabajan con discreción, conocen el espacio y se coordinan con recepción y dirección.', 'Adaptamos el servicio a los horarios del establecimiento: noches, fines de semana, temporada alta o eventos puntuales.'],
    'Qué hacemos', ['Vigilancia de accesos, vestíbulos y zonas comunes', 'Rondas por plantas, parking y zonas técnicas', 'Prevención de hurtos e intrusiones', 'Actuación ante incidencias y emergencias', 'Apoyo en eventos y celebraciones del establecimiento', 'Coordinación con recepción y dirección'],
    ph('ignoche', 'gs-ig-noche', 'center 50%')),
-  ['Hoteles', 'Apartamentos turísticos', 'Restaurantes', 'Locales de ocio', 'Comercios', 'Centros culturales'],
+  ['Hoteles y apartamentos', 'Restaurantes', 'Locales de ocio', 'Comercios y cultura'],
   '',
   (('gs-ig-casal', *ALT['igcasal'], 'center 40%'), 'sho_cta', '¿Necesita vigilantes para su establecimiento?', 'Cuéntenos cómo es su hotel o establecimiento y qué horario necesita cubrir.', [GS_PRES(), GS_CONT()]))
 
@@ -902,7 +903,7 @@ cont_head = f'''<header class="page-head">
 </header>'''
 contacto = main('contacto', 'Contacto', cont_head + f'''
 <section aria-label="Galería" class="section cg-section" data-i18n-attr-aria-label="{A('a_gallery', 'Galería')}">
-<div class="container"><div class="reveal cg-head">{T('h2', 'cg_title', 'Donde marcamos la diferencia.', 'h-1', 'style="color:var(--ink-text)"')}</div></div>
+<div class="container"><div class="reveal cg-head">{T('h2', 'cg_title', 'Lugares donde marcamos la diferencia.', 'h-1', 'style="color:var(--ink-text)"')}</div></div>
 <div class="cg-stage" data-circular-gallery="" data-radius="600" data-slots="18" data-speed="0.02">
 <div class="cg-ring">
 {cg_items}
