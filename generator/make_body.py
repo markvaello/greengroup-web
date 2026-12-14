@@ -421,7 +421,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 <section class="section section-paper stats-sec">
 <div class="container">
 <div class="reveal" style="max-width:700px">
-{T('h2', 'grev_h', 'Opiniones en Google.', 'h-1')}
+{T('h2', 'grev_h', 'Esto opinan de nosotros.', 'h-1')}
 {T('p', 'grev_p', 'Lo que dicen de nosotros quienes ya han trabajado con GreenGroup.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
 </div>
 <div class="greviews reveal">
@@ -1056,7 +1056,7 @@ def fecha(d):
     y, m, dd_ = d.split('-'); return f'{int(dd_)} de {MESES[int(m) - 1]} de {y}'
 def bposts(part): return [b for b in BLOG if b['part'] == part]
 BLOG_INFO = {
- 'gg': dict(route='blog', brand='GreenGroup', h1='Blog de GreenGroup', strip_h='Noticias de servicios auxiliares.', strip_p='Manténgase informado sobre las novedades del sector de servicios auxiliares y controladores de acceso.',
+ 'gg': dict(route='blog', brand='GreenGroup', h1='Blog de GreenGroup', strip_h='Noticias de servicios auxiliares.', strip_p='Manténgase informado sobre las novedades del sector de servicios auxiliares.',
             lede='Cada lunes, una noticia sobre servicios auxiliares, controladores de acceso y el día a día del sector.'),
  'gs': dict(route='segblog', brand='Green Seguridad', h1='Blog de Green Seguridad', strip_h='Noticias de seguridad privada.', strip_p='Manténgase informado sobre las novedades del sector de la seguridad privada y los vigilantes de seguridad.',
             lede='Cada lunes, una noticia sobre seguridad privada y el trabajo de los vigilantes de seguridad.',

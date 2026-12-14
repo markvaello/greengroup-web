@@ -535,3 +535,20 @@ body.no-blog-strip .blog-strip{display:none}
   #servicios-preview .grid-4 .service-card .card-head{min-height:2.3em;align-items:center}
   #servicios-preview .grid-4 .service-card > p.only-mobile{font-size:12.5px;line-height:1.45;min-height:4.35em;margin:0}
 }
+/* Banda «¿Necesita vigilantes…?»: logo tan alto como el título + botón, foto algo más alta */
+@media (min-width:641px){
+  #view-home .gs-band-grid{grid-template-columns:auto minmax(0,1fr) 360px;gap:40px}
+  #view-home .gs-band-logo img{width:276px;height:276px}
+  #view-home .gs-band-photo{height:310px}
+}
+@media (max-width:640px){
+  #view-home .gs-band-logo img{width:150px;height:150px}
+  #view-home .gs-band-photo{height:240px}
+}
+#view-home .gs-band-logo{line-height:0;align-self:center}
+.brand-gg .brand-tag{margin-top:calc(var(--logo-h) * -0.17 - 5px);padding-left:calc(var(--logo-h) * 1.09)}
+/* Banda vigilantes: título sin invadir la foto */
+@media (min-width:641px){
+  #view-home .gs-band-grid{grid-template-columns:auto minmax(0,1fr) 330px}
+  #view-home .gs-band .gsb-h{font-size:50px}
+}
