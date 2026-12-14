@@ -140,9 +140,13 @@ def faq(prefix, title, lede, qa, sec='section-paper', sid=None):
 </div>
 </section>'''
 
-def feature(prefix, h2, paras, list_title, items, photo, sec='section-paper'):
+def place_pills(prefix, places):
+    return '<div class="place-pills">' + ''.join(T('span', f'{prefix}_pl{i+1}', t, 'place-pill') for i, t in enumerate(places)) + '</div>'
+
+def feature(prefix, h2, paras, list_title, items, photo, sec='section-paper', places=None):
     n, akey, alt, pos = photo
     ps = '\n'.join(T('p', f'{prefix}_p{i+1}', p, 'lede' if i == 0 else 'feat-p', 'style="margin-top:20px;color:var(--body-dim)"') for i, p in enumerate(paras))
+    if places: ps += '\n' + place_pills(prefix, places)
     lt = T('h3', prefix + '_lt', list_title, 'list-title') if list_title else ''
     return f'''<section class="section {sec} consj-feature-section svc-feature">
 <div class="container">
@@ -171,9 +175,9 @@ def tagband(prefix, title, items, extra=''):
 def main(route, title, inner):
     return f'<main class="route-view" data-page-title="{html.escape(title)}" hidden="" id="view-{route}">\n{inner}\n</main>'
 
-CTA_PRES = lambda: btn('#/contacto', 'btn_presupuesto', 'Solicita presupuesto')
+CTA_PRES = lambda: btn('#/contacto', 'btn_presupuesto', 'Solicitar presupuesto')
 CTA_CONT = lambda: btn('#/contacto', 'btn_contactar', 'Contactar', 'btn-ghost-dark')
-GS_PRES = lambda: btn('#/segcontacto', 'btn_presupuesto', 'Solicita presupuesto')
+GS_PRES = lambda: btn('#/segcontacto', 'btn_presupuesto', 'Solicitar presupuesto')
 GS_CONT = lambda: btn('#/segcontacto', 'btn_contactar', 'Contactar', 'btn-ghost-dark')
 
 # ------------------------------------------------------------------ cabecera
@@ -194,10 +198,10 @@ SVC_GG = [('controladores', 'svc_ctrl', 'Controladores de acceso', 'svc_ctrl_s',
           ('parking', 'svc_park', 'Parking', 'svc_park_s', 'Control y gestión de aparcamientos'),
           ('limpieza', 'svc_limp', 'Limpieza', 'svc_limp_s', 'Limpieza diaria, por horas o puntual')]
 SVC_GS = [('seguridad', 'gs_vig', 'Vigilantes de seguridad', 'gs_vig_s', 'Seguridad privada con vigilantes habilitados'),
-          ('segeventos', 'gs_ev', 'Seguridad para eventos', 'gs_ev_s', 'Conciertos, festivales, fiestas y deporte'),
+          ('seghoteles', 'gs_hot', 'Hoteles y establecimientos', 'gs_hot_s', 'Hoteles, restaurantes, ocio y locales'),
           ('segempresas', 'gs_emp', 'Empresas y comercios', 'gs_emp_s', 'Oficinas, naves, comercios y centros logísticos'),
           ('segcomunidades', 'gs_com', 'Comunidades y urbanizaciones', 'gs_com_s', 'Portales, garajes y zonas comunes'),
-          ('seghoteles', 'gs_hot', 'Hoteles y establecimientos', 'gs_hot_s', 'Hoteles, restaurantes, ocio y locales')]
+          ('segeventos', 'gs_ev', 'Seguridad para eventos', 'gs_ev_s', 'Conciertos, festivales, fiestas y deporte')]
 SVC_GS_DD = SVC_GS[1:]   # desplegable «Servicios» de Green Seguridad
 GG_ROUTES = 'servicios,' + ','.join(r for r, *_ in SVC_GG)
 GS_ROUTES = 'seginicio,segservicios,' + ','.join(r for r, *_ in SVC_GS)
@@ -300,6 +304,7 @@ mobile = f'''<div aria-label="Menú" aria-modal="true" class="mobile-menu" data-
 </div>'''
 
 # ------------------------------------------------------------------ INICIO
+hero_stats_gs = '\n'.join(f'<a class="hero-stat" data-route="{r}" href="#/{r}"><b data-i18n="{k}">{t}</b><span data-i18n="{ks}">{s}</span></a>' for r, k, t, ks, s in SVC_GS_DD)
 hero_stats = '\n'.join(f'<a class="hero-stat" data-route="{r}" href="#/{r}"><b data-i18n="{k}">{t}</b><span data-i18n="{ks}">{s}</span></a>' for r, k, t, ks, s in SVC_GG[:4])
 for r, k, t, ks, s in SVC_GG + SVC_GS: reg(k, t); reg(ks, s)
 reg('mob_gs_servicios', 'Todos los servicios')
@@ -378,7 +383,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 </section>
 <section class="section section-gold" id="servicios-preview">
 <div class="container">
-<div class="reveal" style="max-width:680px;margin-bottom:56px">
+<div class="reveal home-svc-head" style="margin-bottom:56px">
 {T('h2', 'home_svc_h', 'Soluciones integrales para cada necesidad.', 'h-1')}
 {T('p', 'home_svc_p', 'Profesionalidad, confianza y atención personalizada desde el primer día. Servicios de ámbito nacional, especializados en grandes eventos públicos y privados.', 'lede only-desktop', 'style="margin-top:18px"')}
 {T('p', 'home_svc_p_m', 'Profesionalidad, confianza y atención personalizada desde el primer día.', 'lede only-mobile', 'style="margin-top:18px"')}
@@ -389,7 +394,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 {svc_card(3, 'conserje', 'svc_cons', 'Portería y conserjería', 'hc_cons', 'Funcionamiento diario y atención personalizada en comunidades de vecinos, edificios de oficinas y espacios públicos.', 'hc_cons_m', 'Atención diaria en comunidades y edificios.', ph('conserje1', 'gg-conserje-1', 'center 45%'))}
 {svc_card(4, 'parking', 'svc_park', 'Parking', 'hc_park', 'Control y gestión de aparcamientos para garantizar la organización y el buen uso de las instalaciones.', 'hc_park_m', 'Control y gestión de aparcamientos.', ph('parking', 'gg-parking', 'center 55%'))}
 {svc_card(5, 'limpieza', 'svc_limp', 'Limpieza', 'hc_limp', 'Limpieza profesional de oficinas, comunidades, comercios, centros educativos e instalaciones industriales.', 'hc_limp_m', 'Limpieza diaria, por horas o puntual.', ph('ph', 'ph-limpieza-v'))}
-{svc_card(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'hc_gs', 'Los servicios de seguridad privada los presta Green Seguridad, la empresa de seguridad del grupo.', 'hc_gs_m', 'Seguridad privada con Green Seguridad.', ph('gsdos', 'gs-dos', 'center 40%'), ' service-card-gs')}
+{svc_card(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'hc_gs', 'Green Seguridad, empresa de seguridad privada.', 'hc_gs_m', 'Green Seguridad, empresa de seguridad privada.', ph('gsdos', 'gs-dos', 'center 40%'), ' service-card-gs')}
 </div>
 </div>
 </section>
@@ -422,13 +427,13 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 <div class="greviews reveal">
 <div class="greviews-head">
 <div class="greviews-score"><b>4,8</b><span class="grev-stars" aria-hidden="true">★★★★★</span>{T('span', 'grev_count', '26 reseñas en Google', 'greviews-count')}</div>
-<a class="btn btn-line" data-i18n="grev_link" href="https://www.google.com/maps/place/GreenGroupSL+Terrassa/@41.5690252,2.0215987,17z/data=!4m8!3m7!1s0x12a4939bb32f7281:0x8b673b92be89b6bc!8m2!3d41.5690252!4d2.0215987!9m1!1b1!16s%2Fg%2F11w_xxr97p" rel="noopener" target="_blank">{reg('grev_link', 'Ver todas en Google →')}</a>
+<a class="btn btn-line" data-i18n="grev_link" href="https://www.google.com/maps/place/GreenGroupSL+Terrassa/@41.5690252,2.0215987,17z/data=!4m8!3m7!1s0x12a4939bb32f7281:0x8b673b92be89b6bc!8m2!3d41.5690252!4d2.0215987!9m1!1b1!16s%2Fg%2F11w_xxr97p" rel="noopener" target="_blank">{reg('grev_link', 'Ver todas en Google')}</a>
 </div>
 <div class="greviews-viewport"><div class="greviews-track"><div class="greviews-group"><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Contrate esta empresa para un evento privado muy importante para mi. Estuvieron a la altura, un servicio muy profesional y con un excelente equipo, gracias por todo, no dudaré en volver a contrataros.</p></blockquote><figcaption><b>Jose N.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Empresa sería y competente como pocas, buen servicio al cliente, atentos, y con amplios servicios, sin duda volveré a utilizar sus servicios. 100% recomendables</p></blockquote><figcaption><b>Miguel P.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Sin duda los mejores, trato excelente y súper profesionales. Recomendables 100%</p></blockquote><figcaption><b>Erika M.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Grandes profesionales del servicio y con evidente experiencia en el sector.</p></blockquote><figcaption><b>Amaquiaveli</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Servicio de mucho respeto y professionalidad! Sin duda lo recomendo</p></blockquote><figcaption><b>Bruno S.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Una empresa muy profesional, la recomiendo al 100%.</p></blockquote><figcaption><b>Abraham O.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Un gran equipo! Los mejores profesionales</p></blockquote><figcaption><b>Daniel S.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Servicio impecable y profesional.</p></blockquote><figcaption><b>Raúl M.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Muy profesionales! Recomiendo 100%</p></blockquote><figcaption><b>Marc P.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>excelente empresa, excelente personal.</p></blockquote><figcaption><b>Luz V.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Profesionalidad al máximo exponente....</p></blockquote><figcaption><b>Mascotas La Choza</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>espectacular, gracias equipo</p></blockquote><figcaption><b>Jordi D.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Excelentes profesionales</p></blockquote><figcaption><b>Jean Pierre D.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Servicio 10/10</p></blockquote><figcaption><b>Tala D.</b><span>Reseña de Google</span></figcaption></figure></div><div aria-hidden="true" class="greviews-group"><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Contrate esta empresa para un evento privado muy importante para mi. Estuvieron a la altura, un servicio muy profesional y con un excelente equipo, gracias por todo, no dudaré en volver a contrataros.</p></blockquote><figcaption><b>Jose N.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Empresa sería y competente como pocas, buen servicio al cliente, atentos, y con amplios servicios, sin duda volveré a utilizar sus servicios. 100% recomendables</p></blockquote><figcaption><b>Miguel P.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Sin duda los mejores, trato excelente y súper profesionales. Recomendables 100%</p></blockquote><figcaption><b>Erika M.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Grandes profesionales del servicio y con evidente experiencia en el sector.</p></blockquote><figcaption><b>Amaquiaveli</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Servicio de mucho respeto y professionalidad! Sin duda lo recomendo</p></blockquote><figcaption><b>Bruno S.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Una empresa muy profesional, la recomiendo al 100%.</p></blockquote><figcaption><b>Abraham O.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Un gran equipo! Los mejores profesionales</p></blockquote><figcaption><b>Daniel S.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Servicio impecable y profesional.</p></blockquote><figcaption><b>Raúl M.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Muy profesionales! Recomiendo 100%</p></blockquote><figcaption><b>Marc P.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>excelente empresa, excelente personal.</p></blockquote><figcaption><b>Luz V.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Profesionalidad al máximo exponente....</p></blockquote><figcaption><b>Mascotas La Choza</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>espectacular, gracias equipo</p></blockquote><figcaption><b>Jordi D.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Excelentes profesionales</p></blockquote><figcaption><b>Jean Pierre D.</b><span>Reseña de Google</span></figcaption></figure><figure class="grev"><div class="grev-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>Servicio 10/10</p></blockquote><figcaption><b>Tala D.</b><span>Reseña de Google</span></figcaption></figure></div></div></div>
 </div>
 </div>
 </section>
-{cta(('gg-cycling', *ALT['cycling'], 'center 55%'), 'home_cta', '¿Hablamos de tu próximo servicio?', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderte sin compromiso.', [CTA_PRES(), CTA_CONT()])}''')
+{cta(('gg-cycling', *ALT['cycling'], 'center 55%'), 'home_cta', '¿Hablamos de su próximo servicio?', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderle sin compromiso.', [CTA_PRES(), CTA_CONT()])}''')
 
 # ------------------------------------------------------------------ SERVICIOS
 def svc_sum(n, route, tkey, title, lede, tag_items, checks, photo, sec, gs=False):
@@ -445,7 +450,7 @@ def svc_sum(n, route, tkey, title, lede, tag_items, checks, photo, sec, gs=False
 <div style="margin-top:24px">{tags('svs_' + route + '_tag', tag_items)}</div>
 <div class="svc-sum-actions">
 <a class="btn btn-ghost-light" href="#/{route}"><span class="btn-label" data-i18n="btn_ver_completo">{reg('btn_ver_completo', 'Ver servicio completo')}</span></a>
-<a class="btn btn-line" data-i18n="btn_pres_arrow" href="#/{'segcontacto' if gs else 'contacto'}">{reg('btn_pres_arrow', 'Solicita presupuesto →')}</a>
+{btn('#/segcontacto' if gs else '#/contacto', 'btn_presupuesto', 'Solicitar presupuesto')}
 </div>
 </div>
 <div>{checklist('svs_' + route + '_f', checks)}</div>
@@ -480,14 +485,14 @@ servicios = main('servicios', 'Servicios', page_head('servicios', None, crumbs([
   ('A medida', 'Adaptación total a los protocolos del cliente, con una atención cercana, profesional y resolutiva.')])) + f'''</div>
 </div>
 </section>
-{cta(('gg-malalts', *ALT['malalts'], 'center 50%'), 'svs_cta', '¿Interesado en alguno de nuestros servicios?', 'Cuéntanos qué necesitas y te preparamos un presupuesto sin compromiso.', [CTA_PRES(), CTA_CONT()])}''')
+{cta(('gg-malalts', *ALT['malalts'], 'center 50%'), 'svs_cta', '¿Interesado en alguno de nuestros servicios?', 'Cuéntenos qué necesita y le preparamos un presupuesto sin compromiso.', [CTA_PRES(), CTA_CONT()])}''')
 
 # ------------------------------------------------------------------ PÁGINAS DE SERVICIO (Green Group)
 WHY_ICONS = ['person', 'clock', 'eye', 'sliders', 'headset', 'shield']
 def svc_page(route, title, crumb_key, crumb_text, head, h1, lede, lede_m, feat, band, why_items, faq_block, cta_args, extra=''):
     return main(route, title,
         page_head(route, head, crumbs([('#/servicios', 'nav_servicios', 'Servicios'), (None, crumb_key, crumb_text)]), route + '_h1', h1, lede, lede_m) + '\n' +
-        feature(*feat) + '\n' + band + '\n' + extra +
+        (feature(*feat, places=band) if isinstance(band, list) else feature(*feat) + '\n' + band) + '\n' + extra +
         why(route + '_why', '¿Por qué elegirnos?', why_items, WHY_ICONS) + '\n' + faq_block + '\n' + cta(*cta_args))
 
 controladores = svc_page('controladores', 'Controladores de acceso', 'svc_ctrl', 'Controladores de acceso',
@@ -497,15 +502,15 @@ controladores = svc_page('controladores', 'Controladores de acceso', 'svc_ctrl',
   ('ctrl', 'Una presencia activa y preventiva.', ['GreenGroup es una empresa especializada en la prestación de servicios de controladores de acceso, orientada a garantizar el cumplimiento normativo en todo tipo de instalaciones.', 'Contamos con un equipo humano profesional, discreto y capacitado para adaptarse a las necesidades específicas de cada cliente.'],
    'Funciones principales', ['Control de entrada y salida de personas', 'Verificación de credenciales, invitaciones o listas de acceso', 'Supervisión del cumplimiento de normas internas', 'Realización de rondas de inspección preventiva', 'Atención y orientación a visitantes', 'Detección de comportamientos sospechosos'],
    ph('costabreve', 'gg-costabreve', 'center 40%')),
-  tagband('ctrl_amb', 'Ámbitos de actuación.', ['Eventos deportivos y culturales', 'Locales de ocio y espectáculos', 'Edificios públicos y privados', 'Oficinas y centros de negocios', 'Comunidades de vecinos', 'Parkings, polígonos y centros logísticos']),
+  ['Locales de ocio y espectáculos', 'Festivales y conciertos', 'Eventos', 'Restaurantes y clubs'],
   [('Personal cualificado', 'Personal cualificado y uniformado.'), ('Formación', 'Formación en normativa de control de acceso y primeros auxilios.'), ('Atención al cliente', 'Atención al cliente profesional y resolutiva.'), ('Supervisión continua', 'Supervisión continua y cobertura ante incidencias o bajas.'), ('Legalidad', 'Cumplimiento de la legislación vigente y de los protocolos del cliente.'), ('Cobertura 24/7', 'Servicio puntual o permanente, de día, de noche y en fin de semana.')],
   faq('ctrl_faq', 'Preguntas frecuentes.', 'Un controlador de accesos aporta tranquilidad, organización y presencia profesional en entornos donde es clave mantener el orden.', [
     ('¿Qué funciones realiza un controlador de acceso?', 'Verifica credenciales o autorizaciones, controla el flujo de visitantes con amabilidad y firmeza, supervisa zonas comunes y actúa ante incidencias, ofrece atención al público con buena presencia y trato cordial, y se coordina con el personal de seguridad o emergencias si es necesario.'),
-    ('¿Es lo mismo que un vigilante de seguridad?', 'No. El controlador de acceso no va armado y su función principal es preventiva y de control, no de intervención. No sustituye a un vigilante de seguridad, aunque colabora estrechamente con él si hay uno presente. Si necesitas vigilantes, los presta <a href="#/seguridad">Green Seguridad</a>.'),
-    ('¿Están formados vuestros trabajadores?', 'Sí. Todos nuestros controladores reciben formación específica en control de accesos, trato al público, gestión de incidencias y protocolos de actuación.'),
-    ('¿Trabajáis en turnos nocturnos o fines de semana?', 'Sí. Ofrecemos servicio 24/7, adaptándonos a las necesidades de cada cliente.'),
+    ('¿Es lo mismo que un vigilante de seguridad?', 'No. El controlador de acceso no va armado y su función principal es preventiva y de control, no de intervención. No sustituye a un vigilante de seguridad, aunque colabora estrechamente con él si hay uno presente. Si necesita vigilantes, los presta <a href="#/seguridad">Green Seguridad</a>.'),
+    ('¿Están formados sus trabajadores?', 'Sí. Todos nuestros controladores reciben formación específica en control de accesos, trato al público, gestión de incidencias y protocolos de actuación.'),
+    ('¿Trabajan en turnos nocturnos o fines de semana?', 'Sí. Ofrecemos servicio 24/7, adaptándonos a las necesidades de cada cliente.'),
     ('¿Se puede contratar solo por horas o días concretos?', 'Sí. Ofrecemos servicio puntual o permanente, desde pocas horas hasta coberturas fijas o de larga duración.')]),
-  (('gg-igualada', *ALT['igualada'], 'center 45%'), 'ctrl_cta', '¿Interesado en este servicio?', 'Solicita presupuesto y te preparamos una propuesta adaptada a tu instalación o evento.', [CTA_PRES(), CTA_CONT()]))
+  (('gg-igualada', *ALT['igualada'], 'center 45%'), 'ctrl_cta', '¿Interesado en este servicio?', 'Solicite presupuesto y le preparamos una propuesta adaptada a su instalación o evento.', [CTA_PRES(), CTA_CONT()]))
 
 auxiliares = svc_page('auxiliares', 'Auxiliares de servicio', 'svc_aux', 'Auxiliares de servicio',
   ('gg-cycling', *ALT['cycling'], 'center 50%'), 'Auxiliares de servicio.',
@@ -514,15 +519,15 @@ auxiliares = svc_page('auxiliares', 'Auxiliares de servicio', 'svc_aux', 'Auxili
   ('aux', 'Eficacia y profesionalidad.', ['En GreenGroup nos especializamos en la prestación de auxiliares de servicio. Nuestro equipo está formado por profesionales polivalentes, discretos y orientados a la atención y el apoyo operativo, garantizando orden, eficiencia y una imagen cuidada en todo momento.', 'Nuestros auxiliares de servicio actúan como un soporte clave para la actividad diaria de empresas e instalaciones, adaptándose a múltiples entornos y necesidades.'],
    'Funciones principales', ['Atención y orientación al público o visitantes', 'Rondas de supervisión y control de instalaciones', 'Gestión de llaves, paquetería y correspondencia', 'Apertura y cierre de espacios comunes', 'Revisión del estado de limpieza y mantenimiento', 'Apoyo en eventos, reuniones y montajes logísticos', 'Comunicación y gestión de incidencias'],
    ph('azul', 'gg-azul', 'center 40%')),
-  tagband('aux_amb', '¿Dónde trabajamos?', ['Oficinas corporativas', 'Centros educativos', 'Edificios administrativos y residenciales', 'Hospitales y centros de salud', 'Comercios y grandes superficies', 'Ferias, congresos y eventos culturales', 'Polígonos industriales y centros logísticos']),
+  ['Edificios administrativos y residenciales', 'Hospitales y centros de salud', 'Ferias, congresos y eventos culturales', 'Polígonos industriales y centros logísticos'],
   [('Personal seleccionado', 'Personal seleccionado, formado y uniformado.'), ('Flexibilidad horaria', 'Flexibilidad horaria y cobertura 24/7 si se requiere.'), ('Supervisión constante', 'Supervisión constante y seguimiento de calidad.'), ('Protocolos del cliente', 'Adaptación total a los protocolos del cliente.'), ('Atención cercana', 'Atención cercana y profesional, con capacidad resolutiva.'), ('Ámbito nacional', 'Actuamos a nivel nacional, siendo Cataluña nuestra principal área de actividad.')],
   faq('aux_faq', 'Preguntas frecuentes.', 'Un auxiliar de servicios es un profesional polivalente que presta apoyo en tareas de atención, control, mantenimiento básico y gestión operativa.', [
     ('¿Qué funciones realiza un auxiliar de servicio?', 'Control de accesos y atención al visitante, apertura y cierre de instalaciones, supervisión de zonas comunes, gestión de llaves, paquetería o correspondencia, comprobación del estado general de las instalaciones, apoyo logístico o administrativo básico y comunicación de incidencias al personal correspondiente.'),
     ('¿Qué nos diferencia del resto de empresas del sector?', 'Aportamos orden, apoyo operativo y presencia profesional, adaptándonos a las necesidades específicas de cada cliente.'),
     ('¿Qué formación tienen nuestros auxiliares?', 'Cursos específicos de auxiliar de servicios y formación básica en atención al cliente, prevención de riesgos laborales, control de accesos, primeros auxilios (valorado), mantenimiento básico de instalaciones (según el puesto) e informática a nivel usuario.'),
-    ('¿Trabajáis en turnos nocturnos o fines de semana?', 'Sí. Ofrecemos servicio 24/7, adaptándonos a las necesidades de cada cliente.'),
+    ('¿Trabajan en turnos nocturnos o fines de semana?', 'Sí. Ofrecemos servicio 24/7, adaptándonos a las necesidades de cada cliente.'),
     ('¿Se puede contratar solo por horas o días concretos?', 'Sí. Ofrecemos servicio puntual o permanente, desde pocas horas hasta coberturas fijas o de larga duración.')]),
-  (('gg-malalts', *ALT['malalts'], 'center 50%'), 'aux_cta', '¿Interesado en este servicio?', 'Solicita presupuesto y te preparamos una propuesta adaptada a tu empresa o instalación.', [CTA_PRES(), CTA_CONT()]))
+  (('gg-malalts', *ALT['malalts'], 'center 50%'), 'aux_cta', '¿Interesado en este servicio?', 'Solicite presupuesto y le preparamos una propuesta adaptada a su empresa o instalación.', [CTA_PRES(), CTA_CONT()]))
 
 conserje = svc_page('conserje', 'Portería y conserjería', 'svc_cons', 'Portería y conserjería',
   ('gg-conserje-2', *ALT['conserje2'], 'center 45%'), 'Portería y conserjería.',
@@ -531,41 +536,41 @@ conserje = svc_page('conserje', 'Portería y conserjería', 'svc_cons', 'Porter�
   ('cons', 'Amabilidad y profesionalidad.', ['En GreenGroup tenemos una larga experiencia ofreciendo servicios de portería y conserjería. Nuestro equipo humano destaca por su responsabilidad, discreción y trato amable, siendo el primer punto de contacto y referencia en cualquier inmueble.', 'Nuestros porteros y conserjes se encargan de múltiples tareas de gestión, supervisión y apoyo diario.'],
    'Funciones principales', ['Supervisión de entradas y salidas', 'Recepción de visitas y atención al público', 'Gestión de llaves, paquetería y correspondencia', 'Supervisión del estado de las instalaciones comunes', 'Apertura y cierre de puertas, garajes y zonas comunes', 'Comunicación de averías e incidencias', 'Apoyo en tareas básicas de mantenimiento y limpieza', 'Supervisión de entradas de proveedores o empresas externas'],
    ph('conserje1', 'gg-conserje-1', 'center 45%')),
-  tagband('cons_amb', '¿Dónde trabajamos?', ['Comunidades de propietarios', 'Oficinas y edificios corporativos', 'Centros escolares', 'Instituciones públicas y privadas', 'Aparcamientos y complejos residenciales', 'Hospitales y centros sanitarios']),
+  ['Comunidades de propietarios', 'Fincas y residencias', 'Urbanizaciones privadas', 'Oficinas y edificios corporativos'],
   [('Experiencia', 'Personal con experiencia y formación continua.'), ('Buena presencia', 'Buena presencia y protocolos de actuación adaptados al cliente.'), ('Todos los turnos', 'Cobertura en turnos de mañana, tarde, noche o fines de semana.'), ('Trato cercano', 'Trato cercano y profesional, orientado al bienestar de residentes y visitantes.'), ('Supervisión periódica', 'Supervisión periódica y atención al cliente permanente.'), ('Ámbito nacional', 'Actuamos a nivel nacional, siendo Cataluña nuestra principal área de actividad.')],
   '',
-  (('gg-igualada', *ALT['igualada'], 'center 45%'), 'cons_cta', '¿Necesitas portería o conserjería?', 'Cuéntanos el tipo de inmueble y el horario que necesitas cubrir.', [CTA_PRES(), CTA_CONT()]))
+  (('gg-igualada', *ALT['igualada'], 'center 45%'), 'cons_cta', '¿Necesita portería o conserjería?', 'Cuéntenos el tipo de inmueble y el horario que necesita cubrir.', [CTA_PRES(), CTA_CONT()]))
 
 parking = svc_page('parking', 'Parking', 'svc_park', 'Parking',
-  ('gg-parking', *ALT['parking'], 'center 62%'), 'Mantenimiento y gestión de aparcamientos.',
+  ('gg-parking', *ALT['parking'], 'center 48%'), 'Mantenimiento y gestión de aparcamientos.',
   'Un servicio integral de control y gestión de aparcamientos, diseñado para garantizar la organización y el buen uso de las instalaciones.',
   'Control y gestión integral de aparcamientos.',
   ('park', 'Atención y supervisión de calidad.', ['Nuestro personal está formado específicamente para entornos de aparcamiento, con conocimientos en atención al cliente, resolución de incidencias y uso de sistemas electrónicos de control.'],
    '¿Qué ofrecemos?', ['Supervisión de accesos y salidas de vehículos y peatones', 'Control de barreras y sistemas de ticketing', 'Atención al usuario', 'Inspección de plazas ocupadas y libres', 'Gestión de abonados y reservas', 'Revisión de las cámaras de la instalación', 'Apoyo en eventos con alta afluencia de vehículos'],
    ph('parking', 'gg-parking', 'center 55%')),
-  tagband('park_amb', '¿Dónde prestamos el servicio?', ['Parkings públicos y privados', 'Centros comerciales', 'Oficinas y sedes corporativas', 'Hospitales, universidades y centros educativos']),
-  [('Menos incidencias', 'Reducción de incidencias y del uso indebido de plazas.'), ('Mejor experiencia', 'Mejoras en la experiencia del usuario.'), ('Imagen profesional', 'Imagen profesional y organizada de tu aparcamiento.'), ('Servicio flexible', 'Servicio flexible según horarios o necesidades de rotación.'), ('Personal formado', 'Formación específica en atención al cliente y sistemas de control.'), ('Grandes eventos', 'Apoyo en eventos con alta afluencia de vehículos.')],
+  ['Parkings públicos y privados', 'Centros comerciales', 'Oficinas y sedes corporativas', 'Hoteles y gimnasios'],
+  [('Menos incidencias', 'Reducción de incidencias y del uso indebido de plazas.'), ('Mejor experiencia', 'Mejoras en la experiencia del usuario.'), ('Imagen profesional', 'Imagen profesional y organizada de su aparcamiento.'), ('Servicio flexible', 'Servicio flexible según horarios o necesidades de rotación.'), ('Personal formado', 'Formación específica en atención al cliente y sistemas de control.'), ('Grandes eventos', 'Apoyo en eventos con alta afluencia de vehículos.')],
   '',
-  (('gg-cycling', *ALT['cycling'], 'center 60%'), 'park_cta', '¿Interesado en este servicio?', 'Cuéntanos cómo es tu aparcamiento y te preparamos un presupuesto sin compromiso.', [CTA_PRES(), CTA_CONT()]))
+  (('gg-cycling', *ALT['cycling'], 'center 60%'), 'park_cta', '¿Interesado en este servicio?', 'Cuéntenos cómo es su aparcamiento y le preparamos un presupuesto sin compromiso.', [CTA_PRES(), CTA_CONT()]))
 
 limpieza = svc_page('limpieza', 'Limpieza', 'svc_limp', 'Limpieza',
   ('ph-limpieza', *ALT['ph'], 'center 50%'), 'Servicio de limpieza.',
   'Especialistas en limpieza profesional para oficinas, comunidades, comercios, centros educativos, instalaciones industriales y espacios públicos.',
   'Limpieza profesional para todo tipo de espacios.',
-  ('limp', 'Limpieza diaria, por horas o puntual.', ['Somos una empresa comprometida con la calidad, la puntualidad y la confianza, y contamos con personal cualificado, productos específicos y maquinaria adaptada a cada tipo de servicio.', 'Nos adaptamos a tus horarios y espacios para garantizar resultados impecables, sin interferir en tu actividad.'],
+  ('limp', 'Limpieza diaria, por horas o puntual.', ['Somos una empresa comprometida con la calidad, la puntualidad y la confianza, y contamos con personal cualificado, productos específicos y maquinaria adaptada a cada tipo de servicio.', 'Nos adaptamos a sus horarios y espacios para garantizar resultados impecables, sin interferir en su actividad.'],
    'Funciones principales', ['Limpieza diaria, periódica o puntual de todo tipo de instalaciones', 'Limpieza de oficinas, portales, escaleras y zonas comunes', 'Tratamiento de suelos: abrillantado, pulido y decapado', 'Limpieza de cristales, escaparates y fachadas', 'Servicios especiales tras obras o mudanzas'],
    ph('ph', 'ph-limpieza-v')),
-  tagband('limp_amb', 'Espacios que limpiamos.', ['Oficinas', 'Comunidades', 'Comercios', 'Centros educativos', 'Instalaciones industriales', 'Espacios públicos']),
-  [('Experiencia', 'Experiencia demostrada en el sector.'), ('Personal de confianza', 'Personal de confianza, cualificado y con buena presencia.'), ('Flexibilidad', 'Flexibilidad horaria y adaptabilidad a cada cliente.'), ('Control de calidad', 'Control de calidad y supervisión continua.'), ('Productos responsables', 'Productos eficaces y respetuosos con el medio ambiente.'), ('Sin interrupciones', 'Trabajamos sin interferir en tu actividad.')],
+  ['Oficinas', 'Comunidades', 'Comercios', 'Centros educativos', 'Instalaciones industriales', 'Espacios públicos'],
+  [('Experiencia', 'Experiencia demostrada en el sector.'), ('Personal de confianza', 'Personal de confianza, cualificado y con buena presencia.'), ('Flexibilidad', 'Flexibilidad horaria y adaptabilidad a cada cliente.'), ('Control de calidad', 'Control de calidad y supervisión continua.'), ('Productos responsables', 'Productos eficaces y respetuosos con el medio ambiente.'), ('Sin interrupciones', 'Trabajamos sin interferir en su actividad.')],
   '',
-  (('gg-igualada', *ALT['igualada'], 'center 45%'), 'limp_cta', '¿Interesado en este servicio?', 'Cuéntanos qué espacio necesitas limpiar y con qué frecuencia.', [CTA_PRES(), CTA_CONT()]))
+  (('gg-igualada', *ALT['igualada'], 'center 45%'), 'limp_cta', '¿Interesado en este servicio?', 'Cuéntenos qué espacio necesita limpiar y con qué frecuencia.', [CTA_PRES(), CTA_CONT()]))
 
 # ------------------------------------------------------------------ GREEN SEGURIDAD
 def gs_note():
     return f'''<section class="section section-tight section-dark sp-partner-sec">
 <div class="container">
 <div class="sp-partner reveal">
-{T('h2', 'gs_hab_h', 'Empresa de seguridad privada.', 'h-2', 'style="color:var(--ink-text)"')}
+{T('h2', 'gs_hab_h', 'Empresa de Seguridad Privada.', 'h-2', 'style="color:var(--ink-text)"')}
 {T('p', 'gs_hab_p', 'Green Seguridad es la empresa de seguridad privada del grupo Green. Sus servicios los prestan vigilantes de seguridad habilitados.', 'lede', 'style="margin-top:18px;color:var(--ink-text-dim)"')}
 <ul class="gs-data">
 {T('li', 'gs_hab_l1', '<b>Razón social:</b> Green Seguridad y Vigilancia SL')}
@@ -577,14 +582,23 @@ def gs_note():
 
 seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-dos', *ALT['gsdos'], 'center 35%'), crumbs([('#/seginicio', 'gs_bc', 'Seguridad privada'), (None, 'nav_gs_inicio', 'Vigilantes')]), 'seg_h1', 'Vigilantes de seguridad para proteger lo que importa.',
   'Green Seguridad, la empresa de seguridad privada del grupo, presta servicios de vigilantes de seguridad para eventos, empresas y comunidades.',
-  'Vigilantes de seguridad para eventos, empresas y comunidades.') + '\n' + gs_note() + f'''
+  'Vigilantes de seguridad para eventos, empresas y comunidades.') + f'''
+<section class="section section-paper2 gs-photos">
+<div class="container">
+<div class="reveal" style="max-width:700px;margin-bottom:40px">
+{T('h2', 'seg_ph_h', 'Nuestros vigilantes, en servicio.', 'h-1')}
+{T('p', 'seg_ph_p', 'Conciertos, fiestas, equipamientos y recintos deportivos de Cataluña.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
+</div>
+<div class="gs-mosaic gs-mosaic-3 reveal">''' + ''.join(f'<figure class="gs-tile">{img(n, *ALT[k], pos=p) if n else T("div", "seg_ph_pend", "PENDIENTE", "gs-tile-pend")}<figcaption>{T("span", ck, ct)}</figcaption></figure>' for n, k, p, ck, ct in [('gs-igualada', 'gsigualada', 'center 30%', 'seg_cap1', 'Eventos deportivos'), ('gs-ig-casal', 'igcasal', 'center 40%', 'seg_cap2', 'Oficinas'), ('gs-ig-lobby', 'iglobby', 'center 40%', 'seg_cap3', 'Hoteles'), ('gs-ig-festival', 'igfest', 'center 40%', 'seg_cap4', 'Eventos'), ('gs-confeti', 'gsconfeti', 'center 30%', 'seg_cap5', 'Festivales y conciertos'), (None, None, None, 'seg_cap6', 'Empresas y comercios')]) + f'''</div>
+</div>
+</section>
 <section class="section section-paper">
 <div class="container">
 <div class="two-col sp-intro reveal">
 <div>
 {T('h2', 'seg_h2', 'Una presencia que previene.', 'h-2')}
 {T('p', 'seg_p', 'La sola presencia de un vigilante disuade y reduce los riesgos. Asignamos el perfil adecuado a cada espacio y lo integramos en la forma de trabajar de cada cliente.', 'lede', 'style="margin-top:20px;color:var(--body-dim)"')}
-<div class="sp-photo">{img('gs-igualada', *ALT['gsigualada'], pos='center 30%')}</div>
+<div class="sp-photo">{img('gs-ig-noche', *ALT['ignoche'], pos='center 50%')}</div>
 </div>
 <div class="sp-offer">
 {T('h3', 'seg_offer', '¿Qué ofrecemos?', 'sp-offer-title')}
@@ -595,15 +609,6 @@ seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-d
   ('route', 'Control de accesos y rondas', 'Adaptados a las necesidades de cada espacio.')])) + f'''</div>
 </div>
 </div>
-</div>
-</section>
-<section class="section section-paper2 gs-photos">
-<div class="container">
-<div class="reveal" style="max-width:700px;margin-bottom:40px">
-{T('h2', 'seg_ph_h', 'Nuestros vigilantes, en servicio.', 'h-1')}
-{T('p', 'seg_ph_p', 'Conciertos, fiestas, equipamientos y recintos deportivos de Cataluña.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
-</div>
-<div class="gs-mosaic reveal">''' + ''.join(f'<figure class="gs-tile">{img(n, *ALT[k], pos=p)}</figure>' for n, k, p in [('gs-ig-festival', 'igfest', 'center 40%'), ('gs-confeti', 'gsconfeti', 'center 30%'), ('gs-ig-noche', 'ignoche', 'center 50%'), ('gs-igualada', 'gsigualada', 'center 30%'), ('gs-ig-lobby', 'iglobby', 'center 40%'), ('gs-dos', 'gsdos', 'center 35%'), ('gs-ig-casal', 'igcasal', 'center 40%'), ('gs-tres', 'gstres', 'center 30%')]) + f'''</div>
 </div>
 </section>
 <section class="section section-dark sp-how">
@@ -618,22 +623,10 @@ seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-d
   ('Supervisión', 'Seguimiento durante todo el servicio y un interlocutor claro para el cliente.')])) + f'''</div>
 </div>
 </section>
-<section class="section section-navy">
-<div class="container">
-<div class="reveal" style="max-width:640px;margin-bottom:48px">
-{T('h2', 'seg_sec_h', '¿Dónde prestamos el servicio?', 'h-1', 'style="color:var(--ink-text)"')}
-</div>
-<div class="sp-sectors">''' + ''.join(f'<a class="sp-sector reveal" href="#/{r}">{svg(ic, "sp-ico")}{T("h3", k, t)}{T("p", k + "_d", d)}<span class="sp-sector-more" data-i18n="btn_ver_mas">{reg("btn_ver_mas", "Ver más →")}</span></a>' for r, ic, k, t, d in [
-  ('segeventos', 'ticket', 'gs_ev', 'Seguridad para eventos', 'Conciertos, festivales, fiestas populares y eventos deportivos.'),
-  ('segempresas', 'building', 'gs_emp', 'Empresas y comercios', 'Oficinas, naves industriales, comercios y centros logísticos.'),
-  ('segcomunidades', 'key', 'gs_com', 'Comunidades y urbanizaciones', 'Portales, garajes, trasteros y zonas comunes.'),
-  ('seghoteles', 'bed', 'gs_hot', 'Hoteles y establecimientos', 'Hoteles, restaurantes, locales de ocio y comercios abiertos al público.')]) + f'''</div>
-</div>
-</section>
 <section class="section section-paper2 diff-sec">
 <div class="container">
 <div class="reveal" style="max-width:720px;margin-bottom:40px">
-{T('h2', 'diff_h', 'Vigilante, controlador o auxiliar: ¿qué necesitas?', 'h-1')}
+{T('h2', 'diff_h', 'Vigilante, controlador o auxiliar: ¿qué necesita?', 'h-1')}
 {T('p', 'diff_p', 'Son perfiles distintos y en el grupo Green los presta cada empresa por separado.', 'lede', 'style="margin-top:16px;color:var(--body-dim)"')}
 </div>
 <div class="diff-grid reveal">
@@ -646,17 +639,17 @@ seguridad = main('seguridad', 'Seguridad privada', page_head('seguridad', ('gs-d
 <img alt="" aria-hidden="true" class="diff-logo diff-logo-gg" src="@@ASSET:logo-wing@@" loading="lazy" width="235" height="206"/>
 {T('h3', 'diff_gg_t', 'Controlador de acceso o auxiliar de servicio')}
 {T('p', 'diff_gg_d', 'Atención, control de accesos y apoyo operativo, con una función preventiva y de control, no de intervención. Lo presta GreenGroup.')}
-<a class="btn btn-line" data-i18n="diff_gg_btn" href="#/servicios">{reg('diff_gg_btn', 'Ver servicios auxiliares →')}</a>
+<a class="btn btn-line" data-i18n="diff_gg_btn" href="#/servicios">{reg('diff_gg_btn', 'Ver servicios auxiliares')}</a>
 </div>
 </div>
 </div>
 </section>
-{cta(('gs-confeti', *ALT['gsconfeti'], 'center 35%'), 'seg_cta', '¿Necesitas vigilantes de seguridad?', 'Cuéntanos tu caso y te proponemos un servicio de vigilancia a medida.', [GS_PRES(), GS_CONT()])}''')
+{cta(('gs-confeti', *ALT['gsconfeti'], 'center 35%'), 'seg_cta', '¿Necesita vigilantes de seguridad?', 'Cuéntenos su caso y le proponemos un servicio de vigilancia a medida.', [GS_PRES(), GS_CONT()])}''')
 
 def gs_page(route, title, crumb_key, crumb_text, head, h1, lede, lede_m, feat, band, extra, cta_args):
     return main(route, title,
         page_head(route, head, crumbs([('#/seginicio', 'gs_bc', 'Seguridad privada'), ('#/segservicios', 'nav_servicios', 'Servicios'), (None, crumb_key, crumb_text)]), route + '_h1', h1, lede, lede_m) + '\n' +
-        feature(*feat) + '\n' + band + '\n' + extra + '\n' + cta(*cta_args))
+        (feature(*feat, places=band) if isinstance(band, list) else feature(*feat) + '\n' + band) + '\n' + extra + '\n' + cta(*cta_args))
 
 segeventos = gs_page('segeventos', 'Seguridad para eventos', 'gs_ev', 'Seguridad para eventos',
   ('gs-confeti', *ALT['gsconfeti'], 'center 30%'), 'Seguridad para eventos.',
@@ -665,7 +658,7 @@ segeventos = gs_page('segeventos', 'Seguridad para eventos', 'gs_ev', 'Seguridad
   ('sev', 'Cada evento, bajo control.', ['Estudiamos el recinto, el aforo y los accesos para dimensionar el equipo de vigilantes y definir el protocolo de actuación junto con la organización.', 'Si el evento lo necesita, coordinamos a los vigilantes con los controladores de acceso y auxiliares de GreenGroup, con un único interlocutor.'],
    'Qué hacemos', ['Vigilancia de accesos, perímetros y zonas restringidas', 'Control de aforos', 'Protección de escenarios, zonas técnicas y camerinos', 'Prevención y actuación ante incidencias', 'Coordinación con la organización y los servicios de emergencia', 'Apoyo en la salida ordenada del público'],
    ph('igfest', 'gs-ig-festival', 'center 40%')),
-  tagband('sev_amb', 'Eventos en los que trabajamos.', ['Conciertos', 'Festivales', 'Fiestas mayores', 'Eventos deportivos', 'Ferias', 'Eventos privados']),
+  ['Conciertos', 'Festivales', 'Fiestas mayores', 'Eventos deportivos', 'Ferias', 'Eventos privados'],
   f'''<section class="section section-paper2">
 <div class="container">
 <div class="reveal" style="max-width:640px;margin-bottom:56px">
@@ -681,18 +674,18 @@ segeventos = gs_page('segeventos', 'Seguridad para eventos', 'gs_ev', 'Seguridad
   ('Después', 'Cierre ordenado', 'Salida ordenada del público y cierre del servicio junto con la organización.')])) + '''</div>
 </div>
 </section>''',
-  (('gs-ig-noche', *ALT['ignoche'], 'center 55%'), 'sev_cta', '¿Organizas un evento?', 'Cuéntanos la fecha, el lugar y el aforo, y te preparamos una propuesta de seguridad.', [GS_PRES(), GS_CONT()]))
+  (('gs-ig-noche', *ALT['ignoche'], 'center 55%'), 'sev_cta', '¿Organiza un evento?', 'Cuéntenos la fecha, el lugar y el aforo, y le preparamos una propuesta de seguridad.', [GS_PRES(), GS_CONT()]))
 
 segempresas = gs_page('segempresas', 'Seguridad para empresas y comercios', 'gs_emp', 'Empresas y comercios',
   ('gs-ig-lobby', *ALT['iglobby'], 'center 40%'), 'Seguridad para empresas y comercios.',
   'Vigilantes de seguridad para oficinas, naves industriales, comercios y centros logísticos, con servicio fijo o puntual.',
   'Vigilantes para oficinas, naves, comercios y centros logísticos.',
-  ('sem', 'Protección de tu actividad.', ['Un vigilante visible disuade, detecta y actúa ante cualquier incidencia. Adaptamos el servicio a los horarios y a la forma de trabajar de cada empresa.'],
+  ('sem', 'Protección de su actividad.', ['Un vigilante visible disuade, detecta y actúa ante cualquier incidencia. Adaptamos el servicio a los horarios y a la forma de trabajar de cada empresa.'],
    'Qué hacemos', ['Vigilancia y protección de instalaciones', 'Control de accesos de personas y vehículos', 'Rondas de vigilancia', 'Prevención de hurtos en comercios', 'Actuación ante incidencias', 'Servicio diurno, nocturno y en fines de semana'],
    ph('igcasal', 'gs-ig-casal', 'center 35%')),
-  tagband('sem_amb', '¿Dónde trabajamos?', ['Oficinas', 'Naves industriales', 'Polígonos', 'Centros logísticos', 'Comercios', 'Centros comerciales']),
+  ['Oficinas', 'Naves industriales', 'Polígonos', 'Centros logísticos', 'Comercios', 'Centros comerciales'],
   '',
-  (('gs-dos', *ALT['gsdos'], 'center 35%'), 'sem_cta', '¿Necesitas vigilantes para tu empresa?', 'Cuéntanos cómo es tu instalación y qué horario necesitas cubrir.', [GS_PRES(), GS_CONT()]))
+  (('gs-dos', *ALT['gsdos'], 'center 35%'), 'sem_cta', '¿Necesita vigilantes para su empresa?', 'Cuéntenos cómo es su instalación y qué horario necesita cubrir.', [GS_PRES(), GS_CONT()]))
 
 segcomunidades = gs_page('segcomunidades', 'Seguridad para comunidades y urbanizaciones', 'gs_com', 'Comunidades y urbanizaciones',
   ('ph-comunidades', *ALT['ph'], 'center 50%'), 'Seguridad para comunidades y urbanizaciones.',
@@ -701,9 +694,9 @@ segcomunidades = gs_page('segcomunidades', 'Seguridad para comunidades y urbaniz
   ('sco', 'Tranquilidad para los vecinos.', ['Vigilancia adaptada a cada comunidad, en coordinación con la administración de fincas y con el personal de conserjería si lo hay.'],
    'Qué hacemos', ['Vigilancia de portales, garajes, trasteros y zonas comunes', 'Control de accesos', 'Rondas periódicas', 'Actuación ante incidencias', 'Coordinación con conserjes y administradores de fincas'],
    ph('ph', 'ph-comunidades-v')),
-  tagband('sco_amb', '¿Dónde trabajamos?', ['Comunidades de propietarios', 'Urbanizaciones', 'Garajes', 'Complejos residenciales']),
+  ['Comunidades de propietarios', 'Urbanizaciones', 'Garajes', 'Complejos residenciales'],
   '',
-  (('gs-igualada', *ALT['gsigualada'], 'center 30%'), 'sco_cta', '¿Necesitas vigilantes para tu comunidad?', 'Cuéntanos cómo es la comunidad y qué horario necesitáis cubrir.', [GS_PRES(), GS_CONT()]))
+  (('gs-igualada', *ALT['gsigualada'], 'center 30%'), 'sco_cta', '¿Necesita vigilantes para su comunidad?', 'Cuéntenos cómo es la comunidad y qué horario necesitan cubrir.', [GS_PRES(), GS_CONT()]))
 
 
 seghoteles = gs_page('seghoteles', 'Seguridad para hoteles y establecimientos', 'gs_hot', 'Hoteles y establecimientos',
@@ -713,32 +706,45 @@ seghoteles = gs_page('seghoteles', 'Seguridad para hoteles y establecimientos', 
   ('sho', 'Seguridad que cuida la experiencia.', ['En un hotel o un establecimiento abierto al público, la seguridad tiene que proteger sin molestar. Nuestros vigilantes trabajan con discreción, conocen el espacio y se coordinan con recepción y dirección.', 'Adaptamos el servicio a los horarios del establecimiento: noches, fines de semana, temporada alta o eventos puntuales.'],
    'Qué hacemos', ['Vigilancia de accesos, vestíbulos y zonas comunes', 'Rondas por plantas, parking y zonas técnicas', 'Prevención de hurtos e intrusiones', 'Actuación ante incidencias y emergencias', 'Apoyo en eventos y celebraciones del establecimiento', 'Coordinación con recepción y dirección'],
    ph('ignoche', 'gs-ig-noche', 'center 50%')),
-  tagband('sho_amb', '¿Dónde trabajamos?', ['Hoteles', 'Apartamentos turísticos', 'Restaurantes', 'Locales de ocio', 'Comercios', 'Centros culturales']),
+  ['Hoteles', 'Apartamentos turísticos', 'Restaurantes', 'Locales de ocio', 'Comercios', 'Centros culturales'],
   '',
-  (('gs-ig-casal', *ALT['igcasal'], 'center 40%'), 'sho_cta', '¿Necesitas vigilantes para tu establecimiento?', 'Cuéntanos cómo es tu hotel o establecimiento y qué horario necesitas cubrir.', [GS_PRES(), GS_CONT()]))
+  (('gs-ig-casal', *ALT['igcasal'], 'center 40%'), 'sho_cta', '¿Necesita vigilantes para su establecimiento?', 'Cuéntenos cómo es su hotel o establecimiento y qué horario necesita cubrir.', [GS_PRES(), GS_CONT()]))
 
 segservicios = main('segservicios', 'Servicios de seguridad privada', page_head('segservicios', None, crumbs([('#/seginicio', 'gs_bc', 'Seguridad privada'), (None, 'nav_servicios', 'Servicios')]), 'segservicios_h1', 'Servicios de seguridad privada.',
   'Vigilantes de seguridad habilitados para eventos, empresas, comunidades, hoteles y establecimientos, en toda Cataluña.',
   'Vigilantes para eventos, empresas, comunidades y hoteles.',
   slides=[('gs-dos', 'center 35%'), ('gs-ig-festival', 'center 40%'), ('gs-igualada', 'center 30%'), ('gs-ig-noche', 'center 50%')]) + '\n' +
-  svc_sum(1, 'segeventos', 'gs_ev', 'Seguridad para eventos', 'Vigilantes para conciertos, festivales, fiestas populares y eventos deportivos, coordinados con la organización.', ['Conciertos', 'Festivales', 'Fiestas mayores', 'Deporte'], ['Vigilancia de accesos y perímetros', 'Control de aforos', 'Protección de escenarios y zonas técnicas', 'Actuación ante incidencias'], ph('igfest', 'gs-ig-festival', 'center 40%'), 'section-paper', gs=True) + '\n' +
+  svc_sum(1, 'seghoteles', 'gs_hot', 'Hoteles y establecimientos', 'Vigilantes discretos para hoteles, restaurantes, locales de ocio y establecimientos abiertos al público.', ['Hoteles', 'Restaurantes', 'Ocio', 'Comercios'], ['Vigilancia de accesos y vestíbulos', 'Rondas por plantas y parking', 'Prevención de hurtos e intrusiones', 'Coordinación con recepción'], ph('iglobby', 'gs-ig-lobby', 'center 40%'), 'section-paper', gs=True) + '\n' +
   svc_sum(2, 'segempresas', 'gs_emp', 'Empresas y comercios', 'Vigilantes para oficinas, naves, comercios y centros logísticos, con servicio fijo o puntual.', ['Oficinas', 'Naves', 'Comercios', 'Logística'], ['Protección de instalaciones', 'Control de accesos de personas y vehículos', 'Rondas de vigilancia', 'Prevención de hurtos'], ph('igcasal', 'gs-ig-casal', 'center 35%'), 'section-paper2', gs=True) + '\n' +
   svc_sum(3, 'segcomunidades', 'gs_com', 'Comunidades y urbanizaciones', 'Vigilancia de portales, garajes, trasteros y zonas comunes, en coordinación con la administración de fincas.', ['Comunidades', 'Urbanizaciones', 'Garajes', 'Residenciales'], ['Vigilancia de zonas comunes', 'Control de accesos', 'Rondas periódicas', 'Coordinación con conserjería'], ph('gsigualada', 'gs-igualada', 'center 30%'), 'section-paper', gs=True) + '\n' +
-  svc_sum(4, 'seghoteles', 'gs_hot', 'Hoteles y establecimientos', 'Vigilantes discretos para hoteles, restaurantes, locales de ocio y establecimientos abiertos al público.', ['Hoteles', 'Restaurantes', 'Ocio', 'Comercios'], ['Vigilancia de accesos y vestíbulos', 'Rondas por plantas y parking', 'Prevención de hurtos e intrusiones', 'Coordinación con recepción'], ph('iglobby', 'gs-ig-lobby', 'center 40%'), 'section-paper2', gs=True) + '\n' +
-  cta(('gs-pirotecnia', 'alt_gspiro', 'Vigilante de Green Seguridad junto al escenario de un concierto', 'center 40%'), 'sgs_cta', '¿Necesitas vigilantes de seguridad?', 'Cuéntanos tu caso y te preparamos una propuesta a medida, sin compromiso.', [GS_PRES(), GS_CONT()]))
+  svc_sum(4, 'segeventos', 'gs_ev', 'Seguridad para eventos', 'Vigilantes para conciertos, festivales, fiestas populares y eventos deportivos, coordinados con la organización.', ['Conciertos', 'Festivales', 'Fiestas mayores', 'Deporte'], ['Vigilancia de accesos y perímetros', 'Control de aforos', 'Protección de escenarios y zonas técnicas', 'Actuación ante incidencias'], ph('igfest', 'gs-ig-festival', 'center 40%'), 'section-paper2', gs=True) + '\n' +
+  cta(('gs-pirotecnia', 'alt_gspiro', 'Vigilante de Green Seguridad junto al escenario de un concierto', 'center 40%'), 'sgs_cta', '¿Necesita vigilantes de seguridad?', 'Cuéntenos su caso y le preparamos una propuesta a medida, sin compromiso.', [GS_PRES(), GS_CONT()]))
 
-seginicio = main('seginicio', 'Green Seguridad', page_head('seginicio', None, crumbs([(None, 'gs_bc', 'Seguridad privada')]), 'seginicio_h1', 'Seguridad privada con vigilantes habilitados.',
-  'Green Seguridad es la empresa de seguridad privada del grupo Green. Protegemos eventos, empresas, comunidades, hoteles y establecimientos en toda Cataluña.',
-  'Vigilantes de seguridad habilitados en toda Cataluña.',
-  slides=[('gs-pirotecnia', 'center 40%'), ('gs-dos', 'center 35%'), ('gs-ig-festival', 'center 40%'), ('gs-tres', 'center 30%'), ('gs-ig-noche', 'center 50%'), ('gs-igualada', 'center 30%')]) + f"""
+seginicio = main('seginicio', 'Green Seguridad', f"""<section class="hero">
+<div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="@@ASSET:gs-pirotecnia@@" style="object-position:center 40%"/><img alt="" decoding="async" src="@@ASSET:gs-dos@@" style="object-position:center 35%"/><img alt="" decoding="async" src="@@ASSET:gs-ig-festival@@" style="object-position:center 40%"/><img alt="" decoding="async" src="@@ASSET:gs-tres@@" style="object-position:center 30%"/><img alt="" decoding="async" src="@@ASSET:gs-ig-noche@@" style="object-position:center 50%"/><img alt="" decoding="async" src="@@ASSET:gs-igualada@@" style="object-position:center 30%"/></div>
+<div class="hero-bg-overlay"></div>
+<div class="container hero-grid">
+<div>
+{T('h1', 'seginicio_h1', 'Servicios de seguridad privada.', 'h-display')}
+{T('p', 'seginicio_lede', 'Especialistas en <strong class="kw-gold">vigilantes de seguridad</strong> con personal motivado y en constante formación.', 'lede')}
+<div class="hero-actions">
+{GS_PRES()}
+{btn('#/segservicios', 'btn_servicios', 'Nuestros servicios', 'btn-ghost-dark')}
+</div>
+</div>
+<div class="hero-figure reveal">
+{hero_stats_gs}
+</div>
+</div>
+</section>
 <section class="section section-paper">
 <div class="container">
 <div class="two-col sp-intro reveal">
 <div>
-{T('h2', 'sgi_h2', 'Tu seguridad, en buenas manos.', 'h-2')}
-{T('p', 'sgi_p1', 'Ponemos a tu disposición vigilantes de seguridad habilitados por el Ministerio del Interior, seleccionados para cada servicio y supervisados en todo momento.', 'lede', 'style="margin-top:20px;color:var(--body-dim)"')}
-{T('p', 'sgi_p2', 'Estudiamos cada espacio, definimos contigo el plan de seguridad y te damos un único interlocutor durante todo el servicio.', 'lede', 'style="margin-top:14px;color:var(--body-dim)"')}
-<div class="cta-actions" style="margin-top:28px">{btn('#/seguridad', 'btn_ver_vig', 'Conoce a nuestros vigilantes')}{btn('#/segservicios', 'btn_ver_svcs', 'Ver servicios', 'btn-ghost-dark')}</div>
+{T('h2', 'sgi_h2', 'Su seguridad, en buenas manos.', 'h-2')}
+{T('p', 'sgi_p1', 'Ponemos a su disposición vigilantes de seguridad habilitados por el Ministerio del Interior, seleccionados para cada servicio y supervisados en todo momento.', 'lede', 'style="margin-top:20px;color:var(--body-dim)"')}
+{T('p', 'sgi_p2', 'Estudiamos cada espacio, definimos con usted el plan de seguridad y le damos un único interlocutor durante todo el servicio.', 'lede', 'style="margin-top:14px;color:var(--body-dim)"')}
+<div class="cta-actions" style="margin-top:28px">{btn('#/seguridad', 'btn_ver_vig', 'Conozca a nuestros vigilantes')}{btn('#/segservicios', 'btn_ver_svcs', 'Ver servicios', 'btn-ghost-dark')}</div>
 </div>
 <div class="sp-photo">{img('gs-ig-festival', *ALT['igfest'], pos='center 40%')}</div>
 </div>
@@ -749,11 +755,11 @@ seginicio = main('seginicio', 'Green Seguridad', page_head('seginicio', None, cr
 <div class="reveal" style="max-width:640px;margin-bottom:48px">
 {T('h2', 'sgi_svc_h', 'Nuestros servicios.', 'h-1', 'style="color:var(--ink-text)"')}
 </div>
-<div class="sp-sectors sp-sectors-4">""" + ''.join(f'<a class="sp-sector reveal" href="#/{r}">{svg(ic, "sp-ico")}{T("h3", k, t)}{T("p", k + "_d", d)}<span class="sp-sector-more" data-i18n="btn_ver_mas">Ver más →</span></a>' for r, ic, k, t, d in [
-  ('segeventos', 'ticket', 'gs_ev', 'Seguridad para eventos', 'Conciertos, festivales, fiestas populares y eventos deportivos.'),
+<div class="sp-sectors sp-sectors-4">""" + ''.join(f'<a class="sp-sector reveal" href="#/{r}">{svg(ic, "sp-ico")}{T("h3", k, t)}{T("p", k + "_d", d)}<span class="sp-sector-more" data-i18n="btn_ver_mas">Ver más</span></a>' for r, ic, k, t, d in [
+  ('seghoteles', 'bed', 'gs_hot', 'Hoteles y establecimientos', 'Hoteles, restaurantes, locales de ocio y comercios abiertos al público.'),
   ('segempresas', 'building', 'gs_emp', 'Empresas y comercios', 'Oficinas, naves industriales, comercios y centros logísticos.'),
   ('segcomunidades', 'key', 'gs_com', 'Comunidades y urbanizaciones', 'Portales, garajes, trasteros y zonas comunes.'),
-  ('seghoteles', 'bed', 'gs_hot', 'Hoteles y establecimientos', 'Hoteles, restaurantes, locales de ocio y comercios abiertos al público.')]) + """</div>
+  ('segeventos', 'ticket', 'gs_ev', 'Seguridad para eventos', 'Conciertos, festivales, fiestas populares y eventos deportivos.')]) + """</div>
 </div>
 </section>
 """ + why('sgi_why', '¿Por qué Green Seguridad?', [
@@ -761,9 +767,9 @@ seginicio = main('seginicio', 'Green Seguridad', page_head('seginicio', None, cr
   ('Empresa autorizada', 'Inscrita en el Registro Nacional de Seguridad Privada con el nº RSP 2026/003.'),
   ('Servicio a medida', 'Estudiamos cada espacio y adaptamos el número de vigilantes, los turnos y el protocolo.'),
   ('Respuesta rápida', 'Actuación ágil ante incidencias y cobertura de bajas para que el servicio no se detenga.'),
-  ('Un solo interlocutor', 'Una persona de contacto que conoce tu servicio y responde cuando lo necesitas.'),
-  ('Grupo Green', 'Si lo necesitas, coordinamos vigilantes con controladores y auxiliares de GreenGroup.')], ['shield', 'medal', 'sliders', 'bolt', 'headset', 'people']) + '\n' + gs_note() + '\n' + \
-  cta(('gs-dos', *ALT['gsdos'], 'center 35%'), 'sgi_cta', '¿Hablamos de tu seguridad?', 'Cuéntanos qué necesitas y te preparamos una propuesta sin compromiso.', [GS_PRES(), GS_CONT()]))
+  ('Un solo interlocutor', 'Una persona de contacto que conoce su servicio y responde cuando lo necesita.'),
+  ('Grupo Green', 'Si lo necesita, coordinamos vigilantes con controladores y auxiliares de GreenGroup.')], ['shield', 'medal', 'sliders', 'bolt', 'headset', 'people']) + '\n' + gs_note() + '\n' + \
+  cta(('gs-dos', *ALT['gsdos'], 'center 35%'), 'sgi_cta', '¿Hablamos de su seguridad?', 'Cuéntenos qué necesita y le preparamos una propuesta sin compromiso.', [GS_PRES(), GS_CONT()]))
 
 # ------------------------------------------------------------------ NOSOTROS
 def about_block(i, ic, t, d, alt=False):
@@ -773,7 +779,7 @@ def about_block(i, ic, t, d, alt=False):
 {T('p', f'nos_b{i}_d', d)}
 </div>'''
 
-nosotros = main('nosotros', 'Nosotros', page_head('nosotros', ('gg-hotelarts', *ALT['hotelarts'], 'center 40%'), crumbs([(None, 'nav_nosotros', 'Nosotros')]), 'nos_h1', '¿Quiénes somos?',
+nosotros = main('nosotros', 'Nosotros', page_head('nosotros', ('gg-hotelarts', *ALT['hotelarts'], 'center 72%'), crumbs([(None, 'nav_nosotros', 'Nosotros')]), 'nos_h1', '¿Quiénes somos?',
   'Combinamos la frescura de una empresa joven con la experiencia de más de una década de nuestros profesionales en el sector de auxiliares de servicio y controladores de acceso.',
   'Una empresa joven con más de una década de experiencia.') + f'''
 <section class="section section-paper">
@@ -817,13 +823,13 @@ nosotros = main('nosotros', 'Nosotros', page_head('nosotros', ('gg-hotelarts', *
 <img alt="GreenGroup" class="diff-logo-wide" src="@@ASSET:logo-gg@@" loading="lazy" width="700" height="146"/>
 {T('h3', 'grp_gg_t', 'Servicios auxiliares')}
 {T('p', 'grp_gg_d', 'Controladores de acceso, auxiliares de servicio, portería y conserjería, parking y limpieza.')}
-<span class="btn btn-line" data-i18n="btn_ver_servicios">{reg('btn_ver_servicios', 'Ver servicios →')}</span>
+<span class="btn btn-line" data-i18n="btn_ver_servicios">{reg('btn_ver_servicios', 'Ver servicios')}</span>
 </a>
 <a class="diff-card diff-gs" href="#/seginicio">
 <img alt="Green Seguridad" class="diff-logo" src="@@ASSET:logo-gs@@" loading="lazy" width="399" height="400"/>
 {T('h3', 'grp_gs_t', 'Seguridad privada')}
 {T('p', 'grp_gs_d', 'Vigilantes de seguridad para eventos, empresas y comunidades.')}
-<span class="btn btn-line" data-i18n="btn_conocer_gs_arrow">{reg('btn_conocer_gs_arrow', 'Conocer Green Seguridad →')}</span>
+<span class="btn btn-line" data-i18n="btn_conocer_gs_arrow">{reg('btn_conocer_gs_arrow', 'Conocer Green Seguridad')}</span>
 </a>
 </div>
 </div>
@@ -831,9 +837,9 @@ nosotros = main('nosotros', 'Nosotros', page_head('nosotros', ('gg-hotelarts', *
 <section class="section section-dark jobs-sec" id="trabaja-con-nosotros">
 <div class="container jobs-grid reveal">
 <div>
-{T('h2', 'job_h', 'Trabaja con nosotros.', 'h-1', 'style="color:var(--ink-text)"')}
-{T('p', 'job_p', '¿Quieres formar parte de un equipo profesional, comprometido y en crecimiento? Buscamos personas responsables, con buena presencia, actitud proactiva y ganas de trabajar en el sector de los auxiliares de servicio y controladores de accesos.', 'lede', 'style="margin-top:18px"')}
-{T('p', 'job_p2', f'Si tienes experiencia o quieres iniciarte en el sector, envíanos tu currículum a <a href="mailto:{EMAIL}">{EMAIL}</a>.', None, 'style="margin-top:18px"')}
+{T('h2', 'job_h', 'Trabaje con nosotros.', 'h-1', 'style="color:var(--ink-text)"')}
+{T('p', 'job_p', '¿Quiere formar parte de un equipo profesional, comprometido y en crecimiento? Buscamos personas responsables, con buena presencia, actitud proactiva y ganas de trabajar en el sector de los auxiliares de servicio y controladores de accesos.', 'lede', 'style="margin-top:18px"')}
+{T('p', 'job_p2', f'Si tiene experiencia o quiere iniciarse en el sector, envíenos su currículum a <a href="mailto:{EMAIL}">{EMAIL}</a>.', None, 'style="margin-top:18px"')}
 <div class="cta-actions" style="margin-top:28px">{btn('mailto:' + EMAIL + '?subject=Curr%C3%ADculum', 'btn_cv', 'Enviar currículum')}</div>
 </div>
 <div>
@@ -842,7 +848,7 @@ nosotros = main('nosotros', 'Nosotros', page_head('nosotros', ('gg-hotelarts', *
 </div>
 </div>
 </section>
-{cta(('gg-clotilde', *ALT['clotilde'], 'center 35%'), 'nos_cta', '¿Quieres saber cómo podemos ayudarte?', 'Cuéntanos tu proyecto y te explicamos cómo trabajamos, sin compromiso.', [btn('#/contacto', 'btn_contactar', 'Contactar'), btn('#/servicios', 'btn_ver_serv', 'Ver servicios', 'btn-ghost-dark')])}''')
+{cta(('gg-clotilde', *ALT['clotilde'], 'center 35%'), 'nos_cta', '¿Quiere saber cómo podemos ayudarle?', 'Cuéntenos su proyecto y le explicamos cómo trabajamos, sin compromiso.', [btn('#/contacto', 'btn_contactar', 'Contactar'), btn('#/servicios', 'btn_ver_serv', 'Ver servicios', 'btn-ghost-dark')])}''')
 
 # ------------------------------------------------------------------ CONTACTO
 CG = [('gg-costabreve', 'cg_t1', 'Ocio nocturno', 'cg_s_ctrl', 'Controladores de acceso'),
@@ -871,7 +877,7 @@ cg_items = '\n'.join(f'''<figure class="cg-item">
 <figcaption>{T('span', t, tt, 'cg-title')}{T('span', s, st, 'cg-sub')}</figcaption>
 </figure>''' for n, t, tt, s, st in CG)
 
-opts = [('', 'opt_sel', 'Selecciona un servicio'), ('Controladores de acceso', 'svc_ctrl', 'Controladores de acceso'), ('Auxiliares de servicio', 'svc_aux', 'Auxiliares de servicio'), ('Portería y conserjería', 'svc_cons', 'Portería y conserjería'), ('Parking', 'svc_park', 'Parking'), ('Limpieza', 'svc_limp', 'Limpieza'), ('Vigilantes de seguridad', 'opt_gs', 'Vigilantes de seguridad (Green Seguridad)'), ('Trabajo', 'opt_job', 'Quiero trabajar con vosotros'), ('Otro', 'opt_otro', 'Otro')]
+opts = [('', 'opt_sel', 'Seleccione un servicio'), ('Controladores de acceso', 'svc_ctrl', 'Controladores de acceso'), ('Auxiliares de servicio', 'svc_aux', 'Auxiliares de servicio'), ('Portería y conserjería', 'svc_cons', 'Portería y conserjería'), ('Parking', 'svc_park', 'Parking'), ('Limpieza', 'svc_limp', 'Limpieza'), ('Vigilantes de seguridad', 'opt_gs', 'Vigilantes de seguridad (Green Seguridad)'), ('Trabajo', 'opt_job', 'Quiero trabajar con vosotros'), ('Otro', 'opt_otro', 'Otro')]
 options = '\n'.join(f'<option data-i18n="{k}" value="{v}">{reg(k, t)}</option>' for v, k, t in opts)
 
 def field(fid, key, label, inp):
@@ -889,8 +895,8 @@ cont_head = f'''<header class="page-head">
 {slides('only-gs', [('gs-dos', 'center 35%'), ('gs-ig-festival', 'center 45%'), ('gs-confeti', 'center 30%'), ('gs-ig-noche', 'center 55%')])}
 <div class="container page-head-inner">
 <p class="breadcrumb"><a data-i18n="nav_inicio" href="#/">Inicio</a> <span data-i18n="bc_sep">/</span> <span class="only-gs-i"><a data-i18n="gs_bc" href="#/seginicio">Seguridad privada</a> <span data-i18n="bc_sep">/</span> </span><span data-i18n="nav_contacto">Contacto</span></p>
-{T('h1', 'cont_h1', 'Contacta con nosotros.', 'h-display', 'style="margin-top:20px"')}
-{T('p', 'contacto_lede', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderte sin compromiso.', 'lede only-desktop')}
+{T('h1', 'cont_h1', 'Contacte con nosotros.', 'h-display', 'style="margin-top:20px"')}
+{T('p', 'contacto_lede', 'Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderle sin compromiso.', 'lede only-desktop')}
 {T('p', 'contacto_lede_m', 'Presupuestos, información o visitas, sin compromiso.', 'lede only-mobile')}
 </div>
 </header>'''
@@ -907,7 +913,7 @@ contacto = main('contacto', 'Contacto', cont_head + f'''
 <div class="container">
 <div class="contact-grid reveal">
 <div class="contact-info">
-<div>{T('h2', 'cont_direct', '¿Prefieres hablar directamente con nosotros?', 'h-3', 'style="margin-top:0;color:var(--ink-text)"')}</div>
+<div>{T('h2', 'cont_direct', '¿Prefiere hablar directamente con nosotros?', 'h-3', 'style="margin-top:0;color:var(--ink-text)"')}</div>
 <div class="contact-line"><b data-i18n="ann_tel">Teléfono y WhatsApp</b><a href="{TEL_H}">{TEL}</a></div>
 <div class="contact-line"><b data-i18n="lbl_email">Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div class="contact-line"><b data-i18n="lbl_office">{reg('lbl_office', 'Oficina')}</b><span>{ADDR}</span></div>
@@ -918,22 +924,22 @@ contacto = main('contacto', 'Contacto', cont_head + f'''
 </div>
 </div>
 <div class="contact-form-wrap">
-{T('h2', 'form_h', 'Cuéntanos qué necesitas', 'h-3', 'style="margin-top:0;margin-bottom:28px;color:var(--ink-text)"')}
+{T('h2', 'form_h', 'Cuéntenos qué necesita', 'h-3', 'style="margin-top:0;margin-bottom:28px;color:var(--ink-text)"')}
 <form id="quote-form" novalidate="">
 <div class="form-grid">
-{field('f-nombre', 'f_nombre', 'Nombre', f'<input data-i18n-attr-placeholder="{A("ph_nombre", "Tu nombre completo")}" id="f-nombre" name="nombre" placeholder="Tu nombre completo" required="" type="text"/>')}
+{field('f-nombre', 'f_nombre', 'Nombre', f'<input data-i18n-attr-placeholder="{A("ph_nombre", "Su nombre completo")}" id="f-nombre" name="nombre" placeholder="Su nombre completo" required="" type="text"/>')}
 {field('f-empresa', 'f_empresa', 'Empresa o comunidad', f'<input data-i18n-attr-placeholder="{A("ph_empresa", "Nombre de la empresa o comunidad")}" id="f-empresa" name="empresa" placeholder="Nombre de la empresa o comunidad" type="text"/>')}
-{field('f-email', 'lbl_email', 'Email', f'<input data-i18n-attr-placeholder="{A("ph_email", "tu@email.com")}" id="f-email" name="email" placeholder="tu@email.com" required="" type="email"/>')}
+{field('f-email', 'lbl_email', 'Email', f'<input data-i18n-attr-placeholder="{A("ph_email", "nombre@empresa.com")}" id="f-email" name="email" placeholder="nombre@empresa.com" required="" type="email"/>')}
 {field('f-telefono', 'f_tel', 'Teléfono', '<input id="f-telefono" name="telefono" placeholder="600 000 000" required="" type="tel"/>')}
 <div class="field">
-<label data-i18n="f_servicio" for="f-servicio">{reg('f_servicio', 'Servicio que necesitas')}</label>
+<label data-i18n="f_servicio" for="f-servicio">{reg('f_servicio', 'Servicio que necesita')}</label>
 <select id="f-servicio" name="servicio" required="">
 {options}
 </select>
 <span class="field-error"></span>
 </div>
 {field('f-fecha', 'f_fecha', 'Fecha aproximada', '<input id="f-fecha" name="fecha" type="date"/>')}
-{field('f-mensaje', 'f_msg', 'Mensaje', f'<textarea data-i18n-attr-placeholder="{A("ph_msg", "Cuéntanos brevemente el tipo de servicio, el lugar y cualquier detalle importante.")}" id="f-mensaje" name="mensaje" placeholder="Cuéntanos brevemente el tipo de servicio, el lugar y cualquier detalle importante." required=""></textarea>')}
+{field('f-mensaje', 'f_msg', 'Mensaje', f'<textarea data-i18n-attr-placeholder="{A("ph_msg", "Cuéntenos brevemente el tipo de servicio, el lugar y cualquier detalle importante.")}" id="f-mensaje" name="mensaje" placeholder="Cuéntenos brevemente el tipo de servicio, el lugar y cualquier detalle importante." required=""></textarea>')}
 <div class="field full field-check">
 <div class="check-row"><input id="f-privacidad" name="privacidad" required="" type="checkbox" value="si"/><label data-i18n="consent_lbl" for="f-privacidad">{reg('consent_lbl', 'He leído y acepto la <a href="#/legal">política de privacidad</a>.')}</label></div>
 <span class="field-error"></span>
@@ -943,32 +949,32 @@ contacto = main('contacto', 'Contacto', cont_head + f'''
 <div style="margin-top:8px;display:flex;align-items:center;gap:22px;flex-wrap:wrap">
 <button class="btn btn-brass" type="submit"><span class="btn-label" data-i18n="btn_enviar">{reg('btn_enviar', 'Enviar solicitud')}</span></button>
 <span class="form-note" data-form-mode="demo" data-i18n="form_note_demo">{reg('form_note_demo', 'Formulario de demostración: todavía no envía mensajes. [PENDIENTE: email o sistema de destino]')}</span>
-<span class="form-note" data-form-mode="mailto" data-i18n="form_note_mail" hidden="">{reg('form_note_mail', 'Al enviar, se abrirá tu gestor de correo con el mensaje ya redactado.')}</span>
-<span class="form-note" data-form-mode="direct" data-i18n="form_note_direct" hidden="">{reg('form_note_direct', 'Tu solicitud nos llegará directamente.')}</span>
+<span class="form-note" data-form-mode="mailto" data-i18n="form_note_mail" hidden="">{reg('form_note_mail', 'Al enviar, se abrirá su gestor de correo con el mensaje ya redactado.')}</span>
+<span class="form-note" data-form-mode="direct" data-i18n="form_note_direct" hidden="">{reg('form_note_direct', 'Su solicitud nos llegará directamente.')}</span>
 </div>
 </form>
 <div class="form-success" id="form-success-demo">
 {T('h3', 'form_demo_t', 'Formulario de demostración', 'h-3')}
-{T('p', 'form_demo_p', f'Los datos son correctos, pero esta versión de la web todavía no envía mensajes. Mientras tanto, puedes llamarnos al <a href="{TEL_H}">{TEL}</a> o escribirnos a <a href="mailto:{EMAIL}">{EMAIL}</a>.')}
+{T('p', 'form_demo_p', f'Los datos son correctos, pero esta versión de la web todavía no envía mensajes. Mientras tanto, puede llamarnos al <a href="{TEL_H}">{TEL}</a> o escribirnos a <a href="mailto:{EMAIL}">{EMAIL}</a>.')}
 </div>
 <div class="form-success" id="form-success-direct">
 {T('h3', 'form_ok_t', 'Solicitud enviada', 'h-3')}
-{T('p', 'form_ok_p', f'Gracias. Hemos recibido tu solicitud y nos pondremos en contacto contigo. Si es urgente, llámanos al <a href="{TEL_H}">{TEL}</a>.')}
+{T('p', 'form_ok_p', f'Gracias. Hemos recibido su solicitud y nos pondremos en contacto con usted. Si es urgente, llámenos al <a href="{TEL_H}">{TEL}</a>.')}
 </div>
 <div class="form-success" id="form-success">
-{T('h3', 'form_mail_t', 'Tu mensaje está listo para enviarse', 'h-3')}
-{T('p', 'form_mail_p', f'Hemos preparado un correo con tus datos. Si no se ha abierto tu gestor de correo, escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a> o llámanos al <a href="{TEL_H}">{TEL}</a>.')}
+{T('h3', 'form_mail_t', 'Su mensaje está listo para enviarse', 'h-3')}
+{T('p', 'form_mail_p', f'Hemos preparado un correo con sus datos. Si no se ha abierto su gestor de correo, escríbanos a <a href="mailto:{EMAIL}">{EMAIL}</a> o llámenos al <a href="{TEL_H}">{TEL}</a>.')}
 </div>
 </div>
 </div>
 </div>
 </section>
-{faq('cont_faq', 'Preguntas frecuentes.', 'Si no encuentras aquí tu respuesta, llámanos o escríbenos.', [
-  ('¿Trabajáis de noche y en fin de semana?', 'Sí. Ofrecemos servicio 24/7, con turnos de mañana, tarde, noche y fines de semana, adaptándonos a las necesidades de cada cliente.'),
+{faq('cont_faq', 'Preguntas frecuentes.', 'Si no encuentra aquí su respuesta, llámenos o escríbanos.', [
+  ('¿Trabajan de noche y en fin de semana?', 'Sí. Ofrecemos servicio 24/7, con turnos de mañana, tarde, noche y fines de semana, adaptándonos a las necesidades de cada cliente.'),
   ('¿Se puede contratar un servicio solo por horas o días concretos?', 'Sí. Ofrecemos servicio puntual o permanente, desde pocas horas hasta coberturas fijas o de larga duración.'),
   ('¿Dónde prestáis servicio?', 'Actuamos a nivel nacional, siendo Cataluña nuestra principal área de actividad.'),
   ('¿Un controlador de acceso es lo mismo que un vigilante de seguridad?', 'No. El controlador de acceso tiene una función preventiva y de control, no de intervención, y no sustituye a un vigilante de seguridad. Los vigilantes de seguridad los presta Green Seguridad, la empresa de seguridad privada del grupo.'),
-  ('¿Está formado vuestro personal?', 'Sí. Nuestro personal recibe formación específica según el servicio: control de accesos, atención al cliente, gestión de incidencias y prevención de riesgos laborales, entre otras.')], sid='preguntas-frecuentes')}''')
+  ('¿Está formado su personal?', 'Sí. Nuestro personal recibe formación específica según el servicio: control de accesos, atención al cliente, gestión de incidencias y prevención de riesgos laborales, entre otras.')], sid='preguntas-frecuentes')}''')
 
 # ------------------------------------------------------------------ LEGAL
 legal_items = [
@@ -987,26 +993,26 @@ legal_items = [
  ('h2', 'lg_h2', '2. Política de privacidad'), ('h3', 'lg_h2a', 'Responsable del tratamiento'),
  ('p', 'lg_p6', f'{P} (razón social de GreenGroup), con CIF {P} y domicilio en Pº del Vint i Dos de Juliol, 618, local, 08222 Terrassa (Barcelona). Contacto: {EMAIL}.'),
  ('h3', 'lg_h2b', 'Qué datos tratamos'),
- ('p', 'lg_p7', 'Los que nos facilitas a través del formulario de contacto, por teléfono, por correo electrónico o por WhatsApp: nombre, empresa, email, teléfono y la información de tu solicitud (servicio, fecha y mensaje). Si nos envías tu currículum, también los datos que contenga.'),
+ ('p', 'lg_p7', 'Los que nos facilita a través del formulario de contacto, por teléfono, por correo electrónico o por WhatsApp: nombre, empresa, email, teléfono y la información de su solicitud (servicio, fecha y mensaje). Si nos envía su currículum, también los datos que contenga.'),
  ('h3', 'lg_h2c', 'Para qué los usamos'),
- ('p', 'lg_p8', 'Para atender tu solicitud de información o presupuesto, comunicarnos contigo sobre ella y, si contratas nuestros servicios, gestionar la relación comercial. Si tu solicitud es de seguridad privada, la trasladamos a Green Seguridad para que pueda atenderla. No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.'),
+ ('p', 'lg_p8', 'Para atender su solicitud de información o presupuesto, comunicarnos con usted sobre ella y, si contrata nuestros servicios, gestionar la relación comercial. Si su solicitud es de seguridad privada, la trasladamos a Green Seguridad para que pueda atenderla. No tomamos decisiones automatizadas ni elaboramos perfiles con sus datos.'),
  ('h3', 'lg_h2d', 'Base jurídica'),
- ('p', 'lg_p9', 'Tu consentimiento, que prestas al enviar el formulario marcando la casilla de aceptación (art. 6.1.a del RGPD) y, en su caso, la aplicación de medidas precontractuales a petición tuya (art. 6.1.b del RGPD). Puedes retirar tu consentimiento en cualquier momento, sin que ello afecte a la licitud del tratamiento anterior.'),
+ ('p', 'lg_p9', 'Su consentimiento, que presta al enviar el formulario marcando la casilla de aceptación (art. 6.1.a del RGPD) y, en su caso, la aplicación de medidas precontractuales a petición tuya (art. 6.1.b del RGPD). Puede retirar su consentimiento en cualquier momento, sin que ello afecte a la licitud del tratamiento anterior.'),
  ('h3', 'lg_h2e', 'Cuánto tiempo los conservamos'),
- ('p', 'lg_p10', 'Durante el tiempo necesario para atender tu solicitud y, si llegas a contratar, mientras dure la relación comercial. Después, los conservaremos bloqueados únicamente durante los plazos legalmente exigibles.'),
+ ('p', 'lg_p10', 'Durante el tiempo necesario para atender su solicitud y, si llega a contratar, mientras dure la relación comercial. Después, los conservaremos bloqueados únicamente durante los plazos legalmente exigibles.'),
  ('h3', 'lg_h2f', 'Destinatarios'),
- ('p', 'lg_p11', 'No cedemos tus datos a terceros, salvo obligación legal o lo indicado para las solicitudes de seguridad privada. Pueden acceder a ellos los proveedores que nos prestan servicios técnicos, como el alojamiento web, el correo electrónico o la recepción de formularios, en calidad de encargados del tratamiento y con las garantías que exige la normativa.'),
- ('h3', 'lg_h2g', 'Tus derechos'),
- ('p', 'lg_p12', f'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a {EMAIL} e indicando qué derecho deseas ejercer. Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).'),
+ ('p', 'lg_p11', 'No cedemos sus datos a terceros, salvo obligación legal o lo indicado para las solicitudes de seguridad privada. Pueden acceder a ellos los proveedores que nos prestan servicios técnicos, como el alojamiento web, el correo electrónico o la recepción de formularios, en calidad de encargados del tratamiento y con las garantías que exige la normativa.'),
+ ('h3', 'lg_h2g', 'Sus derechos'),
+ ('p', 'lg_p12', f'Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a {EMAIL} e indicando qué derecho desea ejercer. Si considera que no hemos atendido correctamente su solicitud, puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).'),
  ('h3', 'lg_h2h', 'Seguridad y exactitud de los datos'),
- ('p', 'lg_p13', 'Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos. Garantizas que los datos que nos facilitas son verdaderos y que, si son de otra persona, cuentas con su autorización. Este sitio web no está dirigido a menores de 14 años.'),
+ ('p', 'lg_p13', 'Aplicamos medidas técnicas y organizativas adecuadas para proteger sus datos. Garantiza que los datos que nos facilita son verdaderos y que, si son de otra persona, cuenta con su autorización. Este sitio web no está dirigido a menores de 14 años.'),
  ('h2', 'lg_h3', '3. Política de cookies'), ('h3', 'lg_h3a', 'Qué son las cookies'),
- ('p', 'lg_p14', 'Las cookies y tecnologías similares, como el almacenamiento local del navegador, son pequeños archivos o datos que una web guarda en tu dispositivo para recordar información sobre tu visita.'),
+ ('p', 'lg_p14', 'Las cookies y tecnologías similares, como el almacenamiento local del navegador, son pequeños archivos o datos que una web guarda en su dispositivo para recordar información sobre su visita.'),
  ('h3', 'lg_h3b', 'Qué cookies utiliza esta web'),
- ('p', 'lg_p15', '<strong>Técnicas (siempre activas).</strong> Guardamos en el almacenamiento local de tu navegador tu decisión sobre las cookies (green_cookie_consent) y, si en el futuro la web tiene varios idiomas, el idioma elegido (green_lang). Son necesarias para el funcionamiento de la web, no contienen datos personales y no se comparten con nadie.'),
- ('p', 'lg_p16', '<strong>Analíticas (solo si las aceptas).</strong> Si activamos la medición de audiencia, usaremos Google Analytics (Google Ireland Ltd.) para saber, de forma agregada, cuántas personas visitan la web y qué páginas consultan. Instala las cookies _ga y _ga_&lt;ID&gt;, con una duración máxima de dos años. Mientras no las aceptes, no se instalan.'),
+ ('p', 'lg_p15', '<strong>Técnicas (siempre activas).</strong> Guardamos en el almacenamiento local de su navegador su decisión sobre las cookies (green_cookie_consent) y, si en el futuro la web tiene varios idiomas, el idioma elegido (green_lang). Son necesarias para el funcionamiento de la web, no contienen datos personales y no se comparten con nadie.'),
+ ('p', 'lg_p16', '<strong>Analíticas (solo si las acepta).</strong> Si activamos la medición de audiencia, usaremos Google Analytics (Google Ireland Ltd.) para saber, de forma agregada, cuántas personas visitan la web y qué páginas consultan. Instala las cookies _ga y _ga_&lt;ID&gt;, con una duración máxima de dos años. Mientras no las aceptes, no se instalan.'),
  ('h3', 'lg_h3c', 'Cómo gestionarlas'),
- ('p', 'lg_p17', 'Puedes aceptar o rechazar las cookies analíticas en el aviso que aparece en tu primera visita y cambiar tu decisión en cualquier momento desde el enlace «Configurar cookies» del pie de página. También puedes borrar o bloquear las cookies desde la configuración de tu navegador.'),
+ ('p', 'lg_p17', 'Puede aceptar o rechazar las cookies analíticas en el aviso que aparece en su primera visita y cambiar su decisión en cualquier momento desde el enlace «Configurar cookies» del pie de página. También puede borrar o bloquear las cookies desde la configuración de su navegador.'),
  ('p', 'lg_upd', '<em>Última actualización: noviembre de 2026.</em>')]
 lb = []
 for tag, key, val in legal_items:
@@ -1016,7 +1022,7 @@ legal = main('legal', 'Aviso legal', f'''<header class="page-head">
 <div class="container page-head-inner">
 {crumbs([(None, 'lg_bc', 'Legal')])}
 {T('h1', 'lg_title', 'Aviso legal, privacidad y cookies', 'h-display', 'style="margin-top:20px"')}
-{T('p', 'lg_lede', 'Información sobre el titular de este sitio web, el tratamiento de tus datos personales y el uso de cookies.', 'lede')}
+{T('p', 'lg_lede', 'Información sobre el titular de este sitio web, el tratamiento de sus datos personales y el uso de cookies.', 'lede')}
 </div>
 </header>
 <section class="section section-paper">
@@ -1032,7 +1038,7 @@ e404 = main('404', 'Página no encontrada', f'''<section class="error-hero">
 {T('p', 'e404_k', 'Error 404', 'eyebrow', 'style="color:var(--brass-bright)"')}
 <h1 class="error-code" style="margin-top:20px">404</h1>
 {T('h2', 'e404_h', 'Esta página no existe o se ha movido.', 'h-1', 'style="margin-top:20px;color:var(--ink-text)"')}
-{T('p', 'e404_p', 'Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelve al inicio o consulta directamente nuestros servicios.', 'lede', 'style="margin-top:18px;max-width:52ch;color:var(--ink-text-dim)"')}
+{T('p', 'e404_p', 'Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelva al inicio o consulte directamente nuestros servicios.', 'lede', 'style="margin-top:18px;max-width:52ch;color:var(--ink-text-dim)"')}
 <div class="error-links">
 {btn('#/', 'btn_volver', 'Volver al inicio')}
 {btn('#/servicios', 'btn_ver_serv', 'Ver servicios', 'btn-ghost-dark')}
@@ -1050,9 +1056,9 @@ def fecha(d):
     y, m, dd_ = d.split('-'); return f'{int(dd_)} de {MESES[int(m) - 1]} de {y}'
 def bposts(part): return [b for b in BLOG if b['part'] == part]
 BLOG_INFO = {
- 'gg': dict(route='blog', brand='GreenGroup', h1='Blog de GreenGroup', strip_h='Noticias de servicios auxiliares.',
+ 'gg': dict(route='blog', brand='GreenGroup', h1='Blog de GreenGroup', strip_h='Noticias de servicios auxiliares.', strip_p='Manténgase informado sobre las novedades del sector de servicios auxiliares y controladores de acceso.',
             lede='Cada lunes, una noticia sobre servicios auxiliares, controladores de acceso y el día a día del sector.'),
- 'gs': dict(route='segblog', brand='Green Seguridad', h1='Blog de Green Seguridad', strip_h='Noticias de seguridad privada.',
+ 'gs': dict(route='segblog', brand='Green Seguridad', h1='Blog de Green Seguridad', strip_h='Noticias de seguridad privada.', strip_p='Manténgase informado sobre las novedades del sector de la seguridad privada y los vigilantes de seguridad.',
             lede='Cada lunes, una noticia sobre seguridad privada y el trabajo de los vigilantes de seguridad.',
             head=('gs-tres', 'alt_segblog', 'Vigilantes de Green Seguridad', 'center 30%')),
 }
@@ -1064,15 +1070,27 @@ def bcard(b, cls='blog-card'):
 {T('h3', k + '_t', b['title'])}
 {T('p', k + '_x', b['excerpt'], 'blog-card-x') if cls == 'blog-card' else ''}
 </div></a>"""
+MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+def blog_months(part):
+    """Artículos agrupados por mes (el más reciente primero), cada mes con su título."""
+    groups = []
+    for b in bposts(part):
+        ym = b['date'][:7]
+        if not groups or groups[-1][0] != ym: groups.append((ym, []))
+        groups[-1][1].append(b)
+    out = []
+    for ym, bs in groups:
+        y, m = ym.split('-')
+        out.append(f'<div class="blog-month">' + T('h2', f'blog_m_{part}_{y}{m}', f'{MESES[int(m) - 1]} de {y}', 'blog-month-h') +
+                   '<div class="blog-grid">' + ''.join(bcard(b) for b in bs) + '</div></div>')
+    return '\n'.join(out)
 def blog_index(part):
     i = BLOG_INFO[part]; r = i['route']
     crumb = crumbs(([('#/seginicio', 'gs_bc', 'Seguridad privada')] if part == 'gs' else []) + [(None, 'nav_blog', 'Blog')])
     v = main(r, 'Blog', page_head(r, i.get('head'), crumb, r + '_h1', i['h1'], i['lede'], i['lede']) + f"""
 <section class="section section-paper blog-index">
 <div class="container">
-<div class="blog-grid">
-{''.join(bcard(b) for b in bposts(part))}
-</div>
+{blog_months(part)}
 </div>
 </section>""")
     return v.replace('<main ', '<main data-part="gs" ', 1) if part == 'gs' else v
@@ -1090,7 +1108,7 @@ def blog_post(b):
 {paras}
 </div>
 {('<div class="blog-post-src"><h4 data-i18n="blog_src">' + reg('blog_src', 'Fuentes') + '</h4><ul>' + src + '</ul></div>') if src else ''}
-<div class="blog-post-actions">{btn('#/' + i['route'], 'btn_blog_back', 'Volver al blog', 'btn-ghost-dark')}{btn(cta_r, 'btn_presupuesto', 'Solicita presupuesto')}</div>
+<div class="blog-post-actions">{btn('#/' + i['route'], 'btn_blog_back', 'Volver al blog', 'btn-ghost-dark')}{btn(cta_r, 'btn_presupuesto', 'Solicitar presupuesto')}</div>
 </div>
 </section>""")
     return v.replace('<main ', '<main data-part="gs" ', 1) if part == 'gs' else v
@@ -1098,7 +1116,7 @@ def blog_strip(part):
     i = BLOG_INFO[part]
     return f"""<div class="blog-strip-in only-{part}">
 <div class="blog-strip-head">
-<div>{T('p', 'blog_k', 'Blog', 'eyebrow')}{T('h2', 'blog_strip_h_' + part, i['strip_h'], 'h-1')}{T('p', 'blog_strip_p_' + part, i['lede'], 'blog-strip-p')}</div>
+<div>{T('h2', 'blog_strip_h', 'Noticias de actualidad del sector.', 'h-1')}{T('p', 'blog_strip_p2_' + part, i['strip_p'], 'blog-strip-p')}</div>
 {btn('#/' + i['route'], 'btn_ver_blog', 'Ver el blog')}
 </div>
 <div class="blog-strip-list">
@@ -1163,7 +1181,7 @@ footer = f'''<footer class="site-footer">
 <a aria-label="Escribir por WhatsApp" class="wa-float" data-i18n-attr-aria-label="{A('a_wa', 'Escribir por WhatsApp')}" href="{WA}" rel="noopener" target="_blank">{svg('wa', 'wa-float-ico')}</a>
 <div aria-labelledby="cookie-title" class="cookie-banner" hidden="" role="region">
 <div class="cookie-inner">
-<p class="cookie-text"><strong data-i18n="ck_title" id="cookie-title">{reg('ck_title', 'Cookies')}</strong> {T('span', 'ck_text', 'Usamos cookies técnicas necesarias para que la web funcione y, solo si lo aceptas, cookies de análisis para saber cómo se usa y mejorarla. Puedes cambiar tu elección en cualquier momento.')} <a data-i18n="ck_more" href="#/legal">{reg('ck_more', 'Más información')}</a></p>
+<p class="cookie-text"><strong data-i18n="ck_title" id="cookie-title">{reg('ck_title', 'Cookies')}</strong> {T('span', 'ck_text', 'Usamos cookies técnicas necesarias para que la web funcione y, solo si lo acepta, cookies de análisis para saber cómo se usa y mejorarla. Puede cambiar su elección en cualquier momento.')} <a data-i18n="ck_more" href="#/legal">{reg('ck_more', 'Más información')}</a></p>
 <div class="cookie-actions"><button class="btn btn-ghost-dark" data-cookie="rejected" type="button"><span class="btn-label" data-i18n="ck_reject">{reg('ck_reject', 'Rechazar')}</span></button><button class="btn btn-brass" data-cookie="accepted" type="button"><span class="btn-label" data-i18n="ck_accept">{reg('ck_accept', 'Aceptar')}</span></button></div>
 </div>
 </div>'''

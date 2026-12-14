@@ -37,7 +37,7 @@
   },
   "seginicio": {
    "title": "Empresa de seguridad privada | GREEN SEGURIDAD",
-   "desc": "Green Seguridad es la empresa de seguridad privada del grupo Green. Protegemos eventos, empresas, comunidades, hoteles y establecimientos en toda Cataluña.",
+   "desc": "Especialistas en vigilantes de seguridad con personal motivado y en constante formación.",
    "slug": "seguridad-privada"
   },
   "seguridad": {
@@ -82,7 +82,7 @@
   },
   "contacto": {
    "title": "Contacto | GREEN GROUP",
-   "desc": "Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderte sin compromiso.",
+   "desc": "Ya sea para solicitar un presupuesto, ampliar información o concertar una visita, estaremos encantados de atenderle sin compromiso.",
    "slug": "contacto"
   },
   "blog": {
@@ -95,9 +95,19 @@
    "desc": "Cada lunes, una noticia sobre seguridad privada y el trabajo de los vigilantes de seguridad.",
    "slug": "seguridad-privada/blog"
   },
+  "gb20261214": {
+   "title": "Conserje en la comunidad: cómo se decide y cómo se reparte su coste | GREEN GROUP",
+   "desc": "Muchas comunidades se plantean contratar un conserje o cambiar cómo lo pagan. Le explicamos qué conviene saber antes de llevarlo a la junta.",
+   "slug": "blog/conserje-en-la-comunidad-como-se-decide-y-se-reparte"
+  },
+  "sb20261214": {
+   "title": "El nuevo perfil del vigilante de seguridad: más formación y más tecnología | GREEN SEGURIDAD",
+   "desc": "El sector de la seguridad privada necesita más profesionales y cada vez mejor preparados. Le contamos cómo está cambiando el trabajo del vigilante.",
+   "slug": "seguridad-privada/blog/nuevo-perfil-del-vigilante-de-seguridad"
+  },
   "gb20261207": {
    "title": "Falta de controladores de acceso: por qué cuesta cubrir la puerta | GREEN GROUP",
-   "desc": "El ocio nocturno y los eventos necesitan cada vez más controladores habilitados, y no siempre hay personal disponible. Te contamos por qué pasa y cómo prepararte para las fechas fuertes.",
+   "desc": "El ocio nocturno y los eventos necesitan cada vez más controladores habilitados, y no siempre hay personal disponible. Le contamos por qué pasa y cómo prepararse para las fechas fuertes.",
    "slug": "blog/falta-de-controladores-de-acceso"
   },
   "gb20261130": {
@@ -107,7 +117,7 @@
   },
   "gb20261123": {
    "title": "Cataluña celebra la prueba para habilitar nuevos controladores de acceso | GREEN GROUP",
-   "desc": "La Generalitat convocó este año la prueba PCA/02/2026 para obtener la habilitación de personal de control de acceso. Te explicamos para qué sirve y por qué es obligatoria.",
+   "desc": "La Generalitat convocó este año la prueba PCA/02/2026 para obtener la habilitación de personal de control de acceso. Le explicamos para qué sirve y por qué es obligatoria.",
    "slug": "blog/habilitacion-control-de-acceso-cataluna-2026"
   },
   "sb20261207": {
@@ -117,22 +127,22 @@
   },
   "sb20261130": {
    "title": "El sector de la seguridad privada sigue esperando su nuevo reglamento | GREEN SEGURIDAD",
-   "desc": "La Ley de Seguridad Privada es de 2014, pero buena parte de su desarrollo sigue dependiendo de un reglamento de 1994. Te contamos por qué el sector pide actualizarlo.",
+   "desc": "La Ley de Seguridad Privada es de 2014, pero buena parte de su desarrollo sigue dependiendo de un reglamento de 1994. Le contamos por qué el sector pide actualizarlo.",
    "slug": "seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente"
   },
   "sb20261123": {
-   "title": "Nuevo convenio de seguridad privada 2026-2030: lo que debes saber | GREEN SEGURIDAD",
+   "title": "Nuevo convenio de seguridad privada 2026-2030: lo que debe saber | GREEN SEGURIDAD",
    "desc": "El convenio estatal de empresas de seguridad para 2026-2030 ya está en vigor. Fija las condiciones de los vigilantes durante cinco años, con subidas salariales escalonadas.",
    "slug": "seguridad-privada/blog/convenio-seguridad-privada-2026-2030"
   },
   "legal": {
    "title": "Aviso legal, privacidad y cookies | GREEN GROUP",
-   "desc": "Información sobre el titular de este sitio web, el tratamiento de tus datos personales y el uso de cookies.",
+   "desc": "Información sobre el titular de este sitio web, el tratamiento de sus datos personales y el uso de cookies.",
    "slug": "aviso-legal"
   },
   "404": {
    "title": "Página no encontrada | GREEN GROUP",
-   "desc": "Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelve al inicio o consulta directamente nuestros servicios.",
+   "desc": "Puede que el enlace esté mal escrito o que la página ya no esté disponible. Vuelva al inicio o consulte directamente nuestros servicios.",
    "slug": ""
   }
  }

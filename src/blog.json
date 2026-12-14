@@ -2,19 +2,75 @@
  "_nota": "Blog de GreenGroup (part gg) y de Green Seguridad (part gs). Una entrada nueva cada lunes. Para añadir una: copia un bloque, cambia id (gb/sb + fecha AAAAMMDD), slug, fecha, título, resumen, foto y texto.",
  "posts": [
   {
+   "id": "gb20261214",
+   "part": "gg",
+   "date": "2026-12-14",
+   "slug": "conserje-en-la-comunidad-como-se-decide-y-se-reparte",
+   "title": "Conserje en la comunidad: cómo se decide y cómo se reparte su coste",
+   "excerpt": "Muchas comunidades se plantean contratar un conserje o cambiar cómo lo pagan. Le explicamos qué conviene saber antes de llevarlo a la junta.",
+   "img": "gg-conserje-2",
+   "pos": "center 45%",
+   "body": [
+    "Cada vez más comunidades se replantean el servicio de portería. Las antiguas viviendas del portero se quedan vacías y muchos vecinos dudan entre mantener un conserje propio, contratar el servicio a una empresa o prescindir de él. La OCU dedicó este verano un informe a qué hacer con esos espacios.",
+    "Antes de decidir, conviene tener en cuenta las reglas de la junta. Un tribunal recordó recientemente que cambiar la forma de repartir los gastos del conserje no se puede aprobar por mayoría simple: hace falta la mayoría cualificada de tres quintos, aunque en su día el servicio se hubiera contratado por mayoría.",
+    "También importa cómo se contrata. Cuando el servicio lo presta una empresa, la comunidad no tiene que ocuparse de nóminas, vacaciones ni bajas, y el servicio sigue cubierto aunque la persona habitual no pueda ir. Eso sí, conviene elegir una empresa seria, porque la comunidad puede responder de las deudas salariales de la contratista con el conserje.",
+    "En GreenGroup prestamos servicios de portería y conserjería en comunidades, fincas y urbanizaciones. Le ayudamos a definir el horario y las tareas, y le preparamos una propuesta clara para presentar en la junta."
+   ],
+   "sources": [
+    [
+     "OCU: qué hacer con la vivienda del portero (julio de 2026)",
+     "https://www.ocu.org/dinero/comunidad-de-propietarios/informe/vivienda-portero"
+    ],
+    [
+     "Economist & Jurist: el reparto de los gastos del conserje exige mayoría de tres quintos",
+     "https://www.economistjurist.es/?p=241026"
+    ],
+    [
+     "OCU: responsabilidad de la comunidad por el conserje",
+     "https://www.ocu.org/fincas-y-casas/gestion/comunidad-de-propietarios?gridPage=9"
+    ]
+   ]
+  },
+  {
+   "id": "sb20261214",
+   "part": "gs",
+   "date": "2026-12-14",
+   "slug": "nuevo-perfil-del-vigilante-de-seguridad",
+   "title": "El nuevo perfil del vigilante de seguridad: más formación y más tecnología",
+   "excerpt": "El sector de la seguridad privada necesita más profesionales y cada vez mejor preparados. Le contamos cómo está cambiando el trabajo del vigilante.",
+   "img": "gs-tres",
+   "pos": "center 40%",
+   "body": [
+    "La seguridad privada es uno de los sectores que más personal emplea en España: según los últimos datos oficiales de la Unidad Central de Seguridad Privada, a finales de 2024 había más de 146.000 puestos de trabajo ocupados en el sector. Y las empresas siguen necesitando incorporar profesionales.",
+    "Al mismo tiempo, el trabajo del vigilante está cambiando. Ya no se trata solo de estar en un control: hoy se le pide manejar sistemas de videovigilancia y control de accesos, redactar informes claros, coordinarse con las Fuerzas y Cuerpos de Seguridad y saber tratar con el público.",
+    "Por eso la formación es clave. Todo vigilante debe estar habilitado por el Ministerio del Interior, y el sector insiste en que la formación continua y la actualización de la normativa son imprescindibles para responder a los retos actuales.",
+    "En Green Seguridad apostamos por vigilantes habilitados, formados y supervisados, y adaptamos cada servicio a su espacio y a sus horarios. Si quiere saber qué perfil necesita su empresa, comunidad o evento, cuéntenos su caso."
+   ],
+   "sources": [
+    [
+     "Ávilared: datos de la Unidad Central de Seguridad Privada sobre el empleo en el sector",
+     "https://avilared.com/art/84461/avila-homenajea-a-14-vigilantes-de-seguridad-privada"
+    ],
+    [
+     "Escudo Digital: el nuevo vigilante privado",
+     "https://www.escudodigital.com/vigilancia/el-nuevo-vigilante-privado-de-vigilar-perimetros-a-gestionar-datos-y-sistemas-inteligentes.html"
+    ]
+   ]
+  },
+  {
    "id": "gb20261207",
    "part": "gg",
    "date": "2026-12-07",
    "slug": "falta-de-controladores-de-acceso",
    "title": "Falta de controladores de acceso: por qué cuesta cubrir la puerta",
-   "excerpt": "El ocio nocturno y los eventos necesitan cada vez más controladores habilitados, y no siempre hay personal disponible. Te contamos por qué pasa y cómo prepararte para las fechas fuertes.",
+   "excerpt": "El ocio nocturno y los eventos necesitan cada vez más controladores habilitados, y no siempre hay personal disponible. Le contamos por qué pasa y cómo prepararse para las fechas fuertes.",
    "img": "gg-costabreve",
    "pos": "center 40%",
    "body": [
     "En los últimos meses, asociaciones de ocio nocturno de varias ciudades han avisado de lo mismo: cuesta encontrar controladores de acceso habilitados. En Madrid, por ejemplo, los empresarios de la noche reclamaron durante meses una nueva convocatoria del examen oficial, porque sin ese certificado nadie puede trabajar en la puerta de un local.",
     "El problema no es solo de las discotecas. Un local grande necesita varios controladores solo en la entrada principal, y otros tantos dentro. A eso se suman conciertos, fiestas privadas, ferias y eventos de empresa, que se concentran en las mismas fechas: Navidad, fin de año y temporada de verano.",
     "Un controlador de acceso no es un portero improvisado. Necesita su habilitación oficial, conocer la normativa de espectáculos y actividades recreativas de su comunidad, saber gestionar el aforo y tratar con el público con calma y respeto. Formar a alguien lleva tiempo, y por eso conviene planificar.",
-    "Nuestro consejo: si tienes un local o un evento en las próximas semanas, reserva el personal con antelación, indica cuántas personas esperas y en qué horario, y pide que el equipo conozca el espacio antes del primer día. En GreenGroup trabajamos con controladores habilitados y preparamos cada servicio contigo."
+    "Nuestro consejo: si tiene un local o un evento en las próximas semanas, reserve el personal con antelación, indique cuántas personas espera y en qué horario, y pida que el equipo conozca el espacio antes del primer día. En GreenGroup trabajamos con controladores habilitados y preparamos cada servicio con usted."
    ],
    "sources": [
     [
@@ -36,7 +92,7 @@
     "Los auxiliares de servicio, recepcionistas, conserjes y controladores de accesos que trabajan para empresas de servicios auxiliares tienen su propio convenio estatal: el II Convenio colectivo de empresas de servicios auxiliares de información, recepción, control de accesos y comprobación de instalaciones.",
     "Ese convenio se firmó para el periodo 2024-2026, así que el 31 de diciembre llega al final de su vigencia. Durante este año ya se actualizaron sus tablas salariales de 2026, que se publicaron en el BOE en mayo.",
     "Para las empresas que contratan estos servicios, el convenio es una garantía: fija las categorías, la jornada, los pluses y los salarios mínimos del sector, y marca qué puede hacer y qué no un auxiliar. Por ejemplo, un auxiliar informa, atiende, controla accesos y comprueba instalaciones, pero no realiza funciones de vigilancia, que corresponden a vigilantes de seguridad habilitados.",
-    "En GreenGroup seguimos de cerca la negociación del próximo convenio y te avisaremos de cualquier cambio que afecte a tu servicio. Si tienes dudas sobre qué tipo de personal necesitas, escríbenos y te lo explicamos sin compromiso."
+    "En GreenGroup seguimos de cerca la negociación del próximo convenio y le avisaremos de cualquier cambio que afecte a su servicio. Si tiene dudas sobre qué tipo de personal necesita, escríbanos y se lo explicamos sin compromiso."
    ],
    "sources": [
     [
@@ -55,14 +111,14 @@
    "date": "2026-11-23",
    "slug": "habilitacion-control-de-acceso-cataluna-2026",
    "title": "Cataluña celebra la prueba para habilitar nuevos controladores de acceso",
-   "excerpt": "La Generalitat convocó este año la prueba PCA/02/2026 para obtener la habilitación de personal de control de acceso. Te explicamos para qué sirve y por qué es obligatoria.",
+   "excerpt": "La Generalitat convocó este año la prueba PCA/02/2026 para obtener la habilitación de personal de control de acceso. Le explicamos para qué sirve y por qué es obligatoria.",
    "img": "gg-azul",
    "pos": "center 100%",
    "body": [
     "El Departament d'Interior i Seguretat Pública de la Generalitat convocó en septiembre la prueba PCA/02/2026 para obtener la habilitación como personal de control de acceso. La convocatoria se publicó en el DOGC del 7 de septiembre y la prueba estaba prevista para el 21 de noviembre.",
     "En Cataluña, para trabajar como controlador de acceso en discotecas, salas de fiestas, conciertos y otros espectáculos y actividades recreativas hace falta esta habilitación. Primero se hace un curso de formación obligatorio y después se supera la prueba oficial. Con ella se obtiene el carné y el distintivo profesional.",
     "Para los locales y organizadores es una buena noticia: cada convocatoria suma nuevos profesionales formados en normativa, gestión de aforos, admisión de público y trato con las personas, justo antes de las fechas con más actividad del año.",
-    "En GreenGroup solo trabajamos con controladores de acceso habilitados. Si organizas un evento o tienes un local y quieres saber qué personal necesitas, cuéntanos tu caso."
+    "En GreenGroup solo trabajamos con controladores de acceso habilitados. Si organiza un evento o tiene un local y quiere saber qué personal necesita, cuéntenos su caso."
    ],
    "sources": [
     [
@@ -82,9 +138,9 @@
    "pos": "center 62%",
    "body": [
     "Diciembre es el mes con más movimiento del año: centros comerciales llenos, tiendas con horarios ampliados, cenas de empresa, mercados navideños y fiestas de fin de año. Todo eso aumenta el riesgo de hurtos, aglomeraciones e incidentes.",
-    "Antes de las fiestas conviene revisar tres cosas: los puntos de entrada y salida, los momentos del día con más afluencia y qué haría tu equipo ante un incidente. Con esa información es fácil decidir si basta con reforzar la atención al público o si hace falta seguridad privada.",
+    "Antes de las fiestas conviene revisar tres cosas: los puntos de entrada y salida, los momentos del día con más afluencia y qué haría su equipo ante un incidente. Con esa información es fácil decidir si basta con reforzar la atención al público o si hace falta seguridad privada.",
     "Cuando hay que proteger personas, bienes o dinero, prevenir delitos o actuar ante ellos, la tarea corresponde a vigilantes de seguridad habilitados por el Ministerio del Interior y contratados a través de una empresa de seguridad autorizada. Es lo que marca la Ley 5/2014 de Seguridad Privada.",
-    "En Green Seguridad preparamos dispositivos para comercios, empresas y eventos, desde un vigilante en la entrada hasta equipos completos para grandes celebraciones. Si quieres reforzar tu seguridad estas fiestas, pídenos presupuesto con tiempo."
+    "En Green Seguridad preparamos dispositivos para comercios, empresas y eventos, desde un vigilante en la entrada hasta equipos completos para grandes celebraciones. Si quiere reforzar su seguridad estas fiestas, pídanos presupuesto con tiempo."
    ],
    "sources": [
     [
@@ -99,7 +155,7 @@
    "date": "2026-11-30",
    "slug": "reglamento-de-seguridad-privada-pendiente",
    "title": "El sector de la seguridad privada sigue esperando su nuevo reglamento",
-   "excerpt": "La Ley de Seguridad Privada es de 2014, pero buena parte de su desarrollo sigue dependiendo de un reglamento de 1994. Te contamos por qué el sector pide actualizarlo.",
+   "excerpt": "La Ley de Seguridad Privada es de 2014, pero buena parte de su desarrollo sigue dependiendo de un reglamento de 1994. Le contamos por qué el sector pide actualizarlo.",
    "img": "gs-ig-lobby",
    "pos": "center 40%",
    "body": [
@@ -124,7 +180,7 @@
    "part": "gs",
    "date": "2026-11-23",
    "slug": "convenio-seguridad-privada-2026-2030",
-   "title": "Nuevo convenio de seguridad privada 2026-2030: lo que debes saber",
+   "title": "Nuevo convenio de seguridad privada 2026-2030: lo que debe saber",
    "excerpt": "El convenio estatal de empresas de seguridad para 2026-2030 ya está en vigor. Fija las condiciones de los vigilantes durante cinco años, con subidas salariales escalonadas.",
    "img": "gs-dos",
    "pos": "center 35%",
@@ -132,7 +188,7 @@
     "El BOE publicó el 18 de abril de 2026 el Convenio colectivo estatal de empresas de seguridad para el periodo 2026-2030. Se firmó en enero entre las patronales y los sindicatos del sector, y regula las condiciones de vigilantes, escoltas, operadores de seguridad y el resto del personal de las empresas de seguridad privada.",
     "Es un convenio de cinco años que incluye subidas salariales fijas y escalonadas. Mantiene la jornada anual de referencia del sector y busca dar estabilidad tanto a los trabajadores como a las empresas que contratan servicios de vigilancia.",
     "Para los clientes, un convenio largo aporta previsibilidad: permite planificar el coste del servicio a varios años vista. También refuerza la idea de que la seguridad no se puede contratar a cualquier precio, porque detrás hay profesionales con unas condiciones mínimas que hay que respetar.",
-    "En Green Seguridad aplicamos el convenio del sector a todo nuestro equipo de vigilantes. Si tienes dudas sobre cómo afecta a tu presupuesto, te lo explicamos."
+    "En Green Seguridad aplicamos el convenio del sector a todo nuestro equipo de vigilantes. Si tiene dudas sobre cómo afecta a su presupuesto, se lo explicamos."
    ],
    "sources": [
     [

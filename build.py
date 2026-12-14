@@ -46,8 +46,38 @@ def fixed_layout(css):
     css = re.sub(r'(?<![\w-])backdrop-filter:([^;}]+)', r'-webkit-backdrop-filter:\1;backdrop-filter:\1', css)
     css = re.sub(r'(?<![\w-])user-select:([^;}]+)', r'-webkit-user-select:\1;user-select:\1', css)
     return css
+def clone_home_hero(css):
+    """La portada de seguridad privada (#view-seginicio) usa la misma primera sección que la
+    portada de GreenGroup: copia de todas las reglas de '#view-home ... .hero…' para ella."""
+    out = []
+    def walk(text, wrap):
+        i = 0
+        while True:
+            ob = text.find('{', i)
+            if ob < 0: return
+            sel = text[i:ob]
+            if '}' in sel: sel = sel[sel.rfind('}') + 1:]
+            sel_s = re.sub(r'/\*.*?\*/', '', sel, flags=re.S).strip()
+            d, j = 1, ob + 1
+            while j < len(text) and d:
+                if text[j] == '{': d += 1
+                elif text[j] == '}': d -= 1
+                j += 1
+            body = text[ob + 1:j - 1]
+            if sel_s.startswith('@media') or sel_s.startswith('@supports'):
+                walk(body, sel_s)
+            elif not sel_s.startswith('@'):
+                parts = [x.strip() for x in sel_s.split(',')]
+                hit = [x.replace('#view-home', '#view-seginicio') for x in parts if '#view-home' in x and 'hero' in x]
+                if hit:
+                    rule = ','.join(hit) + '{' + body + '}'
+                    out.append(wrap + '{' + rule + '}' if wrap else rule)
+            i = j
+    walk(re.sub(r'/\*.*?\*/', '', css, flags=re.S), '')
+    return '\n/* copia automática: primera sección de la portada de seguridad privada */\n' + '\n'.join(out) + '\n'
+
 PREFIX = '<!DOCTYPE html>\n<html lang="es">\n<meta charset="utf-8">\n'   # deploy.py lo quita
-out = PREFIX + S('preview-keep.html') + S('head.html') + '<style>\n' + fixed_layout(S('fonts.css') + S('style.css') + S('inner-mobile.css') + S('green.css')) + '\n</style>\n' + body + '\n<script>\n' + script + '\n</script>\n'
+out = PREFIX + S('preview-keep.html') + S('head.html') + '<style>\n' + fixed_layout(S('fonts.css') + S('style.css') + S('inner-mobile.css') + S('green.css') + clone_home_hero(S('style.css') + S('inner-mobile.css') + S('green.css'))) + '\n</style>\n' + body + '\n<script>\n' + script + '\n</script>\n'
 os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
 open(os.path.join(ROOT, 'dist', 'index.html'), 'w', encoding='utf-8').write(out)
 

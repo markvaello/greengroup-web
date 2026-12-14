@@ -1,11 +1,11 @@
 {
  "texts": {
-  "err_nombre": "Indica tu nombre completo.",
-  "err_email": "Introduce un email válido.",
-  "err_telefono": "Introduce un teléfono válido (mínimo 9 dígitos).",
-  "err_servicio": "Selecciona el servicio que necesitas.",
-  "err_mensaje": "Cuéntanos brevemente qué necesitas (mínimo 10 caracteres).",
-  "err_privacidad": "Debes aceptar la política de privacidad para enviar la solicitud.",
+  "err_nombre": "Indique su nombre completo.",
+  "err_email": "Introduzca un email válido.",
+  "err_telefono": "Introduzca un teléfono válido (mínimo 9 dígitos).",
+  "err_servicio": "Seleccione el servicio que necesita.",
+  "err_mensaje": "Cuéntenos brevemente qué necesita (mínimo 10 caracteres).",
+  "err_privacidad": "Debe aceptar la política de privacidad para enviar la solicitud.",
   "err_req": "Campo obligatorio",
   "form_open_mail": "Abrir mi correo",
   "form_sending": "Enviando…",
