@@ -552,3 +552,5 @@ body.no-blog-strip .blog-strip{display:none}
   #view-home .gs-band-grid{grid-template-columns:auto minmax(0,1fr) 330px}
   #view-home .gs-band .gsb-h{font-size:50px}
 }
+@media (min-width:641px){#view-home .gs-band-logo img{width:210px;height:210px}}
+@media (max-width:640px){#view-home .gs-band-logo img{width:130px;height:130px}}
