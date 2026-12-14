@@ -3680,7 +3680,7 @@ body.no-blog-strip .blog-strip{display:none}
 </div>
 <main class="route-view" data-page-title="GREEN GROUP" hidden="" id="view-home">
 <section class="hero">
-<div aria-hidden="true" class="hero-bg-slides head-slides" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="assets/gg-hotelarts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-malalts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-costabreve.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-parking.webp" style="object-position:center 55%"/><img alt="" decoding="async" src="assets/hero-poster.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-tres.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-cycling.webp" style="object-position:center 50%"/><img alt="" decoding="async" src="assets/gg-clotilde.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-azul.webp" style="object-position:center 72%"/><img alt="" decoding="async" src="assets/gg-lasala.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-igualada.webp" style="object-position:center 40%"/></div>
+<div aria-hidden="true" class="hero-bg-slides head-slides" data-shuffle-from="5" data-interval="5000"><img alt="" class="is-on" fetchpriority="high" decoding="async" src="assets/gg-igualada.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-lasala.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-hotelarts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/hero-poster.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gs-tres.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-malalts.webp" style="object-position:center 45%"/><img alt="" decoding="async" src="assets/gg-costabreve.webp" style="object-position:center 40%"/><img alt="" decoding="async" src="assets/gg-parking.webp" style="object-position:center 55%"/><img alt="" decoding="async" src="assets/gs-igualada.webp" style="object-position:center 46%"/><img alt="" decoding="async" src="assets/gg-cycling.webp" style="object-position:center 50%"/><img alt="" decoding="async" src="assets/gg-clotilde.webp" style="object-position:center 30%"/><img alt="" decoding="async" src="assets/gg-azul.webp" style="object-position:center 72%"/></div>
 <div class="hero-bg-overlay"></div>
 <div class="container hero-grid">
 <div>
@@ -6711,6 +6711,13 @@ document.documentElement.classList.add('js');
    Public site: photos 2..n carry data-src; each one is downloaded just before it is shown, not all at once. */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Fixed first photos, the rest in a random order on each visit (data-shuffle-from = how many stay fixed). */
+  Array.prototype.forEach.call(document.querySelectorAll('.head-slides[data-shuffle-from]'), function(box){
+    var keep = parseInt(box.getAttribute('data-shuffle-from'), 10) || 0;
+    var imgs = Array.prototype.slice.call(box.querySelectorAll('img')).slice(keep);
+    for (var i = imgs.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = imgs[i]; imgs[i] = imgs[j]; imgs[j] = t; }
+    imgs.forEach(function(im){ box.appendChild(im); });
+  });
   function load(im){
     if (!im || !im.getAttribute('data-src')) return;
     if (im.getAttribute('data-srcset')) { im.setAttribute('sizes', im.getAttribute('sizes') || '100vw'); im.setAttribute('srcset', im.getAttribute('data-srcset')); }

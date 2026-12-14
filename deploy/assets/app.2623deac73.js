@@ -893,6 +893,13 @@ document.documentElement.classList.add('js');
    Public site: photos 2..n carry data-src; each one is downloaded just before it is shown, not all at once. */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Fixed first photos, the rest in a random order on each visit (data-shuffle-from = how many stay fixed). */
+  Array.prototype.forEach.call(document.querySelectorAll('.head-slides[data-shuffle-from]'), function(box){
+    var keep = parseInt(box.getAttribute('data-shuffle-from'), 10) || 0;
+    var imgs = Array.prototype.slice.call(box.querySelectorAll('img')).slice(keep);
+    for (var i = imgs.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = imgs[i]; imgs[i] = imgs[j]; imgs[j] = t; }
+    imgs.forEach(function(im){ box.appendChild(im); });
+  });
   function load(im){
     if (!im || !im.getAttribute('data-src')) return;
     if (im.getAttribute('data-srcset')) { im.setAttribute('sizes', im.getAttribute('sizes') || '100vw'); im.setAttribute('srcset', im.getAttribute('data-srcset')); }
