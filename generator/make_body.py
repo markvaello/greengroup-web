@@ -349,7 +349,7 @@ def ph(k, name, pos='center 50%'): a, t = ALT[k]; return (name, a, t, pos)
 def home_why(w):
     """Inicio: «¿Por qué escogernos?»: los 6 puntos y debajo las cifras."""
     stats = f"""<div class="stats-row why-stats reveal">
-<div class="stat stat-gold"><div class="stat-fig"><b class="stat-plus">+</b><b class="stat-num" data-count="15">15</b></div>{T('span', 'stat_exp', 'Años de experiencia')}</div>
+<div class="stat"><div class="stat-fig"><b class="stat-plus">+</b><b class="stat-num" data-count="15">15</b></div>{T('span', 'stat_exp', 'Años de experiencia')}</div>
 <div class="stat"><div class="stat-fig"><b class="stat-plus">+</b><b class="stat-num" data-count="100">100</b></div>{T('span', 'stat_aux', 'Auxiliares')}</div>
 <div class="stat"><div class="stat-fig"><b class="stat-plus">+</b><b class="stat-num" data-count="200">200</b></div>{T('span', 'stat_cli', 'Clientes')}</div>
 <div class="stat"><div class="stat-fig"><b class="stat-plus">+</b><b class="stat-num" data-count="1000">1000</b></div>{T('span', 'stat_proj', 'Proyectos realizados')}</div>
