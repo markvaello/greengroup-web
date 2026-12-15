@@ -835,6 +835,7 @@
   "attrs": {
    "alt_costabreve": "Controladores de acceso de GreenGroup en la entrada de un local de ocio",
    "alt_clotilde": "Auxiliar de GreenGroup frente al escenario de un festival al aire libre",
+   "alt_conserje2": "Auxiliar de GreenGroup en los jardines de una urbanización al anochecer",
    "alt_conserje1": "Auxiliar de GreenGroup en los jardines de una comunidad residencial con piscina",
    "alt_coche": "Vehículo de empresa de GreenGroup",
    "alt_parking": "Auxiliar de GreenGroup en un aparcamiento, entre dos deportivos",
@@ -842,7 +843,6 @@
    "alt_gsdos": "Vigilantes de seguridad de Green Seguridad en un evento",
    "alt_gsconfeti": "Vigilante de seguridad de Green Seguridad junto al escenario de un concierto",
    "alt_cycling": "Personal y vehículo de GreenGroup en un evento ciclista solidario en Barcelona",
-   "alt_conserje2": "Auxiliar de GreenGroup en los jardines de una urbanización al anochecer",
    "alt_malalts": "Equipo de GreenGroup en la entrada de una fiesta nocturna",
    "alt_igualada": "Equipo de GreenGroup en las gradas de un pabellón deportivo",
    "alt_azul": "Personal de GreenGroup en la entrada de un local",
