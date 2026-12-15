@@ -3328,6 +3328,9 @@ body.no-blog-strip .blog-strip{display:none}
 @media (max-width:640px){.cg-head .h-1{font-size:17.2px !important;letter-spacing:-.01em}}
 @media (max-width:640px){.route-view .cg-section .cg-head h2.h-1{font-size:17.2px !important}}
 @media (max-width:640px){#view-contacto .cg-head h2.h-1,#view-segcontacto .cg-head h2.h-1{font-size:17.2px !important}}
+/* Tarjeta de Parking en la portada: foto del coche en ordenador, la de siempre en móvil */
+@media (min-width:641px){.service-card-img img[data-dev="m"]{display:none}}
+@media (max-width:640px){.service-card-img img[data-dev="d"]{display:none}}
 
 /* copia automática: primera sección de la portada de seguridad privada */
 #view-seginicio .hero::before{background-image:radial-gradient(circle at 82% 12%, rgba(var(--acc-rgb),.18), transparent 42%)}

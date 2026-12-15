@@ -310,8 +310,13 @@ hero_stats = '\n'.join(f'<a class="hero-stat" data-route="{r}" href="#/{r}"><b d
 for r, k, t, ks, s in SVC_GG + SVC_GS: reg(k, t); reg(ks, s)
 reg('mob_gs_servicios', 'Todos los servicios')
 
-def svc_card(n, route, tkey, title, dkey, desc, dkey_m, desc_m, photo, extra_cls=''):
+def svc_card(n, route, tkey, title, dkey, desc, dkey_m, desc_m, photo, extra_cls='', photo_d=None):
     pn, ak, alt, pos = photo
+    if photo_d:  # foto distinta en ordenador (photo_d) y en móvil (photo)
+        media = (img(photo_d[0], photo_d[1], photo_d[2], pos=photo_d[3]).replace('<img ', '<img data-dev="d" ', 1)
+                 + img(pn, ak, alt, pos=pos).replace('<img ', '<img data-dev="m" ', 1))
+    else:
+        media = img(pn, ak, alt, pos=pos)
     return f'''<a class="service-card-link reveal{extra_cls}" href="#/{route}">
 <div class="service-card">
 <div class="card-head"><span class="service-card-num">{n:02d}</span>
@@ -319,7 +324,7 @@ def svc_card(n, route, tkey, title, dkey, desc, dkey_m, desc_m, photo, extra_cls
 {T('p', dkey, desc, 'only-desktop')}
 {T('p', dkey_m, desc_m, 'only-mobile')}
 <div class="service-card-media">
-<div class="service-card-img">{img(pn, ak, alt, pos=pos)}</div>
+<div class="service-card-img">{media}</div>
 <span class="service-card-cta" data-i18n="btn_ver_servicio">{reg('btn_ver_servicio', 'Ver servicio')}</span>
 </div>
 </div>
@@ -393,7 +398,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 {svc_card(1, 'controladores', 'svc_ctrl', 'Controladores de acceso', 'hc_ctrl', 'Control del flujo de personas y prevención de conflictos en cada instalación.', 'hc_ctrl_m', 'Control del flujo de personas.', ph('costabreve', 'gg-costabreve', 'center 40%'))}
 {svc_card(2, 'auxiliares', 'svc_aux', 'Auxiliares de servicio', 'hc_aux', 'Apoyo polivalente y discreto en edificios, oficinas, eventos y comunidades.', 'hc_aux_m', 'Apoyo operativo en instalaciones.', ph('clotilde', 'gg-clotilde', 'center 40%'))}
 {svc_card(3, 'conserje', 'svc_cons', 'Portería y conserjería', 'hc_cons', 'Atención diaria y personalizada en comunidades, oficinas y espacios públicos.', 'hc_cons_m', 'Atención en comunidades y edificios.', ph('conserje1', 'gg-conserje-1', 'center 45%'))}
-{svc_card(4, 'parking', 'svc_park', 'Parking', 'hc_park', 'Control y gestión de aparcamientos para un uso ordenado de las instalaciones.', 'hc_park_m', 'Control y gestión de aparcamientos.', ph('parking', 'gg-parking', 'center 55%'))}
+{svc_card(4, 'parking', 'svc_park', 'Parking', 'hc_park', 'Control y gestión de aparcamientos para un uso ordenado de las instalaciones.', 'hc_park_m', 'Control y gestión de aparcamientos.', ph('parking', 'gg-parking', 'center 55%'), photo_d=ph('coche', 'gg-coche', 'center 62%'))}
 {svc_card(5, 'limpieza', 'svc_limp', 'Limpieza', 'hc_limp', 'Limpieza profesional de oficinas, comunidades, comercios e instalaciones.', 'hc_limp_m', 'Limpieza diaria, por horas o puntual.', ph('ph', 'ph-limpieza-v'))}
 {svc_card(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'hc_gs', 'Green Seguridad, empresa de seguridad privada.', 'hc_gs_m', 'Green Seguridad, seguridad privada.', ph('gsdos', 'gs-dos', 'center 40%'), ' service-card-gs')}
 </div>
