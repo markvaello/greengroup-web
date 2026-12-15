@@ -344,6 +344,7 @@ ALT = {
  'gsigualada': ('alt_gsigualada', 'Vigilante de seguridad de Green Seguridad en un pabellón deportivo'),
  'gsconfeti': ('alt_gsconfeti', 'Vigilante de seguridad de Green Seguridad junto al escenario de un concierto'),
  'ph': ('alt_ph', 'Foto provisional, pendiente de foto real'),
+ 'limpieza': ('alt_limpieza', 'Dos trabajadoras de limpieza del grupo Green de espaldas en un patio exterior'),
  'igfest': ('alt_igfest', 'Vigilante de Green Seguridad en un concierto al aire libre'),
  'ignoche': ('alt_ignoche', 'Vigilante de Green Seguridad en el acceso nocturno a un evento'),
  'iglobby': ('alt_iglobby', 'Vigilante de Green Seguridad en el vestíbulo de un equipamiento cultural'),
@@ -399,7 +400,7 @@ home = main('home', 'GREEN GROUP', f'''<section class="hero">
 {svc_card(2, 'auxiliares', 'svc_aux', 'Auxiliares de servicio', 'hc_aux', 'Apoyo polivalente y discreto en edificios, oficinas, eventos y comunidades.', 'hc_aux_m', 'Apoyo operativo en instalaciones.', ph('clotilde', 'gg-clotilde', 'center 40%'))}
 {svc_card(3, 'conserje', 'svc_cons', 'Portería y conserjería', 'hc_cons', 'Atención diaria y personalizada en comunidades, oficinas y espacios públicos.', 'hc_cons_m', 'Atención en comunidades y edificios.', ph('conserje1', 'gg-conserje-1', 'center 45%'), photo_d=ph('conserje2', 'gg-conserje-2', 'center 45%'))}
 {svc_card(4, 'parking', 'svc_park', 'Parking', 'hc_park', 'Control y gestión de aparcamientos para un uso ordenado de las instalaciones.', 'hc_park_m', 'Control y gestión de aparcamientos.', ph('parking', 'gg-parking', 'center 55%'), photo_d=ph('coche', 'gg-coche', 'center 62%'))}
-{svc_card(5, 'limpieza', 'svc_limp', 'Limpieza', 'hc_limp', 'Limpieza profesional de oficinas, comunidades, comercios e instalaciones.', 'hc_limp_m', 'Limpieza diaria, por horas o puntual.', ph('ph', 'ph-limpieza-v'))}
+{svc_card(5, 'limpieza', 'svc_limp', 'Limpieza', 'hc_limp', 'Limpieza profesional de oficinas, comunidades, comercios e instalaciones.', 'hc_limp_m', 'Limpieza diaria, por horas o puntual.', ph('limpieza', 'gg-limpieza', 'center 40%'))}
 {svc_card(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'hc_gs', 'Green Seguridad, empresa de seguridad privada.', 'hc_gs_m', 'Green Seguridad, seguridad privada.', ph('gsdos', 'gs-dos', 'center 40%'), ' service-card-gs')}
 </div>
 </div>
@@ -473,7 +474,7 @@ servicios = main('servicios', 'Servicios', page_head('servicios', None, crumbs([
   svc_sum(2, 'auxiliares', 'svc_aux', 'Auxiliares de servicio', 'Un pilar esencial para el buen funcionamiento de edificios, espacios públicos, oficinas, eventos y comunidades.', ['Oficinas', 'Centros educativos', 'Ferias y congresos', 'Centros logísticos'], ['Atención y orientación al público o visitantes', 'Rondas de supervisión y control de instalaciones', 'Gestión de llaves, paquetería y correspondencia', 'Apoyo en eventos, reuniones y montajes logísticos'], ph('clotilde', 'gg-clotilde', 'center 35%'), 'section-paper2') + '\n' +
   svc_sum(3, 'conserje', 'svc_cons', 'Portería y conserjería', 'El primer punto de contacto y referencia en cualquier inmueble: responsabilidad, discreción y trato amable.', ['Comunidades de propietarios', 'Oficinas', 'Centros escolares', 'Complejos residenciales'], ['Supervisión de entradas y salidas', 'Recepción de visitas y atención al público', 'Gestión de llaves, paquetería y correspondencia', 'Comunicación de averías e incidencias'], ph('conserje2', 'gg-conserje-2', 'center 45%'), 'section-paper') + '\n' +
   svc_sum(4, 'parking', 'svc_park', 'Parking', 'Un servicio integral de control y gestión de aparcamientos, con atención y supervisión de calidad.', ['Parkings públicos y privados', 'Centros comerciales', 'Hospitales', 'Universidades'], ['Supervisión de accesos y salidas de vehículos y peatones', 'Control de barreras y sistemas de ticketing', 'Gestión de abonados y reservas', 'Apoyo en eventos con alta afluencia de vehículos'], ph('parking', 'gg-parking', 'center 55%'), 'section-paper2') + '\n' +
-  svc_sum(5, 'limpieza', 'svc_limp', 'Limpieza', 'Limpieza diaria, por horas o servicios puntuales, con personal cualificado, productos específicos y maquinaria adaptada.', ['Oficinas', 'Comunidades', 'Comercios', 'Instalaciones industriales'], ['Limpieza de oficinas, portales, escaleras y zonas comunes', 'Tratamiento de suelos: abrillantado, pulido y decapado', 'Limpieza de cristales, escaparates y fachadas', 'Servicios especiales tras obras o mudanzas'], ph('ph', 'ph-limpieza-v'), 'section-paper') + '\n' +
+  svc_sum(5, 'limpieza', 'svc_limp', 'Limpieza', 'Limpieza diaria, por horas o servicios puntuales, con personal cualificado, productos específicos y maquinaria adaptada.', ['Oficinas', 'Comunidades', 'Comercios', 'Instalaciones industriales'], ['Limpieza de oficinas, portales, escaleras y zonas comunes', 'Tratamiento de suelos: abrillantado, pulido y decapado', 'Limpieza de cristales, escaparates y fachadas', 'Servicios especiales tras obras o mudanzas'], ph('limpieza', 'gg-limpieza', 'center 40%'), 'section-paper') + '\n' +
   svc_sum(6, 'seguridad', 'gs_vig', 'Vigilantes de seguridad', 'Vigilantes de seguridad para eventos, empresas y comunidades, con la misma forma de trabajar del grupo.', ['Eventos', 'Empresas', 'Comercios', 'Comunidades'], ['Disuasión y prevención', 'Control de accesos y rondas de vigilancia', 'Actuación ante incidencias', 'Coordinación con controladores y auxiliares'], ph('gsdos', 'gs-dos', 'center 40%'), 'section-paper2', gs=True) + f'''
 <section class="section section-dark">
 <div class="container">
@@ -560,12 +561,12 @@ parking = svc_page('parking', 'Parking', 'svc_park', 'Parking',
   (('gg-cycling', *ALT['cycling'], 'center 60%'), 'park_cta', '¿Interesado en este servicio?', 'Cuéntenos cómo es su aparcamiento y le preparamos un presupuesto sin compromiso.', [CTA_PRES(), CTA_CONT()]))
 
 limpieza = svc_page('limpieza', 'Limpieza', 'svc_limp', 'Limpieza',
-  ('ph-limpieza', *ALT['ph'], 'center 50%'), 'Servicio de limpieza.',
+  ('gg-limpieza', *ALT['limpieza'], 'center 22%'), 'Servicio de limpieza.',
   'Especialistas en limpieza profesional para oficinas, comunidades, comercios, centros educativos, instalaciones industriales y espacios públicos.',
   'Limpieza profesional para todo tipo de espacios.',
   ('limp', 'Limpieza diaria, por horas o puntual.', ['Somos una empresa comprometida con la calidad, la puntualidad y la confianza, y contamos con personal cualificado, productos específicos y maquinaria adaptada a cada tipo de servicio.', 'Nos adaptamos a sus horarios y espacios para garantizar resultados impecables, sin interferir en su actividad.'],
    'Funciones principales', ['Limpieza diaria, periódica o puntual de todo tipo de instalaciones', 'Limpieza de oficinas, portales, escaleras y zonas comunes', 'Tratamiento de suelos: abrillantado, pulido y decapado', 'Limpieza de cristales, escaparates y fachadas', 'Servicios especiales tras obras o mudanzas'],
-   ph('ph', 'ph-limpieza-v')),
+   ph('limpieza', 'gg-limpieza', 'center 40%')),
   ['Oficinas y comercios', 'Comunidades', 'Centros educativos', 'Naves industriales'],
   [('Experiencia', 'Experiencia demostrada en el sector.'), ('Personal de confianza', 'Personal de confianza, cualificado y con buena presencia.'), ('Flexibilidad', 'Flexibilidad horaria y adaptabilidad a cada cliente.'), ('Control de calidad', 'Control de calidad y supervisión continua.'), ('Productos responsables', 'Productos eficaces y respetuosos con el medio ambiente.'), ('Sin interrupciones', 'Trabajamos sin interferir en su actividad.')],
   '',
