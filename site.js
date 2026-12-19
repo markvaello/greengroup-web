@@ -100,5 +100,21 @@
     });
   }
 
+  /* inicio: fotos de fondo en orden aleatorio, cada 4 s */
+  (function(){
+    var box = document.querySelector('.hero-slides'); if (!box) return;
+    var imgs = [].slice.call(box.children);
+    for (var k = imgs.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = imgs[k]; imgs[k] = imgs[j]; imgs[j] = t; }
+    var i = 0, prev = null;
+    function next(){
+      var cur = imgs[i % imgs.length];
+      if (prev) { prev.classList.remove('on'); prev.classList.add('off'); }
+      cur.classList.remove('off'); void cur.offsetWidth; cur.classList.add('on');
+      var old = prev; setTimeout(function(){ if (old && old !== cur) old.classList.remove('off'); }, 1700);
+      prev = cur; i++;
+    }
+    next(); setInterval(next, 4000);
+  })();
+
   show();
 })();

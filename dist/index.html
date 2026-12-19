@@ -47,8 +47,7 @@ u{text-decoration:none;background:linear-gradient(transparent 82%,var(--green-l)
 .site-header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--head);transition:background .3s,box-shadow .3s,height .3s}
 .hd-in{height:100%;width:min(1280px,calc(100% - 64px));margin:0 auto;display:flex;align-items:center;gap:28px}
 .hd-logo{flex:none;display:flex;align-items:center;height:100%;padding:0 4px;transition:background .3s,padding .3s}
-.hd-logo img{height:50px;width:auto}
-.hd-logo .logo-dark{display:none}
+.hd-logo img{height:48px;width:auto}
 .hd-nav{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .hd-top{display:flex;gap:26px}
 .hd-top a{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
@@ -75,15 +74,13 @@ u{text-decoration:none;background:linear-gradient(transparent 82%,var(--green-l)
 .hd-phone:hover,.hd-ic:hover{color:var(--green)}
 .burger{display:none}
 body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-shadow:0 6px 24px -14px rgba(14,26,20,.35)}
-body.scrolled .hd-logo,body:not(.on-home) .hd-logo{background:var(--ink);padding:0 16px}
-body.scrolled .hd-logo .logo-light,body:not(.on-home) .hd-logo .logo-light{display:none}
-body.scrolled .hd-logo .logo-dark,body:not(.on-home) .hd-logo .logo-dark{display:block;height:58px}
 
 /* menú móvil */
 .m-menu{position:fixed;inset:0;z-index:80;background:var(--ink);color:#fff;padding:22px 24px 30px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s;overflow:auto}
 .m-menu.open{transform:none}
-.m-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.m-head img{height:40px;width:auto}
+.m-head{display:flex;align-items:center;justify-content:space-between;margin:-22px -24px 22px;padding:16px 24px;background:#fff}
+.m-head .m-close{color:var(--ink)}
+.m-head img{height:38px;width:auto}
 .m-close{background:none;border:0;color:#fff}
 .m-close .i{width:26px;height:26px}
 .m-nav{display:flex;flex-direction:column}
@@ -101,13 +98,18 @@ body.scrolled .hd-logo .logo-dark,body:not(.on-home) .hd-logo .logo-dark{display
   radial-gradient(ellipse 60% 45% at 75% 30%,rgba(255,255,255,.95),transparent 70%),
   radial-gradient(ellipse 70% 50% at 20% 80%,rgba(255,255,255,.7),transparent 70%),
   linear-gradient(160deg,#EDEAE2 0%,#F7F5F0 45%,#E6E3DA 100%);overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
-.hero-tx{position:relative;z-index:1;text-align:center;padding-top:40px}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.25;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.hero-slides{position:absolute;inset:0;z-index:0;overflow:hidden;background:#d9d6cd}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.16);transition:opacity 1.6s ease,transform 5.6s cubic-bezier(.2,.6,.3,1)}
+.hero-slides img.on{opacity:1;transform:scale(1);z-index:1}
+.hero-slides img.off{opacity:0;transform:scale(1);z-index:0;transition:opacity 1.6s ease}
+.hero-veil{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 62% 55% at 50% 50%,rgba(243,241,236,.86) 0%,rgba(243,241,236,.62) 55%,rgba(243,241,236,.38) 100%),linear-gradient(180deg,rgba(243,241,236,.75) 0%,rgba(243,241,236,0) 24%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.hero-tx{position:relative;z-index:2;text-align:center;padding-top:40px}
 .hero h1{font-family:var(--serif);font-weight:500;text-transform:uppercase;color:var(--ink);font-size:clamp(58px,8.6vw,124px);line-height:.98;letter-spacing:-.025em}
 .hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:heroIn .9s cubic-bezier(.2,.7,.2,1) forwards}
 .hero h1 span + span{animation-delay:.18s}
 @keyframes heroIn{to{opacity:1;transform:none}}
-.scroll-cue{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);z-index:1;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink);display:flex;align-items:center;gap:8px}
+.scroll-cue{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink);display:flex;align-items:center;gap:8px}
 .scroll-cue .caret{width:8px;height:6px}
 .video-band{position:relative;height:560px;overflow:hidden;background:var(--ink)}
 .vb-img{width:100%;height:100%;object-fit:cover}
@@ -335,7 +337,7 @@ body.scrolled .hd-logo .logo-dark,body:not(.on-home) .hd-logo .logo-dark{display
 /* ---------- pie ---------- */
 .site-footer{background:#F7F6F2;padding:70px 0 0;color:var(--ink)}
 .ft-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px}
-.ft-brand img{height:54px;width:auto;margin-bottom:16px}
+.ft-brand img{height:52px;width:auto;margin-bottom:16px}
 .ft-brand p{font-size:14px;color:var(--dim);max-width:280px}
 .ft-h{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;color:var(--green)}
 .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
@@ -361,9 +363,7 @@ main.view[hidden]{display:none}
   .wrap{width:calc(100% - 40px)}
   .hd-in{width:calc(100% - 40px);gap:10px}
   .hd-nav,.hd-tools{display:none}
-  .hd-logo img{height:36px}
-  body.scrolled .hd-logo .logo-dark,body:not(.on-home) .hd-logo .logo-dark{height:46px}
-  body.scrolled .hd-logo,body:not(.on-home) .hd-logo{padding:0 10px}
+  .hd-logo img{height:38px}
   .burger{display:grid;place-items:center;margin-left:auto;width:44px;height:44px;background:none;border:0;color:var(--ink)}
   .burger .i{width:28px;height:28px}
   .hero{height:560px;min-height:0}
@@ -473,7 +473,7 @@ main.view[hidden]{display:none}
 </style></head><body>
 <header class="site-header" id="top">
 <div class="hd-in">
-<a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img class="logo-light" src="assets/logo-grupo-green.svg" alt="Grupo Green" width="3219" height="975"/><img class="logo-dark" src="assets/logo-grupo-green-oscuro.svg" alt="" aria-hidden="true" width="3219" height="975"/></a>
+<a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
 <div class="hd-nav">
 <nav class="hd-top" aria-label="Grupo">
 <a href="#/grupo" data-route="grupo">EL GRUPO</a><a href="#/actualidad" data-route="actualidad">ACTUALIDAD</a><a href="#/empleo" data-route="empleo">TRABAJE CON NOSOTROS</a><a href="#/contacto" data-route="contacto">CONTACTO</a>
@@ -489,7 +489,7 @@ main.view[hidden]{display:none}
 </div>
 </header>
 <div class="m-menu" aria-hidden="true">
-<div class="m-head"><img src="assets/logo-grupo-green-blanco.svg" alt="Grupo Green" width="3219" height="975"/><button class="m-close" type="button" aria-label="Cerrar menú"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="m-head"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/><button class="m-close" type="button" aria-label="Cerrar menú"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <nav class="m-nav">
 <a href="#/">Inicio</a>
 <details><summary>Servicios <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg></summary><ul><li><a href="#/seguridad">Seguridad</a></li><li><a href="#/auxiliares">Servicios auxiliares</a></li><li><a href="#/eventos">Eventos</a></li><li><a href="#/limpieza">Limpieza</a></li><li><a href="#/jardineria">Jardinería</a></li><li><a href="#/mantenimiento">Mantenimiento</a></li></ul></details>
@@ -500,7 +500,7 @@ main.view[hidden]{display:none}
 <a class="m-call" href="tel:+34640297039"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 640 29 70 39</a>
 </div>
 <main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
-<section class="hero"><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro"><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg> SCROLL</a></section>
+<section class="hero"><div class="hero-slides" aria-hidden="true"><img src="assets/hero-01.webp" alt="" decoding="async"/><img src="assets/hero-02.webp" alt="" decoding="async"/><img src="assets/hero-03.webp" alt="" decoding="async"/><img src="assets/hero-04.webp" alt="" decoding="async"/><img src="assets/hero-05.webp" alt="" decoding="async"/><img src="assets/hero-06.webp" alt="" decoding="async"/><img src="assets/hero-07.webp" alt="" decoding="async"/><img src="assets/hero-08.webp" alt="" decoding="async"/><img src="assets/hero-09.webp" alt="" decoding="async"/><img src="assets/hero-10.webp" alt="" decoding="async"/><img src="assets/hero-11.webp" alt="" decoding="async"/><img src="assets/hero-12.webp" alt="" decoding="async"/></div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro"><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg> SCROLL</a></section>
 <section class="video-band" id="intro"><img class="vb-img" src="assets/hero-poster.webp" alt="Personal de Grupo Green en un evento" style="object-position:center 45%" loading="lazy" decoding="async"/><div class="vb-sh"></div><p class="vb-cap">Estar cerca de usted es conocer su día a día, sus necesidades y su forma de trabajar.</p></section>
 <section class="statement reveal"><div class="wrap"><p><b>Cuidar lo que importa</b> es estar presentes en cada servicio. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span></p></div></section>
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track"><a class="banner" href="#/seguridad"><div class="banner-tx"><img class="banner-logo" src="assets/logo-gs.webp" alt="" loading="lazy"/><h3>Vigilantes de seguridad</h3><p>para empresas, establecimientos y eventos</p><span class="banner-more">Más información <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="banner-img"><img class="" src="assets/gs-dos.webp" alt="Vigilantes de seguridad" style="object-position:center 25%" loading="lazy" decoding="async"/></div></a><a class="banner" href="#/eventos"><div class="banner-tx"><img class="banner-logo" src="assets/logo-gg.webp" alt="" loading="lazy"/><h3>Su evento, de principio a fin</h3><p>control de accesos, seguridad, montaje y parking</p><span class="banner-more">Más información <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="banner-img"><img class="" src="assets/gs-confeti.webp" alt="Su evento, de principio a fin" style="object-position:center 40%" loading="lazy" decoding="async"/></div></a><a class="banner" href="#/limpieza"><div class="banner-tx"><img class="banner-logo" src="assets/logo-city.webp" alt="" loading="lazy"/><h3>Espacios limpios y cuidados</h3><p>limpieza diaria, por horas o puntual</p><span class="banner-more">Más información <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="banner-img"><img class="" src="assets/gg-limpieza.webp" alt="Espacios limpios y cuidados" style="object-position:center 35%" loading="lazy" decoding="async"/></div></a><a class="banner" href="#/mantenimiento"><div class="banner-tx"><img class="banner-logo" src="assets/logo-trego.webp" alt="" loading="lazy"/><h3>Mantenimiento y jardinería</h3><p>para comunidades, empresas e instalaciones</p><span class="banner-more">Más información <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="banner-img"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div></div></a></div><div class="car-nav"><button class="car-prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="car-next" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></section>
@@ -784,7 +784,7 @@ main.view[hidden]{display:none}
 <p><i>Texto provisional: pendiente de revisar con la asesoría de la empresa.</i></p></article>
 </main>
 <footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><img src="assets/logo-grupo-green.svg" alt="Grupo Green" width="3219" height="975"/><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
+<div class="ft-brand"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
 <div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">El grupo</a></li><li><a href="#/actualidad">Actualidad</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul><li><a href="#/seguridad">Seguridad</a></li><li><a href="#/auxiliares">Servicios auxiliares</a></li><li><a href="#/eventos">Eventos</a></li><li><a href="#/limpieza">Limpieza</a></li><li><a href="#/jardineria">Jardinería</a></li><li><a href="#/mantenimiento">Mantenimiento</a></li></ul></div>
 <div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="https://www.instagram.com/greengroupsl/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg> Instagram</a></li><li><a href="https://www.facebook.com/people/GreenGroup/61574006326306/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg> Facebook</a></li></ul>
@@ -892,6 +892,22 @@ main.view[hidden]{display:none}
       requestAnimationFrame(f);
     });
   }
+
+  /* inicio: fotos de fondo en orden aleatorio, cada 4 s */
+  (function(){
+    var box = document.querySelector('.hero-slides'); if (!box) return;
+    var imgs = [].slice.call(box.children);
+    for (var k = imgs.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = imgs[k]; imgs[k] = imgs[j]; imgs[j] = t; }
+    var i = 0, prev = null;
+    function next(){
+      var cur = imgs[i % imgs.length];
+      if (prev) { prev.classList.remove('on'); prev.classList.add('off'); }
+      cur.classList.remove('off'); void cur.offsetWidth; cur.classList.add('on');
+      var old = prev; setTimeout(function(){ if (old && old !== cur) old.classList.remove('off'); }, 1700);
+      prev = cur; i++;
+    }
+    next(); setInterval(next, 4000);
+  })();
 
   show();
 })();

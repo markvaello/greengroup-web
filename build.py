@@ -55,7 +55,7 @@ def header():
     msvc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
     return f'''<header class="site-header" id="top">
 <div class="hd-in">
-<a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img class="logo-light" src="assets/logo-grupo-green.svg" alt="Grupo Green" width="3219" height="975"/><img class="logo-dark" src="assets/logo-grupo-green-oscuro.svg" alt="" aria-hidden="true" width="3219" height="975"/></a>
+<a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
 <div class="hd-nav">
 <nav class="hd-top" aria-label="Grupo">
 <a href="#/grupo" data-route="grupo">EL GRUPO</a><a href="#/actualidad" data-route="actualidad">ACTUALIDAD</a><a href="#/empleo" data-route="empleo">TRABAJE CON NOSOTROS</a><a href="#/contacto" data-route="contacto">CONTACTO</a>
@@ -71,7 +71,7 @@ def header():
 </div>
 </header>
 <div class="m-menu" aria-hidden="true">
-<div class="m-head"><img src="assets/logo-grupo-green-blanco.svg" alt="Grupo Green" width="3219" height="975"/><button class="m-close" type="button" aria-label="Cerrar menú">{ico('close')}</button></div>
+<div class="m-head"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/><button class="m-close" type="button" aria-label="Cerrar menú">{ico('close')}</button></div>
 <nav class="m-nav">
 <a href="#/">Inicio</a>
 <details><summary>Servicios {CARET}</summary><ul>{msvc}</ul></details>
@@ -135,7 +135,7 @@ def home():
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}"><img src="assets/{c["logo"]}.webp" alt="{c["name"]}" loading="lazy"/></a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
-<section class="hero"><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro">{CARET} SCROLL</a></section>
+<section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async"/>' for i in range(1, 13))}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro">{CARET} SCROLL</a></section>
 <section class="video-band" id="intro">{img(('hero-poster', 'center 45%'), 'Personal de Grupo Green en un evento', 'vb-img')}<div class="vb-sh"></div><p class="vb-cap">Estar cerca de usted es conocer su día a día, sus necesidades y su forma de trabajar.</p></section>
 {statement('<b>Cuidar lo que importa</b> es estar presentes en cada servicio. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
@@ -249,7 +249,7 @@ def legal():
 def footer():
     svc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><img src="assets/logo-grupo-green.svg" alt="Grupo Green" width="3219" height="975"/><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
+<div class="ft-brand"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
 <div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">El grupo</a></li><li><a href="#/actualidad">Actualidad</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul>
