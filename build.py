@@ -170,7 +170,7 @@ SHORT = {'sector-museos': 'Museos'}
 SVC_CARDS = [
     ('Seguridad y vigilancia', 'Vigilantes de seguridad habilitados de Green Seguridad, de día y de noche.', 'seguridad', ('gs-tres', 'center 30%')),
     ('Aerovigilancia', 'Vigilancia con drones para grandes superficies, polígonos y plantas.', 'seguridad', ('hero-20', 'center 40%')),
-    ('Videovigilancia', 'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo.', 'seguridad', ('gs-ig-noche', 'center 40%')),
+    ('Videovigilancia', 'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo.', 'seguridad', ('sec-video', 'center 50%')),
     ('Housekeeping', 'Limpieza de habitaciones y zonas de hotel con los estándares que piden sus huéspedes.', 'limpieza', ('hero-13', 'center 40%')),
     ('Limpieza y desinfección', 'Espacios de trabajo, zonas comunes y superficies de contacto limpios y seguros.', 'limpieza', ('gg-limpieza', 'center 30%')),
     ('Limpieza industrial', 'Naves, plantas de producción, maquinaria e instalaciones solares.', 'limpieza', ('hero-09', 'center 40%')),
