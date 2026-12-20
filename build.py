@@ -128,6 +128,8 @@ def ticker():
     js = "(function(){var l=document.querySelector('.sect-band-list');if(!l||l.closest('.sect-band-track'))return;var m=document.createElement('div');m.className='sect-band-mq';var t=document.createElement('div');t.className='sect-band-track';l.parentNode.insertBefore(m,l);m.appendChild(t);t.appendChild(l);var c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});t.appendChild(c)})();"
     return f'<section class="sect-band" aria-label="Nuestros clientes"><div class="wrap sect-band-in"><p class="sect-band-h">Sectores en los que <b>trabajamos</b></p><ul class="sect-band-list">{items}</ul></div></section>\n<script>{js}</script>'
 
+MAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapa-cat.svg'), encoding='utf-8').read()
+
 def home():
     banners = [
       ('circ-gs', 'Seguridad Privada', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
@@ -158,6 +160,10 @@ def home():
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="200">+200</p><p class="fig-u">clientes</p><small>Que confían en nosotros cada día</small></div>
 </div></div></section>
+<section class="zonas reveal" id="zonas"><div class="wrap zonas-grid"><div class="zonas-tx"><p class="eyebrow">Zonas de servicio</p><h2 class="h-big">Actividad en <br/><u>toda Cataluña</u></h2>
+<p>Nuestra <b>sede principal está en Barcelona</b>. Desde aquí damos servicio en las cuatro provincias de Cataluña, con equipos que conocen cada zona.</p>
+<ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
+<div class="zonas-map">{MAPA}</div></div></section>
 <section class="news reveal"><div class="wrap"><p class="eyebrow">Blog</p><div class="car car-news" data-per="1"><div class="car-track">{news}</div>{car_nav()}</div></div><div class="news-wave-box" aria-hidden="true"><svg class="news-wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60C320 140 620 0 940 40s380 60 500 20" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></section>
 <section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios <u>para cada</u> necesidad, <br/>todo en un mismo grupo.</h2>
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
