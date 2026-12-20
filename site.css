@@ -347,6 +347,8 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .ft-grid{display:grid;grid-template-columns:1.1fr .8fr 1fr 1.3fr .7fr;gap:36px}
 .ft-gg{margin-bottom:16px}
 .ft-gg .cn-logo{width:84px;height:84px}
+.ft-logo{display:inline-block}
+.ft-logo img{height:52px;width:auto;margin-left:-4px}
 .ft-gg b{font-size:24px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .ft-brand p{font-size:14px;color:var(--dim);max-width:280px}
 .ft-h{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;color:var(--green)}

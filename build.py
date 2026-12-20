@@ -330,7 +330,7 @@ def footer():
     ft_tags = {'Green Group': BANNER_TAGS[1], 'Green Seguridad': BANNER_TAGS[0], 'City Serveis': BANNER_TAGS[2], 'Trego Group': BANNER_TAGS[3]}
     comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in ft_tags.get(c["name"], c["offer"]))}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>GRUPO GREEN</b></span></a><p>Seguridad y vigilancia, servicios auxiliares, limpieza e higiene industrial y servicios integrales.</p></div>
+<div class="ft-brand"><a class="ft-gg ft-logo" href="#/grupo"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200" loading="lazy"/></a><p>Seguridad y vigilancia, servicios auxiliares, limpieza e higiene industrial y servicios integrales.</p></div>
 <div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Contacto</p><ul class="ft-contact"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li><li>{ico('clock')}<span>Horario de oficina:<br/>de 10.00h a 14.00h</span></li></ul></div>
