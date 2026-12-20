@@ -136,10 +136,10 @@ MAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapa-cat.s
 
 def home():
     banners = [
-      ('circ-gs', 'Seguridad Privada', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
-      ('circ-gg', 'Su evento, de principio a fin', 'control de accesos, seguridad, montaje y parking', ('gg-estadio', '70% 45%'), 'eventos'),
-      ('circ-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
-      ('circ-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
+      ('circ-gs', 'Seguridad y vigilancia', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
+      ('circ-gg', 'Servicios auxiliares', 'control de accesos, conserjería, portería y parking', ('gg-estadio', '70% 45%'), 'auxiliares'),
+      ('circ-city', 'Limpieza e higiene industrial', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
+      ('circ-trego', 'Servicios integrales', 'montaje, mantenimiento y jardinería para comunidades, empresas e instalaciones', None, 'eventos'),
     ]
     bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(dict(next(c for c in COMPANIES if c["circ"]==lg), **({'short': 'Servicios de seguridad'} if lg == 'circ-gs' else {})))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
     svc_n = dict(NAV_SVC)
@@ -170,8 +170,7 @@ def home():
 <p>Nuestra <b>sede principal está en Barcelona</b>. Desde aquí damos servicio en las cuatro provincias de Cataluña, con equipos que conocen cada zona.</p>
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div></section>
-<section class="news reveal"><div class="wrap"><p class="eyebrow">Blog</p><div class="car car-news" data-per="1"><div class="car-track">{news}</div>{car_nav()}</div></div><div class="news-wave-box" aria-hidden="true"><svg class="news-wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60C320 140 620 0 940 40s380 60 500 20" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></section>
-<section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios <u>para cada</u> necesidad, <br/>todo en un mismo grupo.</h2>
+<section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios <u>para cada</u> <br/>necesidad.</h2>
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
