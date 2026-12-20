@@ -117,33 +117,99 @@
 
   show();
 
-  /* ---------- el vuelo de Green ---------- */
-  document.querySelectorAll('.bracket').forEach(function(a, i){ a.style.setProperty('--d', ((i * 3.1) % 8).toFixed(1) + 's'); });
+  /* ---------- el vuelo de Green ----------
+     Cada apartado tiene una sola ala que va dibujando, una tras otra, todas sus líneas verdes.
+     El avance depende del desplazamiento: al bajar avanza, al subir retrocede. */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.news-wave-box').forEach(function(box){
-    var path = box.querySelector('path'), w = box.querySelector('.wave-w'), svg = box.querySelector('svg');
-    var L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = reduce ? 0 : L;
-    if (reduce) return;
-    var busy = false;
-    function fly(){
-      if (busy || !box.offsetWidth) return; busy = true;
-      var t0 = null, D = 2600, sx = box.offsetWidth / 1440, sy = box.offsetHeight / 120;
-      function step(t){
-        if (!t0) t0 = t; var p = Math.min(1, (t - t0) / D), e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
-        var l = e * L, a = path.getPointAtLength(l), b2 = path.getPointAtLength(Math.min(L, l + 2));
-        var ang = Math.atan2((b2.y - a.y) * sy, (b2.x - a.x) * sx) * 180 / Math.PI;
-        w.style.transform = 'translate(' + (a.x * sx) + 'px,' + (a.y * sy) + 'px) rotate(' + ang + 'deg)';
-        w.style.opacity = p < .06 ? p / .06 : (p > .9 ? (1 - p) / .1 : 1);
-        path.style.strokeDashoffset = L - l;
-        if (p < 1) requestAnimationFrame(step); else busy = false;
-      }
-      requestAnimationFrame(step);
-    }
-    var sec = box.closest('section');
-    if ('IntersectionObserver' in window) {
-      var seen = false;
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { if (!seen) { seen = true; setTimeout(fly, 500); } } }); }, {threshold: .3}).observe(sec);
-    } else fly();
-    setInterval(function(){ var r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { path.style.strokeDashoffset = L; fly(); } }, 14000);
+  var groups = [];
+  document.querySelectorAll('section').forEach(function(sec){
+    var items = sec.querySelectorAll('.bk i, u, .fig-u, .news-wave path');
+    if (!items.length) return;
+    var segs = [];
+    items.forEach(function(el){
+      if (el.tagName.toLowerCase() === 'path') {
+        var L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+        segs.push({el: el, kind: 'path', L: L});
+      } else if (el.tagName === 'I') segs.push({el: el, kind: el.classList.contains('h') ? 'h' : 'v'});
+      else { segs.push({el: el, kind: 'u'}); sec.classList.add('estela-on'); }
+    });
+    var w = document.createElement('span'); w.className = 'ala-v'; w.setAttribute('aria-hidden', 'true'); document.body.appendChild(w);
+    groups.push({sec: sec, segs: segs, w: w});
   });
+
+  function horiz(el){ /* 1 si el elemento está a la vista dentro de su carrusel, 0 si está fuera */
+    var car = el.closest('.car'); if (!car) return 1;
+    var r = el.closest('.fcard, .car-track > *') ? el.closest('.fcard, .car-track > *').getBoundingClientRect() : el.getBoundingClientRect();
+    var c = car.getBoundingClientRect();
+    var a = Math.min(r.right, c.right) - Math.max(r.left, c.left);
+    return Math.max(0, Math.min(1, a / (r.width * .9)));
+  }
+  function geom(s){ /* puntos de inicio y fin, en la pantalla */
+    var el = s.el;
+    if (s.kind === 'h' || s.kind === 'v') {
+      var p = el.parentNode.getBoundingClientRect(), x = p.left + el.offsetLeft, y = p.top + el.offsetTop, W = el.offsetWidth, H = el.offsetHeight;
+      if (s.kind === 'v') return [{x1: x + W/2, y1: y, x2: x + W/2, y2: y + H}];
+      var rev = getComputedStyle(el).transformOrigin.indexOf('100%') === 0 || (parseFloat(getComputedStyle(el).transformOrigin) > W/2);
+      return [{x1: rev ? x + W : x, y1: y + H/2, x2: rev ? x : x + W, y2: y + H/2}];
+    }
+    if (s.kind === 'u') {
+      return Array.prototype.map.call(el.getClientRects(), function(r){ var yy = r.top + r.height * .9; return {x1: r.left, y1: yy, x2: r.right, y2: yy}; });
+    }
+    return null;
+  }
+  function draw(g){
+    var r = g.sec.getBoundingClientRect(), vh = innerHeight;
+    if (!r.height) { g.w.classList.remove('on'); return; }
+    /* zona que ocupan las líneas del apartado */
+    var top = Infinity, bot = -Infinity;
+    g.segs.forEach(function(s){ var q = (s.kind === 'h' || s.kind === 'v') ? s.el.parentNode.parentNode.getBoundingClientRect() : s.el.getBoundingClientRect(); if (q.height || q.width) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
+    if (top === Infinity) return;
+    /* avance: empieza cuando la zona asoma por abajo y termina cuando está centrada */
+    var mid = (top + bot) / 2, start = vh + (bot - top) / 2 - 40, end = vh * .5;
+    var P = reduce ? 1 : Math.max(0, Math.min(1, (start - mid) / (start - end)));
+    var n = g.segs.length, wingAt = null;
+    g.segs.forEach(function(s, i){
+      var f = Math.max(0, Math.min(1, P * n - i)) * (reduce ? 1 : horiz(s.el));
+      var el = s.el;
+      if (s.kind === 'h') el.style.transform = 'scaleX(' + f + ')';
+      else if (s.kind === 'v') el.style.transform = 'scaleY(' + f + ')';
+      else if (s.kind === 'u') {
+        var rects = geom(s), tot = 0; rects.forEach(function(q){ tot += q.x2 - q.x1; });
+        el.style.backgroundSize = (f * tot) + 'px 100%';
+        if (f > 0 && f < 1 && !wingAt) {
+          var d = f * tot;
+          for (var k = 0; k < rects.length; k++) { var q = rects[k], L = q.x2 - q.x1; if (d <= L || k === rects.length - 1) { wingAt = {x: q.x1 + Math.min(d, L), y: q.y1, a: 0}; break; } d -= L; }
+        }
+        return;
+      } else if (s.kind === 'path') {
+        el.style.strokeDashoffset = s.L * (1 - f);
+        if (f > 0 && f < 1 && !wingAt) {
+          var m = el.getScreenCTM(), pt = el.getPointAtLength(f * s.L), pt2 = el.getPointAtLength(Math.min(s.L, f * s.L + 2));
+          var X = m.a * pt.x + m.c * pt.y + m.e, Y = m.b * pt.x + m.d * pt.y + m.f, X2 = m.a * pt2.x + m.c * pt2.y + m.e, Y2 = m.b * pt2.x + m.d * pt2.y + m.f;
+          wingAt = {x: X, y: Y, a: Math.atan2(Y2 - Y, X2 - X) * 180 / Math.PI};
+        }
+        return;
+      }
+      if (f > 0 && f < 1 && !wingAt) {
+        var q = geom(s)[0];
+        wingAt = {x: q.x1 + (q.x2 - q.x1) * f, y: q.y1 + (q.y2 - q.y1) * f, a: Math.atan2(q.y2 - q.y1, q.x2 - q.x1) * 180 / Math.PI};
+      }
+    });
+    if (wingAt && !reduce) {
+      var flip = Math.abs(wingAt.a) > 90, ang = flip ? wingAt.a - 180 : wingAt.a;
+      g.w.style.transform = 'translate(' + wingAt.x + 'px,' + wingAt.y + 'px) rotate(' + ang + 'deg)' + (flip ? ' scaleX(-1)' : '');
+      g.w.classList.add('on');
+    } else g.w.classList.remove('on');
+  }
+  var queued = false;
+  function vuelo(){ if (queued) return; queued = true; requestAnimationFrame(function(){ queued = false; groups.forEach(draw); }); }
+  var loopUntil = 0;
+  function loop(){ vuelo(); if (performance.now() < loopUntil) requestAnimationFrame(loop); }
+  function follow(ms){ var go = performance.now() >= loopUntil; loopUntil = Math.max(loopUntil, performance.now() + ms); if (go) requestAnimationFrame(loop); }
+  window.addEventListener('scroll', vuelo, {passive: true});
+  window.addEventListener('resize', vuelo);
+  window.addEventListener('hashchange', function(){ follow(900); });
+  document.addEventListener('transitionrun', function(e){ if (e.target.classList && e.target.classList.contains('car-track')) follow(800); });
+  document.addEventListener('click', function(e){ if (e.target.closest('.car')) follow(900); });
+  follow(1200);
 })();
