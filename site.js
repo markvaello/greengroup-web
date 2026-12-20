@@ -232,3 +232,63 @@
     imgs[i].classList.add('on');
   }, 5000);
 })();
+
+/* ---------- panel de servicios específicos (tarjetas de Inicio) ---------- */
+(function(){
+var T={
+'Vigilancia':'Vigilantes de seguridad habilitados para proteger sus instalaciones, personas y bienes, de día y de noche.',
+'Seguridad':'Planes de seguridad a medida: análisis de riesgos, protocolos y personal formado para cada tipo de instalación.',
+'Aerovigilancia':'Vigilancia con drones para grandes superficies, polígonos y plantas, con imagen en tiempo real.',
+'Videovigilancia':'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo de vigilancia.',
+'Seguridad para eventos':'Dispositivos de seguridad para congresos, actos corporativos y grandes encuentros.',
+'Recintos deportivos':'Seguridad en estadios, pabellones y competiciones, coordinada con organizadores y autoridades.',
+'Controladores de acceso':'Personal que controla entradas, acreditaciones y aforos en edificios, recintos y eventos.',
+'Auxiliares de servicio':'Apoyo en información, orientación y tareas de soporte dentro de sus instalaciones.',
+'Portería y conserjería':'Conserjes y porteros para comunidades, oficinas y edificios corporativos.',
+'Gestión de parking':'Control de entradas y salidas, ordenación del tráfico y atención en aparcamientos.',
+'Recepción y atención al público':'Personal de recepción que atiende a visitas, clientes y proveedores con una imagen cuidada.',
+'Control de accesos en hoteles':'Control discreto de accesos y zonas privadas para la tranquilidad de huéspedes y personal.',
+'Mantenimiento de instalaciones':'Mantenimiento correctivo y preventivo de las instalaciones de su edificio o planta.',
+'Instalaciones técnicas':'Revisión y puesta a punto de instalaciones eléctricas, de fontanería y técnicas en general.',
+'Climatización':'Mantenimiento de equipos de aire acondicionado, calefacción y ventilación.',
+'Servicios energéticos':'Mejoras de eficiencia para reducir el consumo energético de sus instalaciones.',
+'Edificios':'Cuidado integral del edificio: estructura, zonas comunes e instalaciones.',
+'Personal de montaje y desmontaje':'Equipos de montaje y desmontaje para ferias, eventos e instalaciones temporales.',
+'Limpieza y desinfección':'Limpieza y desinfección de espacios de trabajo, zonas comunes y superficies de contacto.',
+'Housekeeping':'Limpieza de habitaciones y zonas de hotel con los estándares que exigen sus huéspedes.',
+'Limpieza industrial':'Limpieza de naves, plantas de producción y maquinaria, adaptada a cada proceso.',
+'Limpieza de fin de obra':'Limpieza a fondo tras obras y reformas para entregar los espacios listos para usar.',
+'Limpieza convencional':'Limpieza periódica de oficinas, comunidades y locales con el horario que necesite.',
+'Limpiezas puntuales':'Servicios de limpieza concretos, como cristales, moquetas o limpiezas tras eventos.',
+'Mantenimiento de jardines':'Cuidado periódico de jardines y zonas verdes durante todo el año.',
+'Poda y desbroce':'Poda de árboles y setos y desbroce de terrenos y parcelas.',
+'Sistemas de riego':'Instalación, revisión y ajuste de sistemas de riego para ahorrar agua.',
+'Zonas verdes de comunidades':'Mantenimiento de jardines y zonas verdes en comunidades y urbanizaciones.',
+'Plantación y reposición':'Plantación de nuevas especies y reposición de plantas y césped.',
+'Limpieza de zonas exteriores':'Limpieza de patios, accesos y zonas exteriores de sus instalaciones.',
+'Mantenimiento de edificios':'Conservación de edificios y zonas comunes para que todo funcione cada día.',
+'Pequeñas reparaciones':'Arreglos rápidos de puertas, cerraduras, mobiliario y desperfectos.',
+'Electricidad':'Reparaciones e instalaciones eléctricas, iluminación y cuadros.',
+'Fontanería':'Reparación de fugas, grifería, desagües y sanitarios.',
+'Pintura':'Pintura de interiores, fachadas y zonas comunes.',
+'Mantenimiento preventivo':'Revisiones programadas para evitar averías y alargar la vida de sus instalaciones.'
+};
+var arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var bg=document.createElement('div');bg.className='sv-bg';
+var p=document.createElement('aside');p.className='sv-panel';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-hidden','true');
+document.body.appendChild(bg);document.body.appendChild(p);
+var items=[],idx=0,last=null;
+function render(){var li=items[idx],card=li.closest('.fcard'),h=card.querySelector('h3 a'),im=card.querySelector('.fcard-img img'),name=li.textContent.trim();
+var media=im?'<img src="'+im.getAttribute('src')+'" alt="" style="'+(im.getAttribute('style')||'')+'"/>':'<div class="ph-empty"><span class="ph-wing"></span></div>';
+p.innerHTML='<div class="sv-img">'+media+'<button class="sv-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sv-body"><h3>'+name+'</h3><p class="sv-of">Dentro de <a href="'+h.getAttribute('href')+'">'+h.textContent+'</a></p><p class="sv-tx">'+(T[name]||'Cuéntenos qué necesita y le preparamos una propuesta a medida.')+'</p><div class="sv-cta"><a class="btn" href="#/contacto">Pedir presupuesto</a><a class="more" href="'+h.getAttribute('href')+'">Ver detalles '+arrow+'</a></div><div class="sv-nav"><span>'+(idx+1)+' / '+items.length+'</span><button class="car-prev" type="button" aria-label="Anterior">'+arrow+'</button><button class="car-next" type="button" aria-label="Siguiente">'+arrow+'</button></div></div>';
+p.setAttribute('aria-label',name);}
+function open(li){items=[].slice.call(li.parentNode.children);idx=items.indexOf(li);last=li;render();document.body.classList.add('sv-open');p.setAttribute('aria-hidden','false');setTimeout(function(){var x=p.querySelector('.sv-x');x&&x.focus();},50);}
+function close(){if(!document.body.classList.contains('sv-open'))return;document.body.classList.remove('sv-open');p.setAttribute('aria-hidden','true');last&&last.focus();}
+function go(d){idx=(idx+d+items.length)%items.length;render();}
+document.querySelectorAll('.fcard-list li').forEach(function(li){li.classList.add('sv-go');li.setAttribute('role','button');li.tabIndex=0;li.addEventListener('click',function(){open(li)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(li)}});});
+bg.addEventListener('click',close);
+p.addEventListener('click',function(e){if(e.target.closest('.sv-x'))close();else if(e.target.closest('.car-prev'))go(-1);else if(e.target.closest('.car-next'))go(1);else if(e.target.closest('a'))close();});
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('sv-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var sx=null;p.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});p.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(dx<0?1:-1);sx=null;});
+})();
+

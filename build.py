@@ -88,10 +88,11 @@ def header():
 </div>'''
 
 # ---------------------------------------------------------------- piezas
-def card(photo, title, text, href, more='Ver detalles', i=0, num=None):
+def card(photo, title, text, href, more='Ver detalles', i=0, num=None, items=None):
+    lst = f'<ul class="fcard-list">{"".join(f"<li>{x}</li>" for x in items)}</ul>' if items else ''
     return f'''<article class="fcard{' fcard-r' if i % 2 == 0 else ''}">
 <a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(photo, title)}</a>
-{f'<span class="fcard-n">{num}</span>' if num else ''}<h3><a href="{href}">{title}</a></h3><p>{text}</p><a class="more" href="{href}">{more} {ARROW}</a>
+{f'<span class="fcard-n">{num}</span>' if num else ''}<h3><a href="{href}">{title}</a></h3><p>{text}</p>{lst}<a class="more" href="{href}">{more} {ARROW}</a>
 </article>'''
 
 def statement(t, sid=''):
@@ -99,7 +100,7 @@ def statement(t, sid=''):
 
 def news_card(p):
     return f'''<article class="ncard"><a class="ncard-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
-<time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><a class="btn-line" href="#/{p["id"]}">Leer noticia</a></article>'''
+<time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><a class="btn-line" href="#/{p["id"]}">Leer artículo</a></article>'''
 
 FORM_SVC = [
     ('seguridad', 'Seguridad y vigilancia', ['Vigilancia de instalaciones', 'Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control', 'Seguridad para eventos', 'Recintos deportivos']),
@@ -164,10 +165,11 @@ def other_services(cur):
     return f'<section class="others reveal"><div class="wrap"><p class="eyebrow">Otros servicios del grupo</p><div class="others-row">{items}</div></div></section>'
 
 # ---------------------------------------------------------------- inicio
+SHORT = {'sector-museos': 'Museos'}
 TICKER = [n for n, _, _ in SECTORS]
 
 def ticker():
-    items = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}{ARROW}</a></li>' for n, _, r in SECTORS)
+    items = ''.join(f'<li><a href="#/{r}" data-route="{r}">{SHORT.get(r, n)}{ARROW}</a></li>' for n, _, r in SECTORS)
     js = "(function(){var l=document.querySelector('.sect-band-list');if(!l||l.closest('.sect-band-track'))return;var m=document.createElement('div');m.className='sect-band-mq';var t=document.createElement('div');t.className='sect-band-track';l.parentNode.insertBefore(m,l);m.appendChild(t);t.appendChild(l);var c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});t.appendChild(c)})();"
     return f'<section class="sect-band" aria-label="Nuestros clientes"><div class="wrap sect-band-in"><p class="sect-band-h">Especialización en <b>sectores</b></p><ul class="sect-band-list">{items}</ul></div></section>\n<script>{js}</script>'
 
@@ -193,10 +195,10 @@ def home():
     svc_n = dict(NAV_SVC)
     comp_svc = {'Green Group': ['auxiliares'], 'Green Seguridad': ['seguridad'], 'City Serveis': ['limpieza'], 'Trego Group': ['eventos', 'mantenimiento', 'jardineria']}
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i, num=' · '.join(svc_n[k] for k in comp_svc.get(c['name'], [])).upper() or None) for i, c in enumerate(COMPANIES))
-    svc = ''.join(card(s['photo'], svc_n.get(s['id'], s['name']), s['card'], f'#/{s["id"]}', i=i) for i, s in enumerate(SERVICES))
+    svc = ''.join(card(s['photo'], svc_n.get(s['id'], s['name']), s['card'], f'#/{s["id"]}', i=i, items=[x[0] for x in s.get('subs', [])]) for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
-    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
+    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, SHORT.get(r, n))}<span class="sector-sh"></span><b>{SHORT.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
@@ -210,7 +212,7 @@ def home():
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="200">+200</p><p class="fig-u">clientes</p><small>Que confían en nosotros cada día</small></div>
 </div></div></section>
-<section class="zonas reveal" id="zonas"><div class="wrap zonas-grid"><div class="zonas-tx"><p class="eyebrow">Zonas de servicio</p><h2 class="h-big">Actividad en <br/><u>toda Cataluña</u></h2>
+<section class="zonas reveal" id="zonas"><div class="wrap zonas-grid"><div class="zonas-tx"><p class="eyebrow">Zonas de servicio</p><h2 class="h-big">Presentes en <br/><u>toda Cataluña</u></h2>
 <p>Nuestra <b>sede principal está en Barcelona</b>. Desde aquí damos servicio en las cuatro provincias de Cataluña, con equipos que conocen cada zona.</p>
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div></section>
@@ -218,14 +220,14 @@ def home():
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
-<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><h2>Queremos que se una a nosotros</h2>
+<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><h2>En constante búsqueda de talento</h2>
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn-ghost" href="#/empleo">ACCEDA A SU NUEVA OPORTUNIDAD LABORAL</a></div></section>
 <section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
 <p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
 <div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
-<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias <br/>de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row">{''.join(news_card(p) for p in BLOG[:3])}</div></div></section>
+<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- páginas de servicio
@@ -302,7 +304,7 @@ def blog_months():
 
 def actualidad():
     return f'''<main class="view" id="view-actualidad" data-title="Blog · Grupo Green" hidden>
-{page_head('Blog', 'Actualidad de la industria, las grandes empresas y los hoteles, y cómo le ayudamos con limpieza, seguridad privada y mantenimiento.', ('hero-14', 'center 40%'), [('Inicio', '#/'), ('Blog', None)])}
+{page_head('Actualidad y noticias', 'Actualidad de la industria, las grandes empresas y los hoteles, y cómo le ayudamos con limpieza, seguridad privada y mantenimiento.', ('hero-14', 'center 40%'), [('Inicio', '#/'), ('Blog', None)])}
 {blog_months()}
 </main>'''
 
@@ -310,7 +312,7 @@ def post(p):
     body = ''.join(f'<p>{x}</p>' for x in p['body'])
     src = ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in p.get('sources', []))
     return f'''<main class="view" id="view-{p["id"]}" data-title="{esc(p["title"])} · Grupo Green" hidden>
-{page_head(esc(p['title']), fecha(p['date']), (p['img'], p.get('pos', 'center')), [('Inicio', '#/'), ('Blog', '#/actualidad'), ('Noticia', None)])}
+{page_head(esc(p['title']), fecha(p['date']), (p['img'], p.get('pos', 'center')), [('Inicio', '#/'), ('Blog', '#/actualidad'), ('Artículo', None)])}
 <article class="post wrap reveal"><p class="post-lede">{esc(p['excerpt'])}</p>{body}{f'<div class="post-src"><b>Fuentes</b><ul>{src}</ul></div>' if src else ''}<a class="btn-line" href="#/actualidad">Volver al blog</a></article>
 </main>'''
 

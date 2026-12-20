@@ -164,10 +164,10 @@ SECTORS_FULL = [
         ('auxiliares', 'Información y control', 'Personal de información, control de aforos y accesos.'),
         ('limpieza', 'Limpieza', 'Limpieza de sala de ventas, almacenes, baños y cristales.'),
         ('mantenimiento', 'Mantenimiento', 'Reparaciones, iluminación y climatización.')]),
- dict(id='sector-museos', name='Museos', photo=('gs-igualada', 'center 45%'), side=('gg-azul', 'center 40%'),
-  lede='Atención al visitante, vigilancia de salas y limpieza para museos y exposiciones.',
-  paras=['Un museo tiene que cuidar a la vez sus obras y a sus visitantes: salas atendidas, accesos controlados y espacios limpios en todo el horario de apertura.',
-         'En Grupo Green ponemos a su disposición auxiliares de sala y control de accesos, la vigilancia de Green Seguridad, limpieza y mantenimiento de iluminación y climatización.'],
+ dict(id='sector-museos', name='Museos y centros formativos', photo=('gs-igualada', 'center 45%'), side=('gg-azul', 'center 40%'),
+  lede='Atención al visitante, conserjería, vigilancia y limpieza para museos, escuelas y centros de formación.',
+  paras=['Museos y centros formativos reciben a muchas personas a la vez, con salas, aulas, bibliotecas y zonas comunes que deben estar atendidas, controladas y limpias en todo el horario.',
+         'En Grupo Green ponemos a su disposición auxiliares de sala y conserjería, control de accesos, la vigilancia de Green Seguridad, limpieza y mantenimiento de las instalaciones.'],
   svcs=[('auxiliares', 'Auxiliares de sala', 'Atención al visitante, control de entradas y aforos.'),
         ('seguridad', 'Vigilancia de salas', 'Vigilantes de seguridad de Green Seguridad.'),
         ('limpieza', 'Limpieza', 'Limpieza de salas, vestíbulos y aseos con el cuidado que piden las obras.'),
@@ -190,7 +190,7 @@ SECTORS_FULL = [
         ('mantenimiento', 'Mantenimiento', 'Iluminación, climatización e instalaciones.')]),
 ]
 # foto de la tarjeta de Inicio (si no se indica, la de la cabecera del sector)
-CARD_PHOTO = {'sector-retail': ('sec-retail', 'center 30%')}
+CARD_PHOTO = {'sector-retail': ('sec-retail', 'center 30%'), 'sector-administracion': ('gg-clotilde', 'center 35%')}
 SECTORS = [(s['name'], CARD_PHOTO.get(s['id'], s['photo']), s['id']) for s in SECTORS_FULL if s['id'] not in ('sector-formativos', 'sector-culturales')]
 
 WHY = [
