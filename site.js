@@ -116,4 +116,27 @@
   })();
 
   show();
+
+  /* ---------- el vuelo de Green ---------- */
+  document.querySelectorAll('.bracket.ala').forEach(function(a, i){ a.style.setProperty('--d', ((i * 2.7) % 7).toFixed(1) + 's'); });
+  var vuelo = document.querySelector('.vuelo');
+  if (vuelo) {
+    var lastY = window.scrollY, idle = null;
+    var fill = vuelo.querySelector('.vuelo-fill');
+    function vuela(){
+      var H = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.scrollY, p = H > 0 ? Math.min(1, Math.max(0, y / H)) : 0;
+      vuelo.style.setProperty('--p', p.toFixed(4));
+      var dy = y - lastY; lastY = y;
+      if (Math.abs(dy) > 1) {
+        vuelo.style.setProperty('--tilt', (dy > 0 ? 62 : -28) + 'deg');
+        vuelo.classList.add('flap');
+        clearTimeout(idle);
+        idle = setTimeout(function(){ vuelo.classList.remove('flap'); vuelo.style.setProperty('--tilt', '0deg'); }, 260);
+      }
+    }
+    window.addEventListener('scroll', vuela, {passive: true});
+    window.addEventListener('hashchange', function(){ setTimeout(vuela, 60); });
+    vuela();
+  }
 })();

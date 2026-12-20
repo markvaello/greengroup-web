@@ -84,7 +84,7 @@ def header():
 # ---------------------------------------------------------------- piezas
 def card(photo, title, text, href, more='Ver detalles', i=0):
     return f'''<article class="fcard{' fcard-r' if i % 2 == 0 else ''}">
-<a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket"></span>{img(photo, title)}</a>
+<a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket ala" aria-hidden="true"></span>{img(photo, title)}</a>
 <h3><a href="{href}">{title}</a></h3><p>{text}</p><a class="more" href="{href}">{more} {ARROW}</a>
 </article>'''
 
@@ -154,7 +154,7 @@ def home():
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
 <section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><h2>Queremos que se una a nosotros</h2>
-<p>Buscamos personas responsables, con buena presencia y ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
+<p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn-ghost" href="#/empleo">ACCEDA A SU NUEVA OPORTUNIDAD LABORAL</a></div></section>
 <section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
@@ -174,10 +174,10 @@ def service(s):
 {page_head(s['title'], s['lede'], s['photo'], [('Inicio', '#/'), ('Servicios', None), (s['name'], None)])}
 {statement(f'En <b>Grupo Green</b> le ofrecemos {s["name"].lower()} <b>con personal propio, formado y cercano</b>, adaptado a lo que usted necesita.')}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{s['h2']}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
-<div class="split-img"><span class="bracket"></span>{img(s['side'], s['title'])}</div></div></section>
+<div class="split-img"><span class="bracket ala" aria-hidden="true"></span>{img(s['side'], s['title'])}</div></div></section>
 <section class="subs reveal"><div class="wrap"><h2 class="h-mid">Nuestros servicios de {s["name"].lower()}</h2><div class="tiles">{tiles}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
-<div class="why-img"><span class="bracket"></span>{img(s['photo'] or ('gs-dos', 'center 25%'), '')}<span class="why-bar"></span></div></div></section>
+<div class="why-img"><span class="bracket ala" aria-hidden="true"></span>{img(s['photo'] or ('gs-dos', 'center 25%'), '')}<span class="why-bar"></span></div></div></section>
 {contact_form(s['id'])}
 {other_services(s['id'])}
 </main>'''
@@ -193,7 +193,7 @@ def grupo():
 {statement('<b>Grupo Green</b> nace en Terrassa para dar a cada cliente <b>todos los servicios que necesita</b> con un único interlocutor.')}
 <section class="comps reveal"><div class="wrap"><h2 class="h-mid">Empresas del grupo</h2><div class="comps-grid">{comp}</div></div></section>
 <section class="vals reveal"><div class="wrap"><h2 class="h-mid">Nuestros valores</h2><div class="vals-grid">{v}</div></div></section>
-<div id="empleo" class="emp-anchor"><div class="wrap"><h2 class="h-mid">Trabaje con nosotros</h2><p class="emp-lead">Buscamos personas responsables, con buena presencia y ganas de trabajar.</p></div></div>
+<div id="empleo" class="emp-anchor"><div class="wrap"><h2 class="h-mid">Trabaje con nosotros</h2><p class="emp-lead">Buscamos personas responsables, motivadas y con ganas de trabajar.</p></div></div>
 {statement('Si tiene experiencia o quiere iniciarse en el sector, <b>envíenos su currículum</b> a <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.')}
 <section class="vals reveal"><div class="wrap"><div class="vals-grid">
 <div class="val"><b>01</b><h3>Controladores de acceso</h3><p>Eventos, salas, hoteles y recintos.</p></div>
@@ -266,6 +266,7 @@ def build():
 {header()}
 {views}
 {footer()}
+<div class="vuelo" aria-hidden="true"><span class="vuelo-track"><span class="vuelo-fill"></span></span><span class="vuelo-ala"><span class="ala-s"></span></span></div>
 <script>
 {js}
 </script></body></html>'''
