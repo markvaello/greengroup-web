@@ -118,25 +118,32 @@
   show();
 
   /* ---------- el vuelo de Green ---------- */
-  document.querySelectorAll('.bracket.ala').forEach(function(a, i){ a.style.setProperty('--d', ((i * 2.7) % 7).toFixed(1) + 's'); });
-  var vuelo = document.querySelector('.vuelo');
-  if (vuelo) {
-    var lastY = window.scrollY, idle = null;
-    var fill = vuelo.querySelector('.vuelo-fill');
-    function vuela(){
-      var H = document.documentElement.scrollHeight - window.innerHeight;
-      var y = window.scrollY, p = H > 0 ? Math.min(1, Math.max(0, y / H)) : 0;
-      vuelo.style.setProperty('--p', p.toFixed(4));
-      var dy = y - lastY; lastY = y;
-      if (Math.abs(dy) > 1) {
-        vuelo.style.setProperty('--tilt', (dy > 0 ? 62 : -28) + 'deg');
-        vuelo.classList.add('flap');
-        clearTimeout(idle);
-        idle = setTimeout(function(){ vuelo.classList.remove('flap'); vuelo.style.setProperty('--tilt', '0deg'); }, 260);
+  document.querySelectorAll('.bracket').forEach(function(a, i){ a.style.setProperty('--d', ((i * 3.1) % 8).toFixed(1) + 's'); });
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.news-wave-box').forEach(function(box){
+    var path = box.querySelector('path'), w = box.querySelector('.wave-w'), svg = box.querySelector('svg');
+    var L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = reduce ? 0 : L;
+    if (reduce) return;
+    var busy = false;
+    function fly(){
+      if (busy || !box.offsetWidth) return; busy = true;
+      var t0 = null, D = 2600, sx = box.offsetWidth / 1440, sy = box.offsetHeight / 120;
+      function step(t){
+        if (!t0) t0 = t; var p = Math.min(1, (t - t0) / D), e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+        var l = e * L, a = path.getPointAtLength(l), b2 = path.getPointAtLength(Math.min(L, l + 2));
+        var ang = Math.atan2((b2.y - a.y) * sy, (b2.x - a.x) * sx) * 180 / Math.PI;
+        w.style.transform = 'translate(' + (a.x * sx) + 'px,' + (a.y * sy) + 'px) rotate(' + ang + 'deg)';
+        w.style.opacity = p < .06 ? p / .06 : (p > .9 ? (1 - p) / .1 : 1);
+        path.style.strokeDashoffset = L - l;
+        if (p < 1) requestAnimationFrame(step); else busy = false;
       }
+      requestAnimationFrame(step);
     }
-    window.addEventListener('scroll', vuela, {passive: true});
-    window.addEventListener('hashchange', function(){ setTimeout(vuela, 60); });
-    vuela();
-  }
+    var sec = box.closest('section');
+    if ('IntersectionObserver' in window) {
+      var seen = false;
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { if (!seen) { seen = true; setTimeout(fly, 500); } } }); }, {threshold: .3}).observe(sec);
+    } else fly();
+    setInterval(function(){ var r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { path.style.strokeDashoffset = L; fly(); } }, 14000);
+  });
 })();

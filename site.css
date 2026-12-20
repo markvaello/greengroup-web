@@ -178,7 +178,9 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .news-tx h3 a{background:linear-gradient(transparent 80%,var(--green-xl) 80%)}
 .news-tx p{margin-bottom:26px;color:var(--text)}
 .car-news .car-nav{position:absolute;left:436px;bottom:24px;margin:0}
-.news-wave{position:absolute;left:0;right:0;bottom:10px;height:90px;width:100%;color:var(--ink3);opacity:.45;pointer-events:none;z-index:-1}
+.news-wave-box{position:absolute;left:0;right:0;bottom:10px;height:90px;pointer-events:none;z-index:-1}
+.news-wave{position:absolute;inset:0;width:100%;height:100%;color:var(--green);overflow:visible}
+.news-wave path{stroke-width:3px}
 
 .join{position:relative;padding:90px 0;color:#fff;text-align:center;overflow:hidden}
 .join-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -390,7 +392,7 @@ main.view[hidden]{display:none}
   .news-img{aspect-ratio:1.2}
   .news-tx h3{font-size:26px}
   .car-news .car-nav{position:static;margin-top:20px}
-  .news-wave{display:none}
+  .news-wave-box{display:none}
   .join{padding:60px 0}
   .join h2{font-size:31px}
   .join p{margin-bottom:30px;font-size:15px}
@@ -489,52 +491,64 @@ main.view[hidden]{display:none}
 .emp-anchor{padding-top:90px;scroll-margin-top:var(--head)}
 .emp-lead{font-size:18px;color:var(--dim);margin-top:10px}
 
-/* ================= EL VUELO DE GREEN: animación propia del ala ================= */
-/* esquina cortada en diagonal, como los trazos del ala */
+
+/* ================= EL VUELO DE GREEN =================
+   Por donde iban las líneas, pasa el ala dorada y deja detrás una estela verde. */
 .fcard-img img,.fcard-img .ph-empty,.split-img img,.split-img .ph-empty,.why-img img,.why-img .ph-empty{clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%)}
 .fcard-r .fcard-img img,.fcard-r .fcard-img .ph-empty{clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 64px)}
-/* el ala: forma recortada, dorada, con brillo que la recorre */
-.ala,.ala-s{display:block;-webkit-mask:var(--ala-m) center/contain no-repeat;mask:var(--ala-m) center/contain no-repeat;
-  background:linear-gradient(105deg,#B89B62 0%,#CFB886 38%,#FFF4D6 50%,#CFB886 62%,#B89B62 100%) 120% 0/320% 100%}
-.bracket.ala{position:absolute;z-index:2;top:-30px;right:-26px;width:96px;aspect-ratio:941/809;pointer-events:none;
-  filter:drop-shadow(0 8px 10px rgba(14,26,20,.25));transform-origin:12% 10%;opacity:0;transform:translate(-60px,40px) rotate(-38deg) scale(.35)}
-/* al aparecer: el ala llega volando y se posa */
-.reveal.in .bracket.ala{animation:ala-llega 1.3s cubic-bezier(.2,.8,.2,1) .25s forwards,ala-brillo 9s ease-in-out calc(1.6s + var(--d,0s)) infinite,ala-aleteo 9s ease-in-out calc(1.6s + var(--d,0s)) infinite}
-@keyframes ala-llega{0%{opacity:0;transform:translate(-60px,40px) rotate(-38deg) scale(.35)}55%{opacity:1;transform:translate(6px,-6px) rotate(8deg) scale(1.06)}75%{transform:translate(0,0) rotate(-4deg) scale(.98)}100%{opacity:1;transform:none}}
-/* cada pocos segundos: un destello y un pequeño aleteo */
-@keyframes ala-brillo{0%,62%{background-position:120% 0}78%,100%{background-position:-20% 0}}
-@keyframes ala-aleteo{0%,62%,100%{transform:none}67%{transform:rotate(-12deg) scale(1.04)}72%{transform:rotate(5deg)}77%{transform:rotate(-6deg)}82%{transform:none}}
-.fcard-r .bracket.ala{right:auto;left:-26px}
-/* títulos: un ala pequeña cruza dejando un trazo dorado */
-.h-big,.h-mid{position:relative}
-.reveal .h-big::before,.reveal .h-mid::before{content:"";position:absolute;left:0;bottom:-14px;height:2px;width:72px;background:linear-gradient(90deg,#CFB886,rgba(207,184,134,0));transform:scaleX(0);transform-origin:left}
-.reveal .h-big::after,.reveal .h-mid::after{content:"";position:absolute;left:0;bottom:-21px;width:20px;height:17px;opacity:0;
-  -webkit-mask:var(--ala-m) center/contain no-repeat;mask:var(--ala-m) center/contain no-repeat;background:#CFB886}
-.reveal.in .h-big::before,.reveal.in .h-mid::before{animation:trazo 1.1s cubic-bezier(.3,.7,.2,1) .35s forwards}
-.reveal.in .h-big::after,.reveal.in .h-mid::after{animation:cruza 1.1s cubic-bezier(.3,.7,.2,1) .35s forwards}
-@keyframes trazo{to{transform:scaleX(1)}}
-@keyframes cruza{0%{opacity:0;transform:translate(-20px,8px) rotate(-30deg)}20%{opacity:1}100%{opacity:1;transform:translate(66px,0) rotate(0)}}
-.center .h-mid::before,.center .h-mid::after,.statement .h-mid::before{display:none}
-/* compañero de desplazamiento: el ala vuela por el borde mientras baja la página */
-.vuelo{position:fixed;right:22px;top:calc(var(--head) + 30px);bottom:40px;width:30px;z-index:40;pointer-events:none;opacity:0;transition:opacity .5s}
-body.scrolled .vuelo{opacity:1}
-.vuelo-track{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(207,184,134,.22);border-radius:2px;overflow:hidden}
-.vuelo-fill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(207,184,134,0),#CFB886);transform-origin:top;transform:scaleY(var(--p,0))}
-.vuelo-ala{position:absolute;left:-3px;top:0;width:36px;height:31px;transform:translateY(calc(var(--p,0) * (100cqh - 31px)))}
-.vuelo{container-type:size}
-.vuelo-ala .ala-s{width:100%;height:100%;transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 3px 5px rgba(14,26,20,.3))}
-.vuelo.flap .ala-s{animation:aleteo-vuelo .5s ease-in-out infinite,ala-brillo-r 1.4s linear infinite}
-@keyframes aleteo-vuelo{0%,100%{transform:rotate(var(--tilt,0deg)) scaleY(1)}50%{transform:rotate(var(--tilt,0deg)) scaleY(.72)}}
-@keyframes ala-brillo-r{from{background-position:120% 0}to{background-position:-20% 0}}
+.bracket{position:absolute;z-index:3;inset:-24px -14px -18px -14px;pointer-events:none}
+.bk{position:absolute}
+.bk-t{top:0;left:28%;width:32%;height:42px}
+.bk-b{bottom:0;left:0;width:46%;height:20px}
+.fcard-r .bk-b{left:auto;right:0;transform:scaleX(-1)}
+.split-img .bk-t,.why-img .bk-t{left:auto;right:6%}
+.split-img .bk-b,.why-img .bk-b{display:none}
+.bk i{position:absolute;background:var(--green);overflow:hidden}
+.bk .h{left:0;right:0;height:4px;transform:scaleX(0);transform-origin:left}
+.bk .v{top:0;bottom:0;width:4px;transform:scaleY(0);transform-origin:top}
+.bk-t .h{top:0}.bk-t .v{right:0}
+.bk-b .v{left:0}.bk-b .h{bottom:0}
+/* brillo de la estela cuando el ala vuelve a pasar */
+.bk i::after{content:"";position:absolute;inset:0;background:#7EE0A8;opacity:0}
+.bk-t .h::after,.bk-b .h::after{transform:scaleX(0);transform-origin:left}
+.bk-t .v::after,.bk-b .v::after{transform:scaleY(0);transform-origin:top}
+/* el ala */
+.w{position:absolute;display:block;width:34px;height:29px;opacity:0;pointer-events:none;
+  -webkit-mask:var(--ala-m) center/contain no-repeat;mask:var(--ala-m) center/contain no-repeat;
+  background:linear-gradient(105deg,#B89B62,#CFB886 40%,#FFF4D6 52%,#CFB886 64%,#B89B62);filter:drop-shadow(0 3px 4px rgba(14,26,20,.3))}
+.bk .w{left:0;top:0;margin:-15px 0 0 -17px}
+/* primera pasada al aparecer: el ala dibuja la línea */
+.reveal.in .bk-t .h{animation:bt-h 1.5s cubic-bezier(.45,.1,.4,1) .3s forwards}
+.reveal.in .bk-t .v{animation:bt-v 1.5s cubic-bezier(.45,.1,.4,1) .3s forwards}
+.reveal.in .bk-t .w{animation:bt-w 1.5s cubic-bezier(.45,.1,.4,1) .3s forwards,bt-wp 12s cubic-bezier(.45,.1,.4,1) calc(4s + var(--d,0s)) infinite}
+.reveal.in .bk-t .h::after{animation:bt-hp 12s cubic-bezier(.45,.1,.4,1) calc(4s + var(--d,0s)) infinite}
+.reveal.in .bk-t .v::after{animation:bt-vp 12s cubic-bezier(.45,.1,.4,1) calc(4s + var(--d,0s)) infinite}
+.reveal.in .bk-b .v{animation:bb-v 1.3s cubic-bezier(.45,.1,.4,1) .9s forwards}
+.reveal.in .bk-b .h{animation:bb-h 1.3s cubic-bezier(.45,.1,.4,1) .9s forwards}
+.reveal.in .bk-b .w{animation:bb-w 1.3s cubic-bezier(.45,.1,.4,1) .9s forwards,bb-wp 12s cubic-bezier(.45,.1,.4,1) calc(5.2s + var(--d,0s)) infinite}
+.reveal.in .bk-b .v::after{animation:bb-vp 12s cubic-bezier(.45,.1,.4,1) calc(5.2s + var(--d,0s)) infinite}
+.reveal.in .bk-b .h::after{animation:bb-hp 12s cubic-bezier(.45,.1,.4,1) calc(5.2s + var(--d,0s)) infinite}
+/* arriba: recorre la línea y baja por la esquina */
+@keyframes bt-h{0%{transform:scaleX(0)}62%,100%{transform:scaleX(1)}}
+@keyframes bt-v{0%,62%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes bt-w{0%{left:-6%;top:2px;opacity:0;transform:rotate(-10deg)}10%{opacity:1}62%{left:100%;top:2px;transform:rotate(0)}72%{transform:rotate(80deg)}88%{opacity:1}100%{left:100%;top:100%;opacity:0;transform:rotate(90deg)}}
+@keyframes bt-wp{0%{left:-6%;top:2px;opacity:0;transform:rotate(-10deg)}1.2%{opacity:1}7.4%{left:100%;top:2px;transform:rotate(0)}8.6%{transform:rotate(80deg)}10.5%{opacity:1}12%,100%{left:100%;top:100%;opacity:0;transform:rotate(90deg)}}
+@keyframes bt-hp{0%{transform:scaleX(0);opacity:1}7.4%{transform:scaleX(1);opacity:1}24%,100%{transform:scaleX(1);opacity:0}}
+@keyframes bt-vp{0%,7.4%{transform:scaleY(0);opacity:1}12%{transform:scaleY(1);opacity:1}26%,100%{transform:scaleY(1);opacity:0}}
+/* abajo: baja por el lateral y sigue por la línea */
+@keyframes bb-v{0%{transform:scaleY(0)}30%,100%{transform:scaleY(1)}}
+@keyframes bb-h{0%,30%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes bb-w{0%{left:2px;top:-30%;opacity:0;transform:rotate(90deg)}10%{opacity:1}30%{left:2px;top:100%;transform:rotate(90deg)}40%{transform:rotate(0)}88%{opacity:1}100%{left:104%;top:100%;opacity:0;transform:rotate(0)}}
+@keyframes bb-wp{0%{left:2px;top:-30%;opacity:0;transform:rotate(90deg)}1.1%{opacity:1}3.3%{left:2px;top:100%;transform:rotate(90deg)}4.4%{transform:rotate(0)}9.7%{opacity:1}11%,100%{left:104%;top:100%;opacity:0;transform:rotate(0)}}
+@keyframes bb-vp{0%{transform:scaleY(0);opacity:1}3.3%{transform:scaleY(1);opacity:1}20%,100%{transform:scaleY(1);opacity:0}}
+@keyframes bb-hp{0%,3.3%{transform:scaleX(0);opacity:1}11%{transform:scaleX(1);opacity:1}26%,100%{transform:scaleX(1);opacity:0}}
+/* la onda de las noticias: el ala la recorre y la va dibujando */
+.wave-w{left:0;top:0;margin:-15px 0 0 -17px;width:38px;height:32px}
 @media (max-width:820px){
-  .bracket.ala,.fcard-r .bracket.ala{width:66px;top:-20px;right:-12px;left:auto}
-  .fcard-r .fcard-img img,.fcard-r .fcard-img .ph-empty{clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%)}
-  .vuelo{right:6px;width:22px}
-  .vuelo-ala{width:24px;height:21px;left:-1px;transform:translateY(calc(var(--p,0) * (100cqh - 21px)))}
+  .fcard-r .bk-b{left:0;right:auto;transform:none}
+  .w{width:26px;height:22px}.bk .w{margin:-11px 0 0 -13px}
 }
 @media (prefers-reduced-motion:reduce){
-  .bracket.ala{opacity:1;transform:none;animation:none!important}
-  .vuelo.flap .ala-s{animation:none}
-  .reveal .h-big::before,.reveal .h-mid::before{transform:none;animation:none!important}
-  .reveal .h-big::after,.reveal .h-mid::after{display:none}
+  .bk .h,.bk .v{transform:none!important;animation:none!important}
+  .bk .w,.bk i::after,.wave-w{display:none}
 }
