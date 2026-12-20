@@ -191,11 +191,12 @@ def service(s):
 {other_services(s['id'])}
 </main>'''
 
+SVC_IMG = {'seguridad': ('gs-tres', 'center 30%'), 'auxiliares': ('gg-conserje-1', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
 TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 40%')]
 
 def sector_page(s):
     names = {x['id']: x['name'] for x in SERVICES}
-    cards = ''.join(f'''<a class="sec-svc" href="#/{sid}"><span class="sec-svc-n">{i+1:02d}</span><b>{t}</b><p>{d}</p><span class="more">Ver servicio {ARROW}</span></a>''' for i, (sid, t, d) in enumerate(s['svcs']))
+    cards = ''.join(f'''<a class="sec-svc" href="#/{sid}">{img(SVC_IMG[sid], '')}<span class="sec-svc-sh"></span><b>{t}</b><span class="sec-svc-go">{ARROW}</span></a>''' for i, (sid, t, d) in enumerate(s['svcs']))
     why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
@@ -203,7 +204,7 @@ def sector_page(s):
 {page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)])}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>Servicios para {s['name'].lower()}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
-<section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Lo que hacemos en {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
+<section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Soluciones integrales para {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
 <div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(TEAM[SECTORS_FULL.index(s) % len(TEAM)], '')}<span class="why-bar"></span></div></div></section>
 {contact_form()}
