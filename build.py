@@ -45,6 +45,9 @@ def ico(name):
 def car_nav(center=False):
     return f'''<div class="car-nav{' center' if center else ''}"><button class="car-prev" type="button" aria-label="Anterior">{ARROW}</button><div class="car-dots"></div><button class="car-next" type="button" aria-label="Siguiente">{ARROW}</button></div>'''
 
+def cname(c, tag='p'):
+    return f'<span class="cn"><img class="cn-logo" src="assets/{c["circ"]}.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx"><b>{c["name"]}</b><small>{c["short"]}</small></span></span>'
+
 def link(r): return f'#/{r}' if r != 'home' else '#/'
 
 # ---------------------------------------------------------------- cabecera
@@ -122,18 +125,18 @@ def other_services(cur):
 # ---------------------------------------------------------------- inicio
 def home():
     banners = [
-      ('logo-gs', 'Vigilantes de seguridad', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
-      ('logo-gg', 'Su evento, de principio a fin', 'control de accesos, seguridad, montaje y parking', ('gs-confeti', 'center 40%'), 'eventos'),
-      ('logo-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
-      ('logo-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
+      ('circ-gs', 'Vigilantes de seguridad', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
+      ('circ-gg', 'Su evento, de principio a fin', 'control de accesos, seguridad, montaje y parking', ('gs-confeti', 'center 40%'), 'eventos'),
+      ('circ-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
+      ('circ-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
     ]
-    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><img class="banner-logo" src="assets/{lg}.webp" alt="" loading="lazy"/><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
+    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i) for i, c in enumerate(COMPANIES))
     svc = ''.join(card(s['photo'], s['name'], s['card'], f'#/{s["id"]}', i=i) for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
-    logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}"><img src="assets/{c["logo"]}.webp" alt="{c["name"]}" loading="lazy"/></a>' for c in COMPANIES)
+    logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro">{CARET} SCROLL</a></section>
 <section class="video-band" id="intro">{img(('hero-poster', 'center 45%'), 'Personal de Grupo Green en un evento', 'vb-img')}<div class="vb-sh"></div><p class="vb-cap">Estar cerca de usted es conocer su día a día, sus necesidades y su forma de trabajar.</p></section>
@@ -186,7 +189,7 @@ def service(s):
 
 # ---------------------------------------------------------------- otras páginas
 def grupo():
-    comp = ''.join(f'''<a class="comp" href="#/{c["link"]}"><div class="comp-logo"><img src="assets/{c["logo"]}.webp" alt="{c["name"]}" loading="lazy"/></div><p class="comp-k">{c["short"]}</p><p>{c["text"]}</p><span class="more">Ver servicios {ARROW}</span></a>''' for c in COMPANIES)
+    comp = ''.join(f'''<a class="comp" href="#/{c["link"]}">{cname(c)}<p>{c["text"]}</p><span class="more">Ver servicios {ARROW}</span></a>''' for c in COMPANIES)
     vals = [('Cercanía', 'Relaciones cercanas y de confianza.'), ('Responsabilidad', 'Trabajo ético y sostenible.'), ('Transparencia', 'Comunicación abierta y sincera.'),
             ('Compromiso', 'Con la tranquilidad de nuestros clientes.'), ('Seriedad', 'Un servicio eficaz y de calidad.'), ('Formación', 'Personal motivado y en formación continua.')]
     v = ''.join(f'<div class="val"><b>{i+1:02d}</b><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(vals))
@@ -248,13 +251,14 @@ def legal():
 
 def footer():
     svc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
+    comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in c["offer"])}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
+<div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>Grupo Green</b><small>Un grupo, cuatro empresas</small></span></a><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
 <div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">El grupo</a></li><li><a href="#/actualidad">Actualidad</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul>
 <p class="ft-call">Si tiene alguna pregunta, llámenos al <a href="tel:{PHONE_TEL}"><b>{PHONE}</b></a></p></div>
-</div><div class="wrap ft-bottom"><span>© 2026 Grupo Green · Green Group Serveis Integrals S.L.</span><span><a href="#/aviso-legal">Aviso legal</a><a href="#/aviso-legal">Política de privacidad</a><a href="#/aviso-legal">Uso de cookies</a></span></div></footer>'''
+</div><div class="wrap ft-comps"><p class="ft-h">Empresas del grupo</p><div class="ft-comps-grid">{comps}</div></div><div class="wrap ft-bottom"><span>© 2026 Grupo Green · Green Group Serveis Integrals S.L.</span><span><a href="#/aviso-legal">Aviso legal</a><a href="#/aviso-legal">Política de privacidad</a><a href="#/aviso-legal">Uso de cookies</a></span></div></footer>'''
 
 # ---------------------------------------------------------------- montaje
 def build():

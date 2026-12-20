@@ -81,13 +81,13 @@ SERVICES = [
 ]
 
 COMPANIES = [
-  dict(name='Green Group', short='Servicios auxiliares', logo='logo-gg', photo=('gg-malalts', 'center 60%'),
+  dict(name='Green Group', short='Servicios auxiliares', logo='logo-gg', circ='circ-gg', offer=['Controladores de acceso','Auxiliares de servicio','Portería y conserjería','Parking'], photo=('gg-malalts', 'center 60%'),
        text='Controladores de acceso, auxiliares de servicio, portería, conserjería y parking.', link='auxiliares'),
-  dict(name='Green Seguridad', short='Seguridad privada', logo='logo-gs', photo=('gs-dos', 'center 25%'),
+  dict(name='Green Seguridad', short='Seguridad privada', logo='logo-gs', circ='circ-gs', offer=['Vigilantes de seguridad','Seguridad para empresas','Seguridad en eventos'], photo=('gs-dos', 'center 25%'),
        text='Empresa de seguridad privada autorizada, con nº de inscripción RSP 2026/003.', link='seguridad'),
-  dict(name='City Serveis', short='Servicios de limpieza', logo='logo-city', photo=('gg-limpieza', 'center 35%'),
+  dict(name='City Serveis', short='Servicios de limpieza', logo='logo-city', circ='circ-city', offer=['Limpieza de oficinas','Limpieza de comunidades','Limpieza de cristales','Limpieza de eventos'], photo=('gg-limpieza', 'center 35%'),
        text='Limpieza de oficinas, comunidades, cristales y eventos.', link='limpieza'),
-  dict(name='Trego Group', short='Servicios integrales', logo='logo-trego', photo=None,
+  dict(name='Trego Group', short='Servicios integrales', logo='logo-trego', circ='circ-trego', offer=['Personal de montaje','Jardinería','Mantenimiento de instalaciones'], photo=None,
        text='Personal de montaje, jardinería y mantenimiento de instalaciones.', link='mantenimiento'),
 ]
 
