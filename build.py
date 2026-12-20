@@ -214,10 +214,21 @@ def grupo():
 </div><p class="center-cta"><a class="btn" href="mailto:{EMAIL}?subject=Curr%C3%ADculum">ENVIAR MI CURRÍCULUM</a></p></div></section>
 </main>'''
 
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+def blog_months():
+    groups = {}
+    for p in BLOG: groups.setdefault(p['date'][:7], []).append(p)
+    out = ''
+    for ym in sorted(groups, reverse=True):
+        y, m = ym.split('-')
+        out += f'''<section class="press press-month reveal"><div class="wrap"><h2 class="press-mh">{MESES[int(m)-1].capitalize()} de {y}</h2><div class="press-row press-4">{''.join(news_card(p) for p in groups[ym])}</div></div></section>'''
+    return out
+
 def actualidad():
     return f'''<main class="view" id="view-actualidad" data-title="Blog · Grupo Green" hidden>
-{page_head('Blog', 'Noticias de Grupo Green y del sector de la seguridad y los servicios auxiliares.', ('gs-ig-festival', 'center 30%'), [('Inicio', '#/'), ('Blog', None)])}
-<section class="press reveal"><div class="wrap"><div class="press-row press-all">{''.join(news_card(p) for p in BLOG)}</div></div></section>
+{page_head('Blog', 'Actualidad de la industria, las grandes empresas y los hoteles, y cómo le ayudamos con limpieza, seguridad privada y mantenimiento.', ('hero-14', 'center 40%'), [('Inicio', '#/'), ('Blog', None)])}
+{blog_months()}
 </main>'''
 
 def post(p):

@@ -1,84 +1,6 @@
 {
- "_nota": "Blog de GreenGroup (part gg) y de Green Seguridad (part gs). Una entrada nueva cada lunes. Para añadir una: copia un bloque, cambia id (gb/sb + fecha AAAAMMDD), slug, fecha, título, resumen, foto y texto.",
+ "_nota": "Blog de Grupo Green. Lunes: limpieza (City Serveis). Martes: seguridad privada (Green Seguridad). Miércoles: ingeniería y mantenimiento (Trego Group). Temas: grandes empresas, industria y hoteles. id = lb/sb/mb + fecha AAAAMMDD.",
  "posts": [
-  {
-   "id": "gb20261214",
-   "part": "gg",
-   "date": "2026-12-14",
-   "slug": "cenas-de-empresa-y-fin-de-ano-control-de-acceso",
-   "title": "Celebraciones navideñas, cenas de empresa y Fin de Año: cómo preparar el acceso a sus fiestas",
-   "excerpt": "Llegan las semanas con más celebraciones del año. Le contamos qué conviene tener previsto en la puerta y en la sala para que la fiesta salga bien.",
-   "img": "gg-lasala",
-   "pos": "center 45%",
-   "body": [
-    "Diciembre es el mes de las cenas de empresa, las fiestas en salas y restaurantes y, para cerrar, las fiestas de Nochevieja. En Barcelona, la gran fiesta de Fin de Año se celebra el 31 de diciembre en Montjuïc, con música, pirotecnia y drones, y el año pasado reunió a más de 100.000 personas con controles de aforo y de acceso en la zona.",
-    "Los locales también están en el punto de mira: durante la campaña de Navidad, la Guardia Urbana refuerza las inspecciones en locales de ocio para comprobar que se cumplen las condiciones de seguridad, como el aforo y el personal de control de acceso.",
-    "Si organiza una cena de empresa o una fiesta, conviene tener claras tres cosas: cuántas personas espera y cuál es el aforo del espacio, quién controla la entrada (invitaciones, listas y edad mínima) y quién atiende dentro (guardarropa, información, orden en las salidas). Para la puerta de un local de ocio, el personal debe tener el carné de controlador de acceso en vigor.",
-    "En GreenGroup ponemos a su disposición controladores de acceso habilitados y auxiliares de servicios para sus celebraciones. Estas fechas se llenan rápido: cuéntenos su evento cuanto antes y le preparamos el equipo que necesita."
-   ],
-   "sources": [
-    [
-     "Qué.es: la Nochevieja 2026 en Barcelona, en Montjuïc",
-     "https://www.que.es/2026/12/09/nochevieja-barcelona-2026/"
-    ],
-    [
-     "Ajuntament de Barcelona: refuerzo de los servicios municipales por Fin de Año",
-     "https://www.barcelona.cat/infobarcelona/es/tema/navidad/refuerzo-de-los-servicios-municipales-por-fin-de-ano_1586848.html"
-    ],
-    [
-     "Guardia Urbana de Barcelona: inspecciones en locales durante la Navidad",
-     "https://ajuntament.barcelona.cat/guardiaurbana/en/noticia/1587388"
-    ]
-   ]
-  },
-  {
-   "id": "sb20261214",
-   "part": "gs",
-   "date": "2026-12-14",
-   "slug": "vacaciones-de-navidad-instalaciones-vacias",
-   "title": "Vacaciones de Navidad: cómo proteger las instalaciones que se quedan vacías",
-   "excerpt": "Oficinas cerradas, naves sin actividad y vecinos de viaje. Le explicamos cómo reforzar la seguridad durante las fiestas.",
-   "img": "gs-ig-noche",
-   "pos": "center 50%",
-   "body": [
-    "Con las fiestas, muchas oficinas cierran unos días, las naves reducen su actividad y en las comunidades hay más pisos vacíos porque los vecinos se van de viaje. Son justo las situaciones que más aprovechan quienes buscan cometer robos.",
-    "Las autoridades también refuerzan su presencia: los Mossos d'Esquadra han activado su plan de Navidad para reforzar la seguridad ciudadana en Cataluña durante estas semanas, y las grandes celebraciones como la Nochevieja cuentan con dispositivos especiales. Aun así, la vigilancia de cada instalación sigue dependiendo de cada empresa o comunidad.",
-    "Algunas medidas sencillas ayudan mucho: revisar que alarmas y cámaras funcionan antes del cierre, dejar claro quién tiene llaves y quién puede entrar, no anunciar en redes que el edificio estará vacío y programar rondas de vigilancia en las noches y los días festivos.",
-    "En Green Seguridad le ayudamos a cubrir estas fechas con vigilantes de seguridad habilitados: servicios puntuales para los días de cierre, rondas en naves y polígonos o refuerzo en comunidades y urbanizaciones. Cuéntenos su caso y le preparamos una propuesta para las fiestas."
-   ],
-   "sources": [
-    [
-     "Diari de Tarragona: los Mossos activan el plan de Navidad",
-     "https://www.diaridetarragona.com/catalunya/246848/mossos-activa-plan-navidad-reforzar-seguridad-ciudadana-movilidad-catalunya.html"
-    ],
-    [
-     "Ara: así se preparan los dispositivos de seguridad para Nochevieja y Reyes",
-     "https://es.ara.cat/sociedad/sucesos/preparan-dispositivos-seguridad-nochevieja-reyes-ponernos-peor-escenario_1_5604294.html"
-    ]
-   ]
-  },
-  {
-   "id": "gb20261207",
-   "part": "gg",
-   "date": "2026-12-07",
-   "slug": "falta-de-controladores-de-acceso",
-   "title": "Falta de controladores de acceso: por qué cuesta cubrir la puerta",
-   "excerpt": "El ocio nocturno y los eventos necesitan cada vez más controladores habilitados, y no siempre hay personal disponible. Le contamos por qué pasa y cómo prepararse para las fechas fuertes.",
-   "img": "gg-azul",
-   "pos": "center 70%",
-   "body": [
-    "En los últimos meses, asociaciones de ocio nocturno de varias ciudades han avisado de lo mismo: cuesta encontrar controladores de acceso habilitados. En Madrid, por ejemplo, los empresarios de la noche reclamaron durante meses una nueva convocatoria del examen oficial, porque sin ese certificado nadie puede trabajar en la puerta de un local.",
-    "El problema no es solo de las discotecas. Un local grande necesita varios controladores solo en la entrada principal, y otros tantos dentro. A eso se suman conciertos, fiestas privadas, ferias y eventos de empresa, que se concentran en las mismas fechas: Navidad, fin de año y temporada de verano.",
-    "Un controlador de acceso no es un portero improvisado. Necesita su habilitación oficial, conocer la normativa de espectáculos y actividades recreativas de su comunidad, saber gestionar el aforo y tratar con el público con calma y respeto. Formar a alguien lleva tiempo, y por eso conviene planificar.",
-    "Nuestro consejo: si tiene un local o un evento en las próximas semanas, reserve el personal con antelación, indique cuántas personas espera y en qué horario, y pida que el equipo conozca el espacio antes del primer día. En GreenGroup trabajamos con controladores habilitados y preparamos cada servicio con usted."
-   ],
-   "sources": [
-    [
-     "El Español: la crisis de controladores de acceso en el ocio nocturno madrileño (mayo de 2026)",
-     "https://www.elespanol.com/madrid/ocio/20260530/antonio-sufre-crisis-porteros-discoteca-falta-personal-dificil-cubrir-vacante/1003744263792_0.amp.html"
-    ]
-   ]
-  },
   {
    "id": "gb20261130",
    "part": "gg",
@@ -128,54 +50,6 @@
    ]
   },
   {
-   "id": "sb20261207",
-   "part": "gs",
-   "date": "2026-12-07",
-   "slug": "vigilantes-de-seguridad-en-navidad",
-   "title": "Vigilantes en Navidad: cómo reforzar la seguridad de comercios y eventos",
-   "excerpt": "Más público, más horas de apertura y más eventos. Repasamos qué conviene revisar antes de las fiestas y cuándo tiene sentido contar con vigilantes de seguridad.",
-   "img": "gs-pirotecnia",
-   "pos": "center 62%",
-   "body": [
-    "Diciembre es el mes con más movimiento del año: centros comerciales llenos, tiendas con horarios ampliados, cenas de empresa, mercados navideños y fiestas de fin de año. Todo eso aumenta el riesgo de hurtos, aglomeraciones e incidentes.",
-    "Antes de las fiestas conviene revisar tres cosas: los puntos de entrada y salida, los momentos del día con más afluencia y qué haría su equipo ante un incidente. Con esa información es fácil decidir si basta con reforzar la atención al público o si hace falta seguridad privada.",
-    "Cuando hay que proteger personas, bienes o dinero, prevenir delitos o actuar ante ellos, la tarea corresponde a vigilantes de seguridad habilitados por el Ministerio del Interior y contratados a través de una empresa de seguridad autorizada. Es lo que marca la Ley 5/2014 de Seguridad Privada.",
-    "En Green Seguridad preparamos dispositivos para comercios, empresas y eventos, desde un vigilante en la entrada hasta equipos completos para grandes celebraciones. Si quiere reforzar su seguridad estas fiestas, pídanos presupuesto con tiempo."
-   ],
-   "sources": [
-    [
-     "BOE: Ley 5/2014, de 4 de abril, de Seguridad Privada",
-     "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3649"
-    ]
-   ]
-  },
-  {
-   "id": "sb20261130",
-   "part": "gs",
-   "date": "2026-11-30",
-   "slug": "reglamento-de-seguridad-privada-pendiente",
-   "title": "El sector de la seguridad privada sigue esperando su nuevo reglamento",
-   "excerpt": "La Ley de Seguridad Privada es de 2014, pero buena parte de su desarrollo sigue dependiendo de un reglamento de 1994. Le contamos por qué el sector pide actualizarlo.",
-   "img": "gs-ig-lobby",
-   "pos": "center 40%",
-   "body": [
-    "La seguridad privada en España se rige por la Ley 5/2014, de 4 de abril. Sin embargo, el reglamento que la desarrolla en muchos aspectos sigue siendo el de 1994, aprobado cuando la tecnología y la forma de trabajar del sector eran muy distintas.",
-    "Expertos y profesionales llevan tiempo pidiendo un reglamento nuevo. Señalan que, a fecha de este año, seguía sin aprobarse, y que eso deja zonas grises en temas como la videovigilancia, el uso de nuevas tecnologías o algunas sanciones.",
-    "Mientras tanto, el Ministerio del Interior sigue regulando aspectos concretos mediante órdenes y resoluciones, como las pruebas de aptitud psicofísica o la habilitación de los instructores de tiro, publicadas en el BOE a lo largo de 2026.",
-    "Para quien contrata seguridad, lo importante no cambia: exigir vigilantes habilitados, una empresa autorizada e inscrita en el registro, y un servicio bien planificado. En Green Seguridad seguimos la normativa al día para que tú no tengas que hacerlo."
-   ],
-   "sources": [
-    [
-     "Escudo Digital: España protege el presente con leyes del pasado en seguridad privada",
-     "https://www.escudodigital.com/expertos/opinion/espana-protege-el-presente-con-leyes-del-pasado-en-seguridad-privada.html"
-    ],
-    [
-     "BOE: Orden INT/25/2026 sobre la habilitación de instructor de tiro",
-     "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-1681-consolidado.pdf"
-    ]
-   ]
-  },
-  {
    "id": "sb20261123",
    "part": "gs",
    "date": "2026-11-23",
@@ -198,6 +72,346 @@
     [
      "Iberley: publicado el nuevo convenio de empresas de seguridad 2026-2030",
      "https://www.iberley.es/noticias/publicado-nuevo-convenio-colectivo-estatal-empresas-seguridad-2026-2030-36359"
+    ]
+   ]
+  },
+  {
+   "id": "lb20261123",
+   "part": "gg",
+   "date": "2026-11-23",
+   "slug": "hoteles-en-maximos-limpieza-de-habitaciones",
+   "title": "Hoteles en máximos: la limpieza, clave para mantener la nota del cliente",
+   "excerpt": "Los hoteles catalanes encadenan récords de viajeros. Con las habitaciones llenas, la limpieza y el housekeeping marcan la diferencia en cada estancia.",
+   "img": "hero-13",
+   "pos": "center 50%",
+   "body": [
+    "Los hoteles de Cataluña viven una racha histórica. En marzo de 2026 recibieron 1,56 millones de viajeros, la cifra más alta registrada para ese mes, y sumaron doce meses seguidos de récords interanuales. En octubre se supo que, por primera vez, la ocupación hotelera catalana superaba los 50 millones de pernoctaciones en los nueve primeros meses del año.",
+    "Barcelona, además, lidera la rentabilidad hotelera en España con un mercado muy limitado en número de establecimientos: unos 680 hoteles y 88.000 camas, según el informe de Colliers. Con menos margen para crecer, cada habitación tiene que rendir al máximo, y eso pasa por rotarla rápido y bien.",
+    "Con ocupaciones tan altas, la limpieza deja de ser una tarea de fondo. Un retraso en el repaso de habitaciones retrasa las entradas, y un detalle mal resuelto en el baño o en la moqueta acaba en una mala reseña. Por eso cada vez más hoteles apoyan a su propio equipo con personal externo en temporada alta, fines de semana de congreso o para limpiezas a fondo de zonas comunes.",
+    "En City Serveis, la empresa de limpieza de Grupo Green, ofrecemos housekeeping, limpieza de zonas comunes y limpiezas puntuales para hoteles, adaptadas a su ocupación. Cuéntenos sus picos de trabajo y le preparamos un equipo a medida."
+   ],
+   "sources": [
+    [
+     "ARA: los viajeros en hoteles en marzo superan todos los récords",
+     "https://es.ara.cat/economia/viajeros-hoteles-marzo-superan-records_1_5716653.html"
+    ],
+    [
+     "ARA: récord de ocupación hotelera en Cataluña pese a la subida de precios",
+     "https://en.ara.cat/economy/hotel-occupancy-records-in-catalonia-despite-the-increase-in-prices_1_5888094.html"
+    ],
+    [
+     "Hosteltur: Madrid gana músculo hotelero y Barcelona resiste en rentabilidad",
+     "https://www.hosteltur.com/177091_madrid-gana-musculo-hotelero-y-barcelona-resiste-en-rentabilidad.html"
+    ]
+   ]
+  },
+  {
+   "id": "sb20261124",
+   "part": "gs",
+   "date": "2026-11-24",
+   "slug": "robos-en-poligonos-industriales-cataluna",
+   "title": "Robos en polígonos industriales: por qué las naves vuelven a estar en el punto de mira",
+   "excerpt": "Los Mossos han desarticulado este año varios grupos que robaban en naves de toda Cataluña. Repasamos qué está pasando y cómo proteger una instalación industrial.",
+   "img": "hero-08",
+   "pos": "center 50%",
+   "body": [
+    "Los polígonos industriales siguen siendo un objetivo frecuente. En junio, los Mossos d'Esquadra desarticularon en Valls un grupo de cuatro hombres que robaba con fuerza en empresas de polígonos del Alt Camp, la Conca de Barberà, el Tarragonès, el Baix Llobregat y el Penedès. En abril cayó otra red a la que se atribuyen 17 robos en 2025, la mayoría en el polígono de la Zona Franca de Barcelona.",
+    "El metal es otro gran reclamo. El 19 de noviembre los Mossos pusieron en marcha el primer gran operativo en toda Cataluña para registrar chatarrerías y puntos de recogida en busca de cobre robado, con 29 negocios inspeccionados.",
+    "Las naves tienen puntos débiles conocidos: amplios perímetros, mucho tiempo vacías por la noche y los fines de semana, y mercancía fácil de cargar en una furgoneta. Las medidas que más funcionan combinan cierres y alarmas con presencia: rondas de vigilancia, control de los accesos de camiones y una respuesta rápida cuando salta un aviso.",
+    "En Green Seguridad, empresa de seguridad privada autorizada, diseñamos servicios de vigilancia para naves, almacenes y polígonos: vigilantes fijos, rondas nocturnas y control de accesos. Le ayudamos a revisar los puntos débiles de su instalación sin compromiso."
+   ],
+   "sources": [
+    [
+     "Diari Més: desarticulan un grupo dedicado a robos en polígonos de toda Cataluña",
+     "https://www.diarimes.com/es/camp-tarragona/260615/desarticulan-tarragona-grupo-dedicado-robos-fuerza-poligonos-toda-cataluna_223875.html"
+    ],
+    [
+     "APD: 191 detenciones previas y 17 robos en 2025, así cayó la red de la Zona Franca",
+     "https://www.apd.cat/en/barcelona/191-previous-arrests-and-17-robberies-in-2025-this-is-how-the-network-that-operated-in-the-free-zone-fell_5993_102.html"
+    ],
+    [
+     "ARA: los Mossos registran puntos limpios de toda Cataluña en busca de cobre robado",
+     "https://es.ara.cat/sociedad/sucesos/cerco-ladrones-cobre-mossos-registran-fondo-desguaces-cataluna_1_5916274.html"
+    ]
+   ]
+  },
+  {
+   "id": "mb20261125",
+   "part": "gg",
+   "date": "2026-11-25",
+   "slug": "legionela-hoteles-mantenimiento",
+   "title": "Legionela en hoteles: el mantenimiento que la ley exige y que no se puede dejar para verano",
+   "excerpt": "El Real Decreto 487/2022 hace responsable al titular de cada instalación de agua. Para un hotel, el plan de prevención y su mantenimiento son obligatorios todo el año.",
+   "img": "hero-05",
+   "pos": "center 50%",
+   "body": [
+    "La prevención de la legionela en España se rige por el Real Decreto 487/2022, en vigor desde el 2 de enero de 2023 y modificado en 2024 por el Real Decreto 614/2024. Afecta a las instalaciones que usan agua y pueden generar aerosoles: torres de refrigeración, agua caliente y fría sanitaria, spas, jacuzzis y fuentes, entre otras.",
+    "La norma es clara en un punto: el titular de la instalación es el responsable de cumplirla. En un hotel eso incluye el plan de prevención y control, las revisiones, las limpiezas y desinfecciones periódicas, y el registro de todo lo que se hace. La propia norma recuerda que una instalación mal diseñada, sin mantenimiento o con un mantenimiento inadecuado favorece la presencia de la bacteria.",
+    "Los vasos de hidromasaje y las piscinas con chorros o burbujas también entran en la norma, y conviven con la normativa de piscinas. En hoteles con spa, gimnasio o zonas de aguas, el calendario de mantenimiento tiene que estar al día también en invierno, cuando baja la ocupación pero no el riesgo.",
+    "En Trego Group, la empresa de servicios integrales de Grupo Green, nos ocupamos del mantenimiento de instalaciones de hoteles y edificios: revisiones periódicas, pequeñas reparaciones y coordinación con las empresas especializadas en tratamientos. Le ayudamos a tener el mantenimiento en orden."
+   ],
+   "sources": [
+    [
+     "BOE: Real Decreto 487/2022, prevención y control de la legionelosis",
+     "https://www.boe.es/eli/es/rd/2022/06/21/487"
+    ],
+    [
+     "BOE: Real Decreto 614/2024, que modifica el Real Decreto 487/2022",
+     "https://www.boe.es/eli/es/rd/2024/07/02/614"
+    ],
+    [
+     "Ayuntamiento de Madrid: vasos con aerosolización y cumplimiento normativo",
+     "https://www.madrid.es/UnidadesDescentralizadas/Salud/ContenidosBasicos/Entidades/Ficheros/INF25074-Vasos-con-aerosolizacion-Cumplimiento-normativo.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "lb20261130",
+   "part": "gg",
+   "date": "2026-11-30",
+   "slug": "limpieza-industrial-seguridad-alimentaria",
+   "title": "Limpieza industrial en la industria alimentaria: cuando la higiene protege la marca",
+   "excerpt": "En una fábrica de alimentos, una limpieza mal hecha puede acabar en un problema sanitario y en una reclamación. El sector apuesta por procesos medibles y verificados.",
+   "img": "hero-06",
+   "pos": "center 50%",
+   "body": [
+    "En la industria alimentaria la limpieza no es solo una cuestión de imagen. Un fallo de higiene puede provocar una contaminación, una retirada de producto o una reclamación que dañe a la marca. Por eso los fabricantes revisan cada vez más cómo limpian y cómo demuestran que lo han hecho bien.",
+    "Los especialistas del sector coinciden en que la limpieza eficaz no depende de un único producto. Requiere diseño higiénico, equipos adecuados, formación del personal, controles y pruebas de que las medidas funcionan. Algunas plantas ya utilizan herramientas para hacer visibles los biofilms y comprobar la limpieza después de cada turno.",
+    "Los sistemas automáticos, como la limpieza in situ de circuitos y depósitos, ayudan a mantener los niveles de higiene exigidos y a proteger al fabricante frente a reclamaciones. Pero siguen necesitando personas que limpien a fondo las zonas que las máquinas no alcanzan: suelos, paredes, techos, vestuarios y zonas de paso.",
+    "En City Serveis trabajamos en limpieza industrial con protocolos por zonas, productos adecuados a cada superficie y registro de cada intervención. Si su planta necesita reforzar la limpieza o cubrir turnos, hablemos."
+   ],
+   "sources": [
+    [
+     "Alimarket: seguridad en la industria alimentaria, cuestión de higiene",
+     "https://www.alimarket.es/nonfood/informe_amp/309583/seguridad-en-la-industria-alimentaria--cuestion-de-higiene"
+    ],
+    [
+     "Alimarket: BioDtex, la lámpara que hace visibles los biofilms",
+     "https://www.alimarket.es/alimentacion/noticia/433384/bisdetection-refuerza-la-lucha-contra-la-listeria-con-biodtex--la-lampara-que-hace-visibles-los-biofilms"
+    ],
+    [
+     "Interempresas: los procesos de limpieza fiables reducen el riesgo de siniestros",
+     "https://www.interempresas.net/Energia/628286-Los-procesos-de-limpieza-fiables-reducen-el-riesgo-de-siniestros.html"
+    ]
+   ]
+  },
+  {
+   "id": "sb20261201",
+   "part": "gs",
+   "date": "2026-12-01",
+   "slug": "robo-de-cobre-plantas-solares-y-eolicas",
+   "title": "Robo de cobre en plantas solares y parques eólicos: un riesgo que crece con el precio del metal",
+   "excerpt": "El cobre se ha revalorizado cerca de un 45 % desde 2024 y las instalaciones energéticas se han convertido en objetivo de bandas organizadas. Así se protegen.",
+   "img": "hero-02",
+   "pos": "center 50%",
+   "body": [
+    "El robo de cobre ya no se limita a las vías del tren. En julio, la Guardia Civil desarticuló en Sevilla un grupo que robaba cableado en plantas fotovoltaicas: entraban de noche rompiendo el vallado y, antes de actuar, inutilizaban los sistemas de seguridad de las plantas. En Cataluña, los Mossos atribuyeron en octubre doce robos en parques eólicos de Tarragona, Lleida, Castellón y Zaragoza a un mismo grupo.",
+    "Los datos muestran la tendencia. Adif presentó 409 denuncias por robo de cable en el primer semestre de 2026, casi tantas como en todo 2025, y Cataluña concentró el 37,8 %. Los regantes calculan que el coste de los robos en sus instalaciones se ha duplicado, con un cobre que se ha revalorizado cerca de un 45 % desde 2024.",
+    "Las plantas solares suelen estar lejos de los núcleos urbanos, con poca circulación y grandes perímetros. Las cámaras y alarmas son necesarias, pero si los ladrones las neutralizan, lo que marca la diferencia es la respuesta: vigilancia presencial, rondas y verificación rápida de cada aviso.",
+    "En Green Seguridad, empresa de seguridad privada autorizada, ofrecemos vigilancia para instalaciones energéticas e industriales: rondas, vigilantes en los periodos de más riesgo y apoyo a los sistemas electrónicos. Analizamos su instalación y le proponemos un plan a medida."
+   ],
+   "sources": [
+    [
+     "Ministerio del Interior: recuperadas dos toneladas de cobre en plantas fotovoltaicas de Sevilla",
+     "https://www.interior.gob.es/opencms/es/detalle/articulo/Recuperadas-dos-toneladas-de-cobre-y-250-kilos-de-cable-solar-estanado-en-Sevilla/"
+    ],
+    [
+     "Diari de Tarragona: así se han especializado los ladrones de cobre en Tarragona",
+     "https://www.diaridetarragona.com/sucesos/273859/farolas-aerogeneradores-asi-han-especializado-ladrones-cobre-tarragona.html"
+    ],
+    [
+     "Agronews: los robos de cobre en los regadíos duplican su coste",
+     "https://www.agronewscastillayleon.com/los-robos-de-cobre-en-los-regadios-duplican-su-coste-y-dejan-danos-de-hasta-200-000-euros"
+    ]
+   ]
+  },
+  {
+   "id": "mb20261202",
+   "part": "gg",
+   "date": "2026-12-02",
+   "slug": "mantenimiento-predictivo-industria",
+   "title": "Mantenimiento predictivo: la fábrica del futuro también se avería",
+   "excerpt": "La inteligencia artificial promete anticipar las averías, pero muchas empresas aún gestionan el mantenimiento en papel. El primer paso es ordenar lo que ya se hace.",
+   "img": "hero-14",
+   "pos": "center 50%",
+   "body": [
+    "La inteligencia artificial está entrando en las fábricas para anticipar fallos en los equipos, controlar la calidad y ajustar el consumo de energía. Según un informe de 2026 con más de 2.000 respuestas de profesionales del sector, el 67 % de las empresas ya tiene la IA integrada en el mantenimiento, en pruebas piloto o en planes cercanos.",
+    "La realidad del día a día es más modesta. Según los datos de Fracttal, el 58 % de las empresas sigue gestionando su mantenimiento con papel u hojas de cálculo. Y sin un histórico fiable de averías, revisiones y repuestos, ningún sistema puede predecir nada.",
+    "Por eso los expertos recomiendan empezar por lo básico: un plan de mantenimiento preventivo bien hecho, órdenes de trabajo registradas y técnicos que anoten lo que encuentran. Con esa base, la tecnología puede ayudar a pasar del arreglo urgente a la intervención planificada, que es más barata y para menos la producción.",
+    "En Trego Group, la empresa de servicios integrales de Grupo Green, ofrecemos mantenimiento de instalaciones con revisiones planificadas y registro de cada intervención. Le ayudamos a ordenar el mantenimiento de su planta o de su edificio."
+   ],
+   "sources": [
+    [
+     "Interempresas: la fábrica del futuro también se avería",
+     "https://www.interempresas.net/Textil/667852-La-fabrica-del-futuro-tambien-se-averia.html"
+    ],
+    [
+     "Interempresas: IA en mantenimiento, del interés general a la confianza operativa",
+     "https://www.interempresas.net/Quimica/662816-IA-en-mantenimiento-del-interes-general-a-la-confianza-operativa.html"
+    ],
+    [
+     "Vozpópuli: la IA gana peso en la industria para anticipar fallos",
+     "https://www.vozpopuli.com/economia/empresas/la-ia-gana-peso-en-la-industria-para-anticipar-fallos-controlar-la-calidad-y-optimizar-el-consumo-energetico.html"
+    ]
+   ]
+  },
+  {
+   "id": "lb20261207",
+   "part": "gg",
+   "date": "2026-12-07",
+   "slug": "limpieza-profesional-smart-cleaning",
+   "title": "Smart cleaning: la limpieza profesional se vuelve medible",
+   "excerpt": "Sostenibilidad y limpieza inteligente marcan la hoja de ruta del sector en 2026. Para las grandes empresas, la clave es poder comprobar lo que se limpia.",
+   "img": "gg-limpieza",
+   "pos": "center 35%",
+   "body": [
+    "El sector de la limpieza profesional en España está cambiando. El informe 2026 de Alimarket resume la tendencia en dos ideas, sostenibilidad y smart cleaning: un modelo más digital, medible y automatizado, con máquinas más eficientes y productos con menos impacto.",
+    "Para una gran empresa, un hotel o un hospital, esto tiene una traducción práctica: ya no basta con que el espacio parezca limpio. Cada vez más clientes piden planes por zonas, frecuencias claras, controles de calidad y datos que demuestren que el servicio se cumple, igual que piden indicadores a cualquier otro proveedor.",
+    "La tecnología ayuda, pero no sustituye al equipo. La planificación, la formación del personal y la supervisión en cada turno siguen siendo lo que decide si una oficina, una planta o un vestíbulo de hotel está a la altura.",
+    "En City Serveis trabajamos con planes de limpieza por zonas, supervisión y revisiones de calidad con el cliente. Si quiere un servicio que pueda medir, le preparamos una propuesta."
+   ],
+   "sources": [
+    [
+     "Alimarket: Informe 2026 del sector de limpieza profesional en España",
+     "https://www.alimarket.es/nonfood/informe/427336/informe-2026-del-sector-de-limpieza-profesional-en-espana"
+    ],
+    [
+     "Interempresas: Limpieza industrial, actualidad del sector",
+     "https://www.interempresas.net/Limpieza_Industrial/"
+    ]
+   ]
+  },
+  {
+   "id": "sb20261208",
+   "part": "gs",
+   "date": "2026-12-08",
+   "slug": "mwc-2027-seguridad-hoteles-eventos-corporativos",
+   "title": "MWC 2027: tres meses para preparar la seguridad de hoteles y eventos corporativos",
+   "excerpt": "El Mobile World Congress vuelve a Barcelona del 1 al 4 de marzo de 2027. Hoteles, empresas y organizadores ya deberían tener cerrado su plan de seguridad.",
+   "img": "hero-16",
+   "pos": "center 50%",
+   "body": [
+    "El MWC Barcelona 2027 se celebrará del 1 al 4 de marzo en la Fira Gran Via de L'Hospitalet. La organización espera reunir a más de 100.000 responsables de empresas de todo el mundo, y la edición de 2026 tuvo un impacto económico de 588 millones de euros en Barcelona y generó más de 14.000 empleos a tiempo parcial.",
+    "Para los hoteles, esa semana significa ocupación completa, directivos de alto nivel alojados y muchas reuniones y presentaciones en sus salas. Para las empresas, es el momento de los eventos paralelos, las cenas con clientes y los showrooms temporales, a menudo con material tecnológico de mucho valor.",
+    "Un buen plan de seguridad se prepara con tiempo: control de accesos a salas y plantas, vigilancia de equipos y material, coordinación con el personal del hotel y protocolos para recibir a invitados importantes. En marzo el personal cualificado escasea, así que conviene reservar el equipo con antelación.",
+    "En Green Seguridad, empresa de seguridad privada autorizada, cubrimos la seguridad de hoteles, sedes corporativas y eventos de empresa. Cuéntenos sus planes para el MWC y le preparamos el dispositivo."
+   ],
+   "sources": [
+    [
+     "GSMA: MWC27 Barcelona",
+     "https://www.gsma.com/about-us/regions/europe/?p=16564"
+    ],
+    [
+     "Mobile World Live: MWC Barcelona 2027 incorporará espacios de automoción, salud y aviación",
+     "https://www.mobileworldlive.com/spanish/mwc-barcelona-2027-incorporara-espacios-de-automocion-salud-y-aviacion/"
+    ]
+   ]
+  },
+  {
+   "id": "mb20261209",
+   "part": "gg",
+   "date": "2026-12-09",
+   "slug": "directiva-eficiencia-energetica-edificios-epbd",
+   "title": "Directiva de eficiencia energética de los edificios: lo que llega para oficinas, hoteles y naves",
+   "excerpt": "El plazo para incorporar la directiva europea terminó en mayo de 2026 y España va por el 60 %. La renovación del parque de edificios será obligatoria.",
+   "img": "gs-ig-lobby",
+   "pos": "center 50%",
+   "body": [
+    "La Directiva europea de eficiencia energética de los edificios, conocida como EPBD, fijó el 29 de mayo de 2026 como fecha límite para que los países la incorporasen a su legislación. Según el análisis del Green Building Council España, el grado de cumplimiento de la transposición en España se situaba en torno al 60 % en esa fecha.",
+    "La directiva busca acelerar la renovación de los edificios con peor comportamiento energético. En España se calcula que alrededor del 85 % del parque edificado es energéticamente ineficiente y que solo se renueva en torno a un 2 % al año. Los planes nacionales de renovación de edificios deben publicarse en su versión definitiva en diciembre de 2026.",
+    "Para propietarios de oficinas, hoteles y naves, el mensaje es que la eficiencia energética dejará de ser opcional. Climatización, iluminación, instalaciones eléctricas y envolventes tendrán que revisarse, y un buen mantenimiento ayuda a que los equipos consuman lo que deben y a detectar a tiempo qué conviene sustituir.",
+    "En Trego Group nos encargamos del mantenimiento de instalaciones de edificios y de pequeñas mejoras. Le ayudamos a tener sus instalaciones revisadas y preparadas para los cambios que llegan."
+   ],
+   "sources": [
+    [
+     "GBCE: análisis del cumplimiento de la transposición de la EPBD en España",
+     "https://gbce.es/wp-content/uploads/2026/05/gbce_informe-cumplimiento-epdb_260522.pdf"
+    ],
+    [
+     "Brainsre: qué es la EPBD y cómo ha sido su transposición",
+     "https://brainsre.news/que-es-epdb-como-ha-sido-transposicion-re-espanol/"
+    ],
+    [
+     "Tinsa: transposición de la directiva EPBD en España",
+     "https://www.tinsa.es/blog/tinsa/transposicion-directiva-epbd/"
+    ]
+   ]
+  },
+  {
+   "id": "lb20261214",
+   "part": "gg",
+   "date": "2026-12-14",
+   "slug": "gripe-limpieza-desinfeccion-centros",
+   "title": "Temporada de gripe: la desinfección de espacios, primera barrera en centros y empresas",
+   "excerpt": "Cataluña ha entrado en la ola epidémica de gripe y Salut prevé el pico hacia Reyes. Reforzar la limpieza de las zonas comunes ayuda a frenar contagios.",
+   "img": "gg-conserje-1",
+   "pos": "center 40%",
+   "body": [
+    "Cataluña está al inicio de la ola epidémica de gripe. Así lo explicó la Secretaría de Salud Pública, que prevé el pico en torno al día de Reyes. En la semana del 30 de noviembre al 6 de diciembre, las infecciones respiratorias agudas alcanzaron los 626 casos por cada 100.000 habitantes, unos 51.000 casos en toda Cataluña.",
+    "En hospitales, residencias, oficinas y hoteles, las semanas de más contagios coinciden con más bajas y más presión sobre los equipos. Es el momento de revisar la limpieza de los puntos que más se tocan: pomos, pasamanos, botones de ascensor, mostradores, mesas de reuniones y baños.",
+    "Una buena rutina combina más frecuencia en las zonas comunes, productos adecuados para desinfectar y personal formado para no extender la suciedad de una zona a otra. En centros sanitarios y residencias, además, hay que seguir los protocolos de cada centro.",
+    "En City Serveis ofrecemos limpieza y desinfección para empresas, hoteles y centros, con refuerzos puntuales en los meses de más riesgo. Pídanos un refuerzo para estas semanas."
+   ],
+   "sources": [
+    [
+     "Diari Més: Salut sitúa Cataluña al inicio de la ola epidémica de gripe",
+     "https://www.diarimes.com/es/actualidad/cataluna/261210/salut-situa-cataluna-inicio-ola-epidemica-gripe-preve-pico-torno-reyes_246416.html"
+    ],
+    [
+     "Diari de Tarragona: Cataluña prevé que el pico de la gripe llegue alrededor de Reyes",
+     "https://www.diaridetarragona.com/salud/277896/catalunya-preve-pico-gripe-llegue-alrededor-dia-reyes.html"
+    ]
+   ]
+  },
+  {
+   "id": "sb20261215",
+   "part": "gs",
+   "date": "2026-12-15",
+   "slug": "drones-vigilancia-seguridad-privada",
+   "title": "Drones en la vigilancia de grandes instalaciones: qué permite la ley",
+   "excerpt": "Los drones ya ayudan a vigilar grandes superficies, pero su uso en seguridad privada tiene límites claros en espacio aéreo y protección de datos.",
+   "img": "hero-20",
+   "pos": "center 40%",
+   "body": [
+    "Los drones se han hecho un hueco en la seguridad de grandes instalaciones: plantas industriales, parques solares, puertos o recintos de eventos. Permiten revisar en minutos un perímetro que a pie llevaría horas y comprobar una alarma sin exponer al vigilante.",
+    "La legislación actual permite que las empresas de seguridad privada los usen para vigilar grandes superficies o apoyar a los vigilantes, siempre bajo condiciones estrictas. Hay que cumplir a la vez la normativa aérea, con pilotos certificados por AESA, y la de protección de datos. La AEPD y AESA han publicado guías conjuntas para ayudar a las empresas a cumplir ambas.",
+    "Hay límites claros. Una empresa de seguridad privada no puede usar sus drones para vigilar zonas públicas sin autorización del Ministerio del Interior, y la normativa de drones prohíbe volar sobre grupos de personas. Por eso el dron es una herramienta de apoyo dentro del recinto del cliente, no un sustituto de la vigilancia presencial.",
+    "En Green Seguridad, empresa de seguridad privada autorizada, combinamos vigilancia presencial y medios técnicos para proteger grandes instalaciones. Le asesoramos sobre qué solución encaja en la suya."
+   ],
+   "sources": [
+    [
+     "UI1: drones y ciberseguridad",
+     "https://www.ui1.es/blog-ui1/drones-y-ciberseguridad"
+    ],
+    [
+     "Atico34: videovigilancia con drones, qué dice la ley",
+     "https://protecciondatos-lopd.com/empresas/videovigilancia-drones/"
+    ]
+   ]
+  },
+  {
+   "id": "mb20261216",
+   "part": "gg",
+   "date": "2026-12-16",
+   "slug": "autoconsumo-industrial-mantenimiento",
+   "title": "Autoconsumo industrial: más placas y baterías en las empresas, y más mantenimiento",
+   "excerpt": "Tres de cada cuatro nuevos megavatios de autoconsumo de 2026 son de empresas e industria. Una instalación sin mantenimiento produce menos de lo previsto.",
+   "img": "hero-09",
+   "pos": "center 50%",
+   "body": [
+    "El autoconsumo fotovoltaico en España se ha vuelto, sobre todo, cosa de empresas. De los 597 MW instalados entre enero y junio de 2026, unos 459 MW, cerca del 77 %, corresponden al segmento comercial e industrial, según los datos presentados por APPA Renovables.",
+    "El mercado madura: se instala menos potencia nueva que en los años del gran despegue, pero las baterías avanzan con rapidez. Además, en noviembre se publicaron cambios normativos para facilitar el autoconsumo industrial, como el Real Decreto 1062/2026, que libera capacidad en determinados nudos de la red para instalaciones ligadas a grandes consumos industriales.",
+    "Una instalación solar en una cubierta industrial no es «instalar y olvidar». Paneles sucios, conexiones flojas, inversores con avisos sin revisar o baterías mal configuradas hacen que la planta produzca menos de lo que se calculó al invertir. Las revisiones periódicas y la limpieza de paneles son parte de la rentabilidad.",
+    "En Trego Group ofrecemos mantenimiento de instalaciones para empresas y naves, incluidas revisiones periódicas y limpieza de cubiertas. Le ayudamos a que su instalación rinda lo que debe."
+   ],
+   "sources": [
+    [
+     "Energías Renovables: el almacenamiento abre la siguiente etapa del autoconsumo en España",
+     "https://www.energias-renovables.com/almacenamiento/el-almacenamiento-abre-la-siguiente-etapa-del-20261116"
+    ],
+    [
+     "Energía Estratégica: Mercadona, Carrefour y Stellantis, las empresas que lideran el autoconsumo",
+     "https://www.energiaestrategica.com/es/notes/mercadona-carrefour-stellantis-autoconsumo-espana-20-empresas-concentran-460-mw"
     ]
    ]
   }
