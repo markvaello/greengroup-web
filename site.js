@@ -217,3 +217,18 @@
     });
   });
 })();
+
+/* ---------- carrusel de Inicio en la cabecera de Contacto ---------- */
+(function(){
+  var box = document.querySelector('#view-contacto .phead-slides');
+  if (!box) return;
+  var imgs = box.querySelectorAll('img'), i = 0;
+  imgs[0].classList.add('on');
+  setInterval(function(){
+    if (box.closest('main.view').hidden) return;
+    var cur = imgs[i]; i = (i + 1) % imgs.length;
+    imgs.forEach(function(im){ im.classList.remove('off'); });
+    cur.classList.remove('on'); cur.classList.add('off');
+    imgs[i].classList.add('on');
+  }, 5000);
+})();

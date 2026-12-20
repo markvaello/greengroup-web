@@ -298,6 +298,7 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .form-sec{background:var(--cream);padding:90px 0}
 .form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
 .form-intro h2{font-size:48px;margin-bottom:18px}
+@media (min-width:821px){.form-sec .form-intro h2{white-space:nowrap;font-size:clamp(32px,3.6vw,48px)}}
 .form-intro > p{color:var(--ink);margin-bottom:28px}
 .form-intro > p.eyebrow{color:var(--green);margin-bottom:10px}
 .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
@@ -494,6 +495,7 @@ main.view[hidden]{display:none}
 .ft-comp .cn-tx b{font-size:17px}
 .ft-comp ul{margin-top:14px;padding-left:70px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dim)}
 .ft-comp a:hover b{color:var(--green)}
+@media (min-width:821px){.ft-comp .cn-tx small{font-size:11px;letter-spacing:.04em;white-space:nowrap}}
 @media (max-width:820px){
   .ft-comps-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
   .ft-comp .cn-logo{width:44px;height:44px}
@@ -752,6 +754,18 @@ main.view[hidden]{display:none}
   .cf-end .cf-foot{flex-direction:column;align-items:flex-end;gap:10px}
 }
 
+/* carrusel de fotos de Inicio en la cabecera de Contacto */
+.phead-slides{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.phead-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.16);transition:opacity 1.6s ease,transform 5.6s cubic-bezier(.2,.6,.3,1)}
+.phead-slides img.on{opacity:1;transform:scale(1);z-index:1}
+.phead-slides img.off{opacity:0;transform:scale(1);z-index:0;transition:opacity 1.6s ease}
+@media (prefers-reduced-motion:reduce){.phead-slides img{transition:opacity 1.2s ease;transform:none!important}}
+@media (min-width:821px){
+  .form-sec .form-intro{grid-template-rows:1fr auto auto 1fr}
+  .form-sec .form-intro > h2{grid-row:2;align-self:end}
+  .form-sec .form-intro > p:not(.eyebrow){grid-row:3;align-self:start}
+  .form-sec .form-intro .contact-list{grid-row:1 / -1}
+}
 .ft-contact li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
 .ft-contact .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--green)}
 .site-footer .ft-contact a{font-size:14.5px}

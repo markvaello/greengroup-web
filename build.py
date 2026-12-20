@@ -150,9 +150,13 @@ def contact_form(subject=''):
 </form>
 </div></section>'''
 
-def page_head(title, lede, photo, crumbs):
+def hero_imgs():
+    return ''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)
+
+def page_head(title, lede, photo, crumbs, slides=False):
     cr = ' <span>›</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for t, h in crumbs)
-    return f'''<section class="phead{'' if photo else ' phead-empty'}">{img(photo, title, 'phead-bg', lazy=False)}<div class="phead-sh"></div>
+    bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg', lazy=False)
+    return f'''<section class="phead{'' if photo or slides else ' phead-empty'}">{bg}<div class="phead-sh"></div>
 <div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p></div></section>'''
 
 def other_services(cur):
@@ -173,7 +177,7 @@ BANNER_TAGS = [
     ['Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control'],
     ['Conserjería', 'Portería', 'Aparcamientos', 'Auxiliares'],
     ['Housekeeping', 'Limpieza industrial', 'Higiene y control', 'Bioseguridad'],
-    ['Ingeniería', 'Mantenimiento', 'Montadores', 'Jardinería'],
+    ['Ingeniería', 'Mantenimiento', 'Montajes', 'Jardinería'],
 ]
 
 SUBS_TITLE = {'eventos': 'Nuestros servicios integrales'}
@@ -312,7 +316,7 @@ def post(p):
 
 def contacto():
     return f'''<main class="view" id="view-contacto" data-title="Contacto · Grupo Green" hidden>
-{page_head('Contacto', 'Estamos a su disposición para cualquier consulta o presupuesto.', ('gg-azul', 'center 70%'), [('Inicio', '#/'), ('Contacto', None)])}
+{page_head('Contacto', 'Estamos a su disposición para cualquier consulta o presupuesto.', None, [('Inicio', '#/'), ('Contacto', None)], slides=True)}
 {contact_form()}
 </main>'''
 
@@ -331,7 +335,7 @@ def footer():
     comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in ft_tags.get(c["name"], c["offer"]))}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
 <div class="ft-brand"><a class="ft-gg ft-logo" href="#/grupo"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200" loading="lazy"/></a><p>Seguridad y vigilancia, servicios auxiliares, limpieza e higiene industrial y servicios integrales.</p></div>
-<div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
+<div><p class="ft-h">GRUPO GREEN</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Contacto</p><ul class="ft-contact"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li><li>{ico('clock')}<span>Horario de oficina:<br/>de 10.00h a 14.00h</span></li></ul></div>
 <div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul></div>
