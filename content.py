@@ -93,7 +93,7 @@ COMPANIES = [
 
 SECTORS_FULL = [
  dict(id='sector-oficinas', name='Oficinas', photo=('hero-07', 'center 45%'), side=('sec-oficinas', 'center 75%'),
-  lede='Oficinas limpias, bien atendidas y seguras para que su equipo solo piense en trabajar.',
+  lede='Oficinas limpias, bien atendidas y seguras para que su equipo pueda enfocarse en lo importante.',
   paras=['En una oficina, los servicios que no se ven son los que más se notan cuando fallan: una recepción vacía, unos baños sin repasar o una avería sin resolver. En Grupo Green nos ocupamos de que todo funcione cada día.',
          'Adaptamos horarios y equipos a su jornada: limpieza fuera de horas de trabajo, recepción en horario de oficina y mantenimiento planificado para no interrumpir la actividad.'],
   svcs=[('auxiliares', 'Recepción y atención', 'Personal de recepción, control de visitas y gestión de paquetería.'),
@@ -114,7 +114,7 @@ SECTORS_FULL = [
          'En Grupo Green combinamos vigilancia, control de accesos de camiones y personal, limpieza industrial y mantenimiento de instalaciones, adaptados a los turnos de su planta.'],
   svcs=[('seguridad', 'Vigilancia de instalaciones', 'Vigilantes y rondas de Green Seguridad en plantas y naves.'),
         ('auxiliares', 'Control de accesos', 'Control de entradas de personal, visitas y transportistas.'),
-        ('limpieza', 'Limpieza industrial', 'Limpieza de plantas, almacenes, vestuarios y zonas de producción.'),
+        ('limpieza', 'Limpieza industrial', 'Limpieza de plantas, almacenes, vestuarios y zonas de producción.', ('hero-02', 'center 40%')),
         ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de instalaciones.')]),
  dict(id='sector-parques', name='Parques empresariales', photo=('hero-01', 'center 40%'), side=('hero-08', 'center 40%'),
   lede='Control de accesos, vigilancia y mantenimiento para parques empresariales y polígonos.',
