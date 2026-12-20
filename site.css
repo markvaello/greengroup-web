@@ -800,3 +800,4 @@ body.sv-open{overflow:hidden}
 .ft-contact li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
 .ft-contact .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--green)}
 .site-footer .ft-contact a{font-size:14.5px}
+@media (min-width:821px){#view-sector-parques .phead h1{white-space:nowrap;max-width:none;font-size:58px}}

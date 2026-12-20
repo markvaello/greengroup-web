@@ -116,10 +116,10 @@ SECTORS_FULL = [
         ('auxiliares', 'Control de accesos', 'Control de entradas de personal, visitas y transportistas.', ('sec-tornos', 'center 45%')),
         ('limpieza', 'Limpieza industrial', 'Limpieza de plantas, almacenes, vestuarios y zonas de producción.', ('hero-02', 'center 40%')),
         ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de instalaciones.')]),
- dict(id='sector-parques', name='Parques empresariales', photo=('hero-01', 'center 40%'), side=('hero-08', 'center 40%'),
-  lede='Control de accesos, vigilancia y mantenimiento para parques empresariales y polígonos.',
-  paras=['Un parque empresarial reúne muchas empresas, viales, aparcamientos y zonas comunes que necesitan un servicio coordinado, de día y de noche.',
-         'En Grupo Green nos ocupamos del control de accesos y los aparcamientos, las rondas de vigilancia de Green Seguridad, la limpieza de zonas comunes y el mantenimiento de jardines e instalaciones, con un único interlocutor para la gestión del parque.'],
+ dict(id='sector-parques', name='Complejos empresariales', photo=('hero-10', 'center 40%'), side=('hero-08', 'center 40%'),
+  lede='Control de accesos, vigilancia y mantenimiento para complejos empresariales y polígonos.',
+  paras=['Un complejo empresarial reúne muchas empresas, viales, aparcamientos y zonas comunes que necesitan un servicio coordinado, de día y de noche.',
+         'En Grupo Green nos ocupamos del control de accesos y los aparcamientos, las rondas de vigilancia de Green Seguridad, la limpieza de zonas comunes y el mantenimiento de jardines e instalaciones, con un único interlocutor para la gestión del complejo.'],
   svcs=[('auxiliares', 'Control de accesos y aparcamientos', 'Atención en entradas, registro de visitas y gestión de aparcamientos.'),
         ('seguridad', 'Vigilancia y rondas', 'Vigilantes y rondas de Green Seguridad en todo el recinto.'),
         ('limpieza', 'Limpieza de zonas comunes', 'Viales, vestíbulos, aseos y espacios compartidos.'),
@@ -190,7 +190,7 @@ SECTORS_FULL = [
         ('mantenimiento', 'Mantenimiento', 'Iluminación, climatización e instalaciones.')]),
 ]
 # foto de la tarjeta de Inicio (si no se indica, la de la cabecera del sector)
-CARD_PHOTO = {'sector-retail': ('sec-retail', 'center 30%'), 'sector-administracion': ('sec-admin', 'center 40%')}
+CARD_PHOTO = {'sector-parques': ('hero-01', 'center 40%'), 'sector-retail': ('sec-retail', 'center 30%'), 'sector-administracion': ('sec-admin', 'center 40%')}
 SECTORS = [(s['name'], CARD_PHOTO.get(s['id'], s['photo']), s['id']) for s in SECTORS_FULL if s['id'] not in ('sector-formativos', 'sector-culturales')]
 
 WHY = [

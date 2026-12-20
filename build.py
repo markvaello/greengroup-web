@@ -166,6 +166,7 @@ def other_services(cur):
 
 # ---------------------------------------------------------------- inicio
 SHORT = {'sector-museos': 'Museos'}
+CARD_NAME = {'sector-parques': 'Parques empresariales'}
 # Inicio · «Servicios para cada necesidad»: una tarjeta por servicio principal
 SVC_CARDS = [
     ('Limpieza industrial', 'Naves, plantas de producción, maquinaria e instalaciones solares.', 'limpieza', ('hero-09', 'center 40%')),
@@ -211,7 +212,7 @@ def home():
     svc = ''.join(card(ph, t, tx, f'#/{r}', i=i) for i, (t, tx, r, ph) in enumerate(SVC_CARDS))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
-    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
+    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
