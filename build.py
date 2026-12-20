@@ -165,7 +165,7 @@ def home():
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
 <svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 4c10 40 30 70 60 58 22-9 6-38-10-24-14 12 4 40 52 40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M104 70l8 8-10 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 <div class="fig-row">
-<div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="100">+100</p><p class="fig-u">profesionales</p><small>En Cataluña y en el resto de España</small></div>
+<div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="100">+100</p><p class="fig-u">profesionales</p><small>En toda Cataluña</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="200">+200</p><p class="fig-u">clientes</p><small>Que confían en nosotros cada día</small></div>
 </div></div></section>
