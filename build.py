@@ -54,15 +54,17 @@ def cname(c, tag='p', banner=False):
 def link(r): return f'#/{r}' if r != 'home' else '#/'
 
 # ---------------------------------------------------------------- cabecera
+NAV_SVC = [('seguridad', 'Seguridad'), ('limpieza', 'Limpieza'), ('eventos', 'Servicios integrales'), ('auxiliares', 'Servicios auxiliares'), ('mantenimiento', 'Ingeniería y mantenimiento'), ('jardineria', 'Jardinería')]
+
 def header():
-    svc = ''.join(f'<li><a href="#/{s["id"]}" data-route="{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
+    svc = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}</a></li>' for r, n in NAV_SVC)
     sec = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for n, _, r in SECTORS)
-    msvc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
+    msvc = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for r, n in NAV_SVC)
     return f'''<header class="site-header" id="top">
 <div class="hd-in">
 <a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
 <nav class="hd-nav" aria-label="Principal">
-<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SERVICIOS {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">SERVICIOS QUE OFRECEMOS</p><ul class="dd-cols">{svc}</ul></div></div>
+<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SERVICIOS {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">NUESTROS SERVICIOS</p><ul class="dd-cols">{svc}</ul></div></div>
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">DÓNDE PRESTAMOS NUESTROS SERVICIOS</p><ul class="dd-cols">{sec}</ul></div></div>
 <a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a><a class="hd-link" href="#/contacto" data-route="contacto">CONTACTO</a>
 </nav>
@@ -132,7 +134,7 @@ def home():
       ('circ-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
       ('circ-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
     ]
-    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
+    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(dict(next(c for c in COMPANIES if c["circ"]==lg), **({'short': 'Servicios de seguridad'} if lg == 'circ-gs' else {})))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i) for i, c in enumerate(COMPANIES))
     svc = ''.join(card(s['photo'], s['name'], s['card'], f'#/{s["id"]}', i=i, num=f'{i+1:02d} / {len(SERVICES):02d}') for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
@@ -142,10 +144,10 @@ def home():
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {ticker()}
-{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>', 'intro')}
+{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
-<section class="intro reveal"><div class="wrap"><p class="eyebrow">Compromiso</p><h2 class="h-big">Nuestro compromiso es <br/>su tranquilidad.</h2>
-<div class="cols-txt"><p>En <b>Grupo Green</b> reunimos cuatro empresas especializadas para ofrecer <b>externalización de servicios</b> a su empresa con un único interlocutor.</p>
+<section class="intro reveal"><div class="wrap"><h2 class="h-big">Nuestro compromiso es <br/>su <u>tranquilidad</u>.</h2>
+<div class="cols-txt"><p>En <b>Grupo Green</b> nos especializamos en ofrecer soluciones integrales de <b>servicios generales externalizados</b> a empresas.</p>
 <p>Nuestro trabajo se basa en <b>personas formadas y comprometidas</b>, en la cercanía con cada cliente y en un servicio serio y de calidad, <b>año tras año</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{comp}</div>{car_nav(True)}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>

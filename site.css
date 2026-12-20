@@ -51,14 +51,14 @@ u{text-decoration:none;background:linear-gradient(transparent 82%,var(--green-l)
 .dd-btn .caret{width:8px;height:6px;transform:rotate(-90deg);transition:transform .2s}
 .dd:hover .dd-btn,.dd.open .dd-btn{color:var(--green)}
 .dd:hover .dd-btn .caret,.dd.open .dd-btn .caret{transform:none}
-.dd-panel{position:absolute;top:100%;left:0;background:#fff;min-width:460px;padding:22px 26px 24px;box-shadow:0 20px 50px -20px rgba(14,26,20,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:all .2s}
+.dd-panel{position:absolute;top:100%;left:0;background:#fff;min-width:590px;padding:22px 26px 24px;box-shadow:0 20px 50px -20px rgba(14,26,20,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:all .2s}
 .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 .dd:hover .dd-panel,.dd.open .dd-panel{opacity:1;visibility:visible;transform:none}
 
 .dd-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--green);margin-bottom:12px}
 .dd-cols{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
 .dd-cols li{break-inside:avoid}
-.dd-cols a{display:block;padding:6px 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.dd-cols a{display:block;white-space:nowrap;padding:6px 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 .dd-cols a:hover{color:var(--green)}
 .dd-comp a small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim);font-size:12.5px}
 .hd-tools{display:flex;align-items:center;gap:16px;padding-left:24px;border-left:1px solid var(--line);height:34px}
@@ -271,7 +271,25 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .why-i[open]{border-bottom-color:var(--gold)}
 .why-i[open] summary b{color:var(--green)}
 .why-i p{padding:0 80px 22px 0;color:var(--dim)}
-.why-bar{position:absolute;z-index:2;left:-56px;top:30%;width:120px;height:32px;background:var(--gold)}
+.why-bar{display:none}
+/* ala dorada junto al número del punto abierto, señalando la foto */
+.why-i summary b{margin-left:auto}
+.why-wing{display:none;flex:none;width:34px;height:30px;margin-left:-8px;color:var(--gold);--wr:-12deg}
+.why-wing svg{display:block;width:100%;height:100%}
+.why-i[open] .why-wing{display:block;animation:whyWing .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes whyWing{0%{opacity:0;transform:translate(-34px,16px) rotate(-55deg) scale(.3)}60%{opacity:1;transform:translate(4px,-2px) rotate(calc(var(--wr) + 8deg)) scale(1.08)}100%{opacity:1;transform:rotate(var(--wr))}}
+.why-img.why-play img,.why-img.why-play .ph-empty{animation:whyImg .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes whyImg{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.why-img.why-play .why-bar{transform-origin:left;animation:whyBar .7s .25s cubic-bezier(.65,0,.35,1) both}
+@keyframes whyBar{from{transform:scaleX(0)}to{transform:none}}
+.why-img.why-play .bk-t .h{animation:whyH .8s .35s cubic-bezier(.65,0,.35,1) both}
+.why-img.why-play .bk-t .v{animation:whyV .4s 1.1s cubic-bezier(.65,0,.35,1) both}
+.why-img.why-play .bk-b .v{animation:whyV .35s .3s cubic-bezier(.65,0,.35,1) both}
+.why-img.why-play .bk-b .h{animation:whyH .8s .6s cubic-bezier(.65,0,.35,1) both}
+@keyframes whyH{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes whyV{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (max-width:820px){.why-wing{width:28px;height:25px;--wr:78deg}}
+@media (prefers-reduced-motion:reduce){.why-i[open] .why-wing,.why-img.why-play img,.why-img.why-play .ph-empty,.why-img.why-play .why-bar,.why-img.why-play .bk i{animation:none}.why-wing{transform:rotate(var(--wr))}}
 .form-sec{background:var(--cream);padding:90px 0}
 .form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
 .form-intro h2{font-size:48px;margin-bottom:18px}
@@ -493,7 +511,7 @@ main.view[hidden]{display:none}
 .bk-b{bottom:0;left:0;width:46%;height:12px}
 .fcard-r .bk-b{left:auto;right:0}
 .split-img .bk-t,.why-img .bk-t{left:auto;right:6%}
-.split-img .bk-b,.why-img .bk-b{display:none}
+.split-img .bk-b{display:none}
 .bk i{position:absolute;background:var(--green)}
 .bk .h{left:0;right:0;height:4px;transform:scaleX(0);transform-origin:left}
 .bk .v{top:0;bottom:0;width:4px;transform:scaleY(0);transform-origin:top}

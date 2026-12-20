@@ -133,6 +133,21 @@
   var yTimer = null;
   window.addEventListener('scroll', function(){ clearTimeout(yTimer); yTimer = setTimeout(function(){ try { sessionStorage.setItem('gg-y', String(Math.round(window.scrollY))); } catch (e) {} }, 150); }, {passive: true});
 
+  /* ---------- ¿Por qué confiar?: un punto abierto cada vez, con ala dorada ---------- */
+  var WING = '<span class="why-wing" aria-hidden="true"><svg viewBox="0 0 945 815"><g fill="currentColor"><polygon points="0,0 772.92,221.08 629.64,580.44 140,452.56 122.84,395.72 426.4,458.96 105.48,339.96 80.28,264.68 496.44,357.4 64.44,210.8 43.84,141.84 479.32,232.28 25.32,83.92"/><polygon points="629.64,580.44 941,662.12 635.92,731.52 726.6,808.8 554,766.08"/></g></svg></span>';
+  document.querySelectorAll('.why-list').forEach(function(list){
+    var grid = list.closest('.why-grid'), img = grid && grid.querySelector('.why-img');
+    var items = list.querySelectorAll('.why-i');
+    items.forEach(function(d){
+      var b = d.querySelector('summary b'); if (b) b.insertAdjacentHTML('afterend', WING);
+      d.addEventListener('toggle', function(){
+        if (!d.open) return;
+        items.forEach(function(o){ if (o !== d && o.open) o.open = false; });
+        if (img) { img.classList.remove('why-play'); void img.offsetWidth; img.classList.add('why-play'); }
+      });
+    });
+  });
+
   /* ---------- línea ondulada del blog: se dibuja al aparecer ---------- */
   document.querySelectorAll('.news-wave path').forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
 })();
