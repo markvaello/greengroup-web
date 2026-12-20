@@ -136,8 +136,8 @@ MAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapa-cat.s
 
 BANNER_TAGS = [
     ['Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control'],
-    ['Conserjería', 'Portería', 'Aparcamientos', 'Auxiliares de servicios'],
-    ['Housekeeping', 'Limpieza industrial', 'Higiene y control'],
+    ['Conserjería', 'Portería', 'Aparcamientos', 'Auxiliares'],
+    ['Housekeeping', 'Limpieza industrial', 'Higiene y control', 'Bioseguridad'],
     ['Ingeniería', 'Mantenimiento', 'Montadores', 'Jardinería'],
 ]
 
@@ -152,7 +152,7 @@ def home():
     svc_n = dict(NAV_SVC)
     comp_svc = {'Green Group': ['auxiliares'], 'Green Seguridad': ['seguridad'], 'City Serveis': ['limpieza'], 'Trego Group': ['eventos', 'mantenimiento', 'jardineria']}
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i, num=' · '.join(svc_n[k] for k in comp_svc.get(c['name'], [])).upper() or None) for i, c in enumerate(COMPANIES))
-    svc = ''.join(card(s['photo'], svc_n.get(s['id'], s['name']), s['card'], f'#/{s["id"]}', i=i, num=f'{i+1:02d} / {len(SERVICES):02d}') for i, s in enumerate(SERVICES))
+    svc = ''.join(card(s['photo'], svc_n.get(s['id'], s['name']), s['card'], f'#/{s["id"]}', i=i) for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
@@ -162,10 +162,6 @@ def home():
 {ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
-<section class="intro reveal"><div class="wrap"><h2 class="h-big">Nuestro compromiso es <br/>su <u>tranquilidad</u>.</h2>
-<div class="cols-txt"><p>En <b>Grupo Green</b> nos especializamos en ofrecer soluciones integrales de <b>servicios generales externalizados</b> a empresas.</p>
-<p>Nuestro trabajo se basa en <b>personas formadas y comprometidas</b>, en la cercanía con cada cliente y en un servicio serio y de calidad, <b>año tras año</b>.</p></div>
-<div class="car car-cards" data-per="2"><div class="car-track">{comp}</div>{car_nav(True)}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
 <svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 4c10 40 30 70 60 58 22-9 6-38-10-24-14 12 4 40 52 40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M104 70l8 8-10 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 <div class="fig-row">
@@ -188,9 +184,7 @@ def home():
 <section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
 <p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
 <div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
-<section class="cloud reveal">{img(('gs-pirotecnia', 'center 35%'), '', 'cloud-bg')}<div class="cloud-fade"></div><div class="wrap"><div class="cloud-box"><img src="assets/logo-gs.webp" alt="" class="cloud-logo"/><h2>Empresa de seguridad autorizada</h2><p>Green Seguridad y Vigilancia SL · RSP 2026/003</p><a class="btn-ghost" href="#/seguridad">CONOCER GREEN SEGURIDAD</a></div></div></section>
 <section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias <br/>de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row">{''.join(news_card(p) for p in BLOG[:3])}</div></div></section>
-<section class="wall reveal"><div class="wrap wall-grid"><div><p class="wall-k">Somos</p><p class="wall-n">4</p><p class="wall-u">empresas, <u>un mismo grupo</u></p></div><div class="logo-wall">{logos}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- páginas de servicio
@@ -304,7 +298,7 @@ def footer():
     svc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
     comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in c["offer"])}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>Grupo Green</b><small>Un grupo, cuatro empresas</small></span></a><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
+<div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>GRUPO GREEN</b></span></a><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
 <div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul>
