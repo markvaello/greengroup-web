@@ -624,10 +624,13 @@ main.view[hidden]{display:none}
 .zonas-list li.hq span{color:var(--green);font-weight:600}
 .zonas-list li.hq b::before{background:var(--ink);box-shadow:0 0 0 3px var(--green-xl)}
 .map-svg{width:100%;height:auto;display:block}
-.m-out{fill:#fff;stroke:#d5dbd7;stroke-width:1}
+.m-out{fill:#fff;stroke:#111;stroke-width:1.2;stroke-linejoin:round}
+.m-edge{fill:none;stroke:#111;stroke-width:1.4;stroke-linejoin:round;pointer-events:none}
+.m-nb{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;fill:#7a837e;text-anchor:middle;pointer-events:none}
+.m-nb-l{text-anchor:start;font-size:11px}
 .m-cat{fill:var(--green);transition:fill .25s}
 .m-cat:hover{fill:#279458}
-.m-inner{fill:none;stroke:#fff;stroke-width:2;pointer-events:none}
+.m-inner{fill:none;stroke:#111;stroke-width:1.1;stroke-linejoin:round;pointer-events:none}
 .m-lab{font-family:var(--sans);font-weight:700;font-size:19px;fill:#fff;text-anchor:middle;pointer-events:none;letter-spacing:.01em}
 .m-dot{fill:var(--ink);stroke:#fff;stroke-width:3}
 .m-pulse{fill:var(--ink);opacity:.18;transform-box:fill-box;transform-origin:center;animation:mPulse 2.4s ease-out infinite}

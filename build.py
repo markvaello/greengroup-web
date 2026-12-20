@@ -15,9 +15,13 @@ def fecha(d):
     y, m, dd = d.split('-'); return f'{int(dd)} de {MESES[int(m)-1]} de {y}'
 
 def esc(t): return html.escape(t, quote=True)
+# fotos subidas para que se vea la cabeza entera de las personas
+HEAD_POS = {'gs-dos': 'center 0%', 'gg-limpieza': 'center 0%', 'hero-19': 'center 6%', 'gg-conserje-1': 'center 18%'}
+
 def img(photo, alt='', cls='', lazy=True):
     if not photo: return f'<div class="ph-empty {cls}" aria-hidden="true"><span class="ph-wing"></span></div>'
     n, pos = photo
+    pos = HEAD_POS.get(n, pos)
     return f'<img class="{cls}" src="assets/{n}.webp" alt="{esc(alt)}" style="object-position:{pos}"{" loading=\"lazy\"" if lazy else ""} decoding="async"/>'
 
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -145,7 +149,7 @@ def home():
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
-<section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
+<section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
