@@ -16,7 +16,7 @@ def fecha(d):
 
 def esc(t): return html.escape(t, quote=True)
 # fotos subidas para que se vea la cabeza entera de las personas
-HEAD_POS = {'gs-dos': 'center 0%', 'gg-limpieza': 'center 0%', 'hero-19': 'center 6%', 'gg-conserje-1': 'center 18%'}
+HEAD_POS = {'gs-dos': 'center 0%', 'gg-limpieza': 'center 0%', 'hero-19': 'center 6%'}
 
 def img(photo, alt='', cls='', lazy=True):
     if not photo: return f'<div class="ph-empty {cls}" aria-hidden="true"><span class="ph-wing"></span></div>'
@@ -171,12 +171,12 @@ SVC_CARDS = [
     ('Seguridad y vigilancia', 'Vigilantes de seguridad habilitados de Green Seguridad, de día y de noche.', 'seguridad', ('gs-tres', 'center 30%')),
     ('Aerovigilancia', 'Vigilancia con drones para grandes superficies, polígonos y plantas.', 'seguridad', ('hero-20', 'center 40%')),
     ('Videovigilancia', 'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo.', 'seguridad', ('sec-video', 'center 50%')),
-    ('Housekeeping', 'Limpieza de habitaciones y zonas de hotel con los estándares que piden sus huéspedes.', 'limpieza', ('hero-13', 'center 40%')),
-    ('Limpieza y desinfección', 'Espacios de trabajo, zonas comunes y superficies de contacto limpios y seguros.', 'limpieza', ('gg-limpieza', 'center 30%')),
+    ('Housekeeping', 'Limpieza de habitaciones y zonas de hotel con los estándares que piden sus huéspedes.', 'limpieza', ('gg-limpieza', 'center 30%')),
+    ('Limpieza y desinfección', 'Espacios de trabajo, zonas comunes y superficies de contacto limpios y seguros.', 'limpieza', ('hero-11', 'center 40%')),
     ('Limpieza industrial', 'Naves, plantas de producción, maquinaria e instalaciones solares.', 'limpieza', ('hero-09', 'center 40%')),
     ('Ingeniería y mantenimiento', 'Mantenimiento de instalaciones, climatización y personal de montaje.', 'mantenimiento', ('hero-14', 'center 30%')),
     ('Auxiliares de servicio', 'Control de accesos, información y apoyo en edificios, recintos y eventos.', 'auxiliares', ('gg-estadio', 'center 40%')),
-    ('Conserjería', 'Conserjes y porteros para comunidades, oficinas y edificios corporativos.', 'auxiliares', ('gg-conserje-1', 'center 18%')),
+    ('Conserjería', 'Conserjes y porteros para comunidades, oficinas y edificios corporativos.', 'auxiliares', ('gg-portada', 'center 50%')),
     ('Jardinería', 'Cuidado de jardines y zonas verdes durante todo el año.', 'jardineria', ('hero-03', 'center 40%')),
 ]
 TICKER = [n for n, _, _ in SECTORS]
@@ -261,7 +261,7 @@ def service(s):
 </main>'''
 
 SVC_NAME = {'seguridad': 'Seguridad y vigilancia', 'mantenimiento': 'Ingeniería y mantenimiento'}
-SVC_IMG = {'seguridad': ('sec-tornos', 'center 45%'), 'auxiliares': ('gg-conserje-1', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
+SVC_IMG = {'seguridad': ('sec-tornos', 'center 45%'), 'auxiliares': ('gg-conserje-2', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
 TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 40%')]
 
 def sector_page(s):
