@@ -54,7 +54,7 @@ def cname(c, tag='p', banner=False):
 def link(r): return f'#/{r}' if r != 'home' else '#/'
 
 # ---------------------------------------------------------------- cabecera
-NAV_SVC = [('seguridad', 'Seguridad'), ('limpieza', 'Limpieza'), ('eventos', 'Servicios integrales'), ('auxiliares', 'Servicios auxiliares'), ('mantenimiento', 'Ingeniería y mantenimiento'), ('jardineria', 'Jardinería')]
+NAV_SVC = [('seguridad', 'Seguridad y vigilancia'), ('limpieza', 'Limpieza'), ('eventos', 'Servicios integrales'), ('auxiliares', 'Servicios auxiliares'), ('mantenimiento', 'Ingeniería y mantenimiento'), ('jardineria', 'Jardinería')]
 
 def header():
     svc = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}</a></li>' for r, n in NAV_SVC)

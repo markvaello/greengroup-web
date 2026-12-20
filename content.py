@@ -92,7 +92,7 @@ COMPANIES = [
 ]
 
 SECTORS_FULL = [
- dict(id='sector-oficinas', name='Oficinas', photo=('hero-07', 'center 45%'), side=('sec-oficinas', 'center 40%'),
+ dict(id='sector-oficinas', name='Oficinas', photo=('hero-07', 'center 45%'), side=('sec-oficinas', 'center 75%'),
   lede='Oficinas limpias, bien atendidas y seguras para que su equipo solo piense en trabajar.',
   paras=['En una oficina, los servicios que no se ven son los que más se notan cuando fallan: una recepción vacía, unos baños sin repasar o una avería sin resolver. En Grupo Green nos ocupamos de que todo funcione cada día.',
          'Adaptamos horarios y equipos a su jornada: limpieza fuera de horas de trabajo, recepción en horario de oficina y mantenimiento planificado para no interrumpir la actividad.'],
