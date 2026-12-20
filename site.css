@@ -3,6 +3,7 @@
 @font-face{font-family:'Urbanist';font-weight:600;font-display:swap;src:url(assets/fonts/urbanist-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Urbanist';font-weight:700;font-display:swap;src:url(assets/fonts/urbanist-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Urbanist';font-weight:400;font-display:swap;src:url(assets/fonts/urbanist-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Syncopate';font-weight:700;font-display:swap;src:url(assets/fonts/syncopate-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url(assets/fonts/bodoni-moda-latin-500-normal.woff2) format('woff2')}
 
 :root{
@@ -135,11 +136,11 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .car-nav.center .car-prev{order:-1}
 
 .banners{padding:60px 0 30px}
-.banner{display:grid;grid-template-columns:1fr 1fr;height:380px;background:var(--cream);overflow:hidden}
+.banner{display:grid;grid-template-columns:1fr 1fr;min-height:380px;background:var(--cream);overflow:hidden}
 .banner-tx{padding:40px 48px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .banner-logo{margin-bottom:8px}
 .banner h3{font-size:44px;line-height:1.05;color:var(--ink);font-weight:500}
-.banner p{font-size:22px;color:var(--dim)}
+.banner p{font-size:26px;line-height:1.3;color:var(--dim)}
 .banner-more{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:600;margin-top:10px}
 .banner-more svg{width:16px;height:16px}
 .banner-img{position:relative;overflow:hidden}
@@ -374,7 +375,7 @@ main.view[hidden]{display:none}
   .banner-logo{margin-bottom:4px}
   .banner-logo .cn-logo{width:52px;height:52px}
   .banner h3{font-size:28px}
-  .banner p{font-size:16px}
+  .banner p{font-size:18px}
   .car-nav{gap:14px;margin-top:18px;justify-content:center}
   .car-dots button{width:22px}
   .intro{padding:54px 0 50px}
@@ -486,3 +487,10 @@ main.view[hidden]{display:none}
   .ft-comp ul{padding-left:0;font-size:13px}
   .cn-logo{width:54px;height:54px}
 }
+
+/* Green Seguridad en la portada: GREEN con la letra de los uniformes */
+.cn-gs{width:max-content}
+.cn-gs b{font-family:'Syncopate',sans-serif;font-weight:700;font-size:19px;line-height:1.1;color:var(--green)}
+.cn-gs small{color:var(--ink);font-size:15px;text-transform:none;margin-top:3px}
+.cn-gs b span,.cn-gs small span{display:inline-block}
+.cn-gs b,.cn-gs small{display:flex;justify-content:space-between;letter-spacing:0}

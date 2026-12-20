@@ -45,7 +45,10 @@ def ico(name):
 def car_nav(center=False):
     return f'''<div class="car-nav{' center' if center else ''}"><button class="car-prev" type="button" aria-label="Anterior">{ARROW}</button><div class="car-dots"></div><button class="car-next" type="button" aria-label="Siguiente">{ARROW}</button></div>'''
 
-def cname(c, tag='p'):
+def cname(c, tag='p', banner=False):
+    if banner and c['circ'] == 'circ-gs':
+        sp = lambda w: ''.join(f'<span>{ch}</span>' for ch in w)
+        return f'<span class="cn"><img class="cn-logo" src="assets/{c["circ"]}.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx cn-gs"><b aria-label="GREEN">{sp("GREEN")}</b><small aria-label="Seguridad">{sp("Seguridad")}</small></span></span>'
     return f'<span class="cn"><img class="cn-logo" src="assets/{c["circ"]}.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx"><b>{c["name"]}</b><small>{c["short"]}</small></span></span>'
 
 def link(r): return f'#/{r}' if r != 'home' else '#/'
@@ -125,12 +128,12 @@ def other_services(cur):
 # ---------------------------------------------------------------- inicio
 def home():
     banners = [
-      ('circ-gs', 'Vigilantes de seguridad', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
+      ('circ-gs', 'Seguridad Privada', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
       ('circ-gg', 'Su evento, de principio a fin', 'control de accesos, seguridad, montaje y parking', ('gs-confeti', 'center 40%'), 'eventos'),
       ('circ-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
       ('circ-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
     ]
-    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
+    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg), banner=True)}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i) for i, c in enumerate(COMPANIES))
     svc = ''.join(card(s['photo'], s['name'], s['card'], f'#/{s["id"]}', i=i) for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
@@ -139,8 +142,8 @@ def home():
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro">{CARET} SCROLL</a></section>
-<section class="video-band" id="intro">{img(('hero-poster', 'center 45%'), 'Personal de Grupo Green en un evento', 'vb-img')}<div class="vb-sh"></div><p class="vb-cap">Estar cerca de usted es conocer su día a día, sus necesidades y su forma de trabajar.</p></section>
-{statement('<b>Cuidar lo que importa</b> es estar presentes en cada servicio. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>')}
+<section class="video-band" id="intro">{img(('hero-poster', 'center 45%'), 'Personal de Grupo Green en un evento', 'vb-img')}<div class="vb-sh"></div></section>
+{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="intro reveal"><div class="wrap"><p class="eyebrow">Compromiso</p><h2 class="h-big">Nuestro compromiso es <br/>su tranquilidad.</h2>
 <div class="cols-txt"><p>En <b>Grupo Green</b> reunimos cuatro empresas especializadas para ofrecer <b>seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento</b> con un único interlocutor.</p>
@@ -166,7 +169,7 @@ def home():
 <p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
 <div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
 <section class="cloud reveal">{img(('gs-pirotecnia', 'center 35%'), '', 'cloud-bg')}<div class="cloud-fade"></div><div class="wrap"><div class="cloud-box"><img src="assets/logo-gs.webp" alt="" class="cloud-logo"/><h2>Empresa de seguridad autorizada</h2><p>Green Seguridad y Vigilancia SL · RSP 2026/003</p><a class="btn-ghost" href="#/seguridad">CONOCER GREEN SEGURIDAD</a></div></div></section>
-<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias <br/>de Grupo Green</h2><div class="press-row">{''.join(news_card(p) for p in BLOG[:3])}</div></div></section>
+<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias <br/>de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row">{''.join(news_card(p) for p in BLOG[:3])}</div></div></section>
 <section class="wall reveal"><div class="wrap wall-grid"><div><p class="wall-k">Somos</p><p class="wall-n">4</p><p class="wall-u">empresas, <u>un mismo grupo</u></p></div><div class="logo-wall">{logos}</div></div></section>
 </main>'''
 
