@@ -264,6 +264,8 @@ SVC_NAME = {'seguridad': 'Seguridad y vigilancia', 'mantenimiento': 'Ingeniería
 SVC_IMG = {'seguridad': ('sec-tornos', 'center 45%'), 'auxiliares': ('gg-conserje-2', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
 TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 40%')]
 
+SPLIT_TITLE = {'sector-industria': 'Servicios industriales'}
+
 def sector_page(s):
     names = {x['id']: x['name'] for x in SERVICES}
     cards = ''.join(f'''<a class="sec-svc" href="#/{v[0]}">{img(v[3] if len(v) > 3 else SVC_IMG[v[0]], '')}<span class="sec-svc-sh"></span><b>{SVC_NAME.get(v[0], v[1])}</b><span class="sec-svc-go">{ARROW}</span></a>''' for i, v in enumerate(s['svcs']))
@@ -272,7 +274,7 @@ def sector_page(s):
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["name"]} · Grupo Green" hidden>
 {page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)])}
-<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>Servicios para {s['name'].lower()}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
+<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{SPLIT_TITLE.get(s['id'], 'Servicios para ' + s['name'].lower())}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
 <section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Soluciones integrales para {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
