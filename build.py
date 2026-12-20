@@ -66,7 +66,7 @@ def header():
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">DÓNDE PRESTAMOS NUESTROS SERVICIOS</p><ul class="dd-cols">{sec}</ul></div></div>
 <a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a><a class="hd-link" href="#/contacto" data-route="contacto">CONTACTO</a>
 </nav>
-<div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="hd-ic" href="#/contacto" aria-label="Contacto">{ico('mail')}</a></div>
+<div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="hd-quote" href="#/contacto">PRESUPUESTO</a></div>
 <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false">{ico('menu')}</button>
 </div>
 </header>
@@ -82,10 +82,10 @@ def header():
 </div>'''
 
 # ---------------------------------------------------------------- piezas
-def card(photo, title, text, href, more='Ver detalles', i=0):
+def card(photo, title, text, href, more='Ver detalles', i=0, num=None):
     return f'''<article class="fcard{' fcard-r' if i % 2 == 0 else ''}">
 <a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(photo, title)}</a>
-<h3><a href="{href}">{title}</a></h3><p>{text}</p><a class="more" href="{href}">{more} {ARROW}</a>
+{f'<span class="fcard-n">{num}</span>' if num else ''}<h3><a href="{href}">{title}</a></h3><p>{text}</p><a class="more" href="{href}">{more} {ARROW}</a>
 </article>'''
 
 def statement(t, sid=''):
@@ -119,6 +119,12 @@ def other_services(cur):
     return f'<section class="others reveal"><div class="wrap"><p class="eyebrow">Otros servicios del grupo</p><div class="others-row">{items}</div></div></section>'
 
 # ---------------------------------------------------------------- inicio
+TICKER = ['Seguridad privada', 'Vigilantes de seguridad', 'Controladores de acceso', 'Auxiliares de servicio', 'Conserjería y portería', 'Eventos', 'Personal de montaje', 'Parking', 'Limpieza y desinfección', 'Jardinería', 'Mantenimiento']
+
+def ticker():
+    one = ''.join(f'<span>{t}</span><i></i>' for t in TICKER)
+    return f'<section class="ticker" aria-label="Nuestros servicios"><div class="ticker-in"><div class="ticker-run">{one}</div><div class="ticker-run" aria-hidden="true">{one}</div></div></section>'
+
 def home():
     banners = [
       ('circ-gs', 'Seguridad Privada', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
@@ -128,13 +134,14 @@ def home():
     ]
     bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i) for i, c in enumerate(COMPANIES))
-    svc = ''.join(card(s['photo'], s['name'], s['card'], f'#/{s["id"]}', i=i) for i, s in enumerate(SERVICES))
+    svc = ''.join(card(s['photo'], s['name'], s['card'], f'#/{s["id"]}', i=i, num=f'{i+1:02d} / {len(SERVICES):02d}') for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
+{ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="intro reveal"><div class="wrap"><p class="eyebrow">Compromiso</p><h2 class="h-big">Nuestro compromiso es <br/>su tranquilidad.</h2>
@@ -266,6 +273,7 @@ def build():
 {header()}
 {views}
 {footer()}
+<nav class="m-bar" aria-label="Contacto rápido"><a class="m-bar-call" href="tel:{PHONE_TEL}">{ico('phone')}<span><small>24 h</small>Llámenos</span></a><a class="m-bar-quote" href="#/contacto">Pedir presupuesto</a></nav>
 <script>
 {js}
 </script></body></html>'''
@@ -276,7 +284,7 @@ def build():
     # vista previa de móvil: el diseño de móvil siempre activo, en un marco de 390 px
     m = page.replace('@media (max-width:820px)', '@media all').replace('@media (min-width:821px)', '@media not all')
     m = m.replace('</style>', 'html{background:#24302A}body{max-width:390px;margin:0 auto;overflow-x:clip;box-shadow:0 0 0 1px rgba(47,168,102,.4),0 30px 80px rgba(0,0,0,.5)}'
-                  '.site-header,.m-menu{left:max(0px,calc(50% - 195px)) !important;right:max(0px,calc(50% - 195px)) !important;width:auto !important}</style>', 1)
+                  '.site-header,.m-menu,.m-bar{left:max(0px,calc(50% - 195px)) !important;right:max(0px,calc(50% - 195px)) !important;width:auto !important}</style>', 1)
     m = m.replace('<html lang="es">', '<html lang="es" class="mobile-preview">', 1)
     open(os.path.join(DIST, 'movil.html'), 'w', encoding='utf-8').write(m)
     print('ok', len(page) // 1024, 'KB,', 1 + len(SERVICES) + 4 + len(BLOG) + 1, 'páginas')

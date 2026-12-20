@@ -514,3 +514,34 @@ main.view[hidden]{display:none}
   .fcard-r .bk-b{left:0;right:auto}.fcard-r .bk-b .v{left:0;right:auto}.fcard-r .bk-b .h{transform-origin:left}
 }
 @media (prefers-reduced-motion:reduce){.bk .h,.bk .v{transform:none!important;transition:none}.reveal u,.reveal .fig-u{background-size:100% 100%;transition:none}.reveal .news-wave path{stroke-dashoffset:0!important;transition:none}}
+
+/* ================= toques de Fortis ================= */
+/* botón de presupuesto siempre visible en la cabecera */
+.hd-quote{display:inline-flex;align-items:center;height:38px;padding:0 20px;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;border-radius:2px;transition:background .2s}
+.hd-quote:hover{background:var(--ink)}
+/* tira de servicios en movimiento */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:18px 0;border-top:3px solid var(--green)}
+.ticker-in{display:flex;width:max-content;animation:ticker 48s linear infinite}
+.ticker:hover .ticker-in{animation-play-state:paused}
+.ticker-run{display:flex;align-items:center;flex:none}
+.ticker span{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:0 26px}
+.ticker i{display:block;width:9px;height:9px;background:var(--green);transform:rotate(45deg);flex:none}
+@keyframes ticker{to{transform:translateX(-50%)}}
+/* fichas de servicios numeradas */
+.fcard-n{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--green);margin-bottom:6px}
+/* barra de contacto fija en el móvil */
+.m-bar{display:none}
+@media (max-width:820px){
+  .hd-tools{display:none}
+  .ticker{padding:13px 0}
+  .ticker span{font-size:12.5px;padding:0 16px}
+  .ticker-in{animation-duration:36s}
+  .m-bar{display:grid;grid-template-columns:1fr 1.2fr;position:fixed;left:0;right:0;bottom:0;z-index:60;height:58px;background:var(--ink);box-shadow:0 -6px 20px -10px rgba(0,0,0,.4)}
+  .m-bar a{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:700;font-size:14px}
+  .m-bar-call .i{width:20px;height:20px;color:var(--green)}
+  .m-bar-call span{display:flex;flex-direction:column;line-height:1.1}
+  .m-bar-call small{font-size:10px;letter-spacing:.12em;color:var(--green)}
+  .m-bar-quote{background:var(--green);letter-spacing:.04em}
+  body{padding-bottom:58px}
+}
+@media (prefers-reduced-motion:reduce){.ticker-in{animation:none}}
