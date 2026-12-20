@@ -191,12 +191,13 @@ def service(s):
 {other_services(s['id'])}
 </main>'''
 
-SVC_IMG = {'seguridad': ('gs-tres', 'center 30%'), 'auxiliares': ('gg-conserje-1', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
+SVC_NAME = {'seguridad': 'Seguridad y vigilancia', 'mantenimiento': 'Ingeniería y mantenimiento'}
+SVC_IMG = {'seguridad': ('sec-tornos', 'center 45%'), 'auxiliares': ('gg-conserje-1', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
 TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 40%')]
 
 def sector_page(s):
     names = {x['id']: x['name'] for x in SERVICES}
-    cards = ''.join(f'''<a class="sec-svc" href="#/{v[0]}">{img(v[3] if len(v) > 3 else SVC_IMG[v[0]], '')}<span class="sec-svc-sh"></span><b>{v[1]}</b><span class="sec-svc-go">{ARROW}</span></a>''' for i, v in enumerate(s['svcs']))
+    cards = ''.join(f'''<a class="sec-svc" href="#/{v[0]}">{img(v[3] if len(v) > 3 else SVC_IMG[v[0]], '')}<span class="sec-svc-sh"></span><b>{SVC_NAME.get(v[0], v[1])}</b><span class="sec-svc-go">{ARROW}</span></a>''' for i, v in enumerate(s['svcs']))
     why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
