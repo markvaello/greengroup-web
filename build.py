@@ -124,8 +124,9 @@ def other_services(cur):
 TICKER = [n for n, _, _ in SECTORS]
 
 def ticker():
-    one = ''.join(f'<span>{t}</span><i></i>' for t in TICKER)
-    return f'<section class="ticker" aria-label="Nuestros clientes"><div class="ticker-in"><div class="ticker-run">{one}</div><div class="ticker-run" aria-hidden="true">{one}</div></div></section>'
+    items = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}{ARROW}</a></li>' for n, _, r in SECTORS)
+    js = "(function(){var l=document.querySelector('.sect-band-list');if(!l||l.closest('.sect-band-track'))return;var m=document.createElement('div');m.className='sect-band-mq';var t=document.createElement('div');t.className='sect-band-track';l.parentNode.insertBefore(m,l);m.appendChild(t);t.appendChild(l);var c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});t.appendChild(c)})();"
+    return f'<section class="sect-band" aria-label="Nuestros clientes"><div class="wrap sect-band-in"><p class="sect-band-h">Sectores en los que <b>trabajamos</b></p><ul class="sect-band-list">{items}</ul></div></section>\n<script>{js}</script>'
 
 def home():
     banners = [
@@ -220,7 +221,7 @@ def grupo():
     v = ''.join(f'<div class="val"><b>{i+1:02d}</b><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(vals))
     return f'''<main class="view" id="view-grupo" data-title="Nosotros · Grupo Green" hidden>
 {page_head('Nosotros', 'Cuatro empresas especializadas, un mismo equipo y una misma forma de trabajar.', ('gg-malalts', 'center 60%'), [('Inicio', '#/'), ('Nosotros', None)])}
-{statement('<b>Grupo Green</b> nace en Terrassa para dar a cada cliente <b>todos los servicios que necesita</b> con un único interlocutor.')}
+{statement('<b>Grupo Green</b> reúne cuatro empresas para dar a cada cliente <b>todos los servicios que necesita</b> con un único interlocutor.')}
 <section class="comps reveal"><div class="wrap"><h2 class="h-mid">Empresas del grupo</h2><div class="comps-grid">{comp}</div></div></section>
 <section class="vals reveal"><div class="wrap"><h2 class="h-mid">Nuestros valores</h2><div class="vals-grid">{v}</div></div></section>
 <div id="empleo" class="emp-anchor"><div class="wrap"><h2 class="h-mid">Trabaje con nosotros</h2><p class="emp-lead">Buscamos personas responsables, motivadas y con ganas de trabajar.</p></div></div>

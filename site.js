@@ -148,6 +148,8 @@
     });
   });
 
+  /* ---------- sectores: zoom por turnos en las fichas de servicio ---------- */
+  (function(){var t=-1;function tick(){t++;document.querySelectorAll('.sec-svc-grid').forEach(function(g){var c=g.querySelectorAll('.sec-svc');if(!c.length)return;c.forEach(function(e,i){e.classList.toggle('zoom',i===t%c.length)})})}tick();setInterval(tick,3000)})();
   /* ---------- línea ondulada del blog: se dibuja al aparecer ---------- */
   document.querySelectorAll('.news-wave path').forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
 })();

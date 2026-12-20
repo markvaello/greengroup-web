@@ -116,7 +116,7 @@ SECTORS_FULL = [
         ('auxiliares', 'Control de accesos', 'Control de entradas de personal, visitas y transportistas.'),
         ('limpieza', 'Limpieza industrial', 'Limpieza de plantas, almacenes, vestuarios y zonas de producción.'),
         ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de instalaciones.')]),
- dict(id='sector-hoteles', name='Hoteles', photo=('hero-13', 'center 45%'), side=('gg-limpieza', 'center 40%'),
+ dict(id='sector-hoteles', name='Hostelería y turismo', photo=('hero-13', 'center 45%'), side=('gg-limpieza', 'center 40%'),
   lede='Housekeeping, recepción, seguridad y mantenimiento para que cada huésped vuelva.',
   paras=['En un hotel todo se nota: una habitación tarde, un vestíbulo desatendido o una avería en plena ocupación. Con temporadas, congresos y ferias, el hotel necesita equipos que se adapten rápido.',
          'En Grupo Green damos apoyo al equipo del hotel con housekeeping y limpieza de zonas comunes, personal de recepción y conserjería, seguridad privada y mantenimiento de instalaciones.'],
@@ -173,7 +173,7 @@ SECTORS_FULL = [
         ('limpieza', 'Limpieza', 'Limpieza de salas, vestíbulos y baños.'),
         ('mantenimiento', 'Mantenimiento', 'Iluminación, climatización e instalaciones.')]),
 ]
-SECTORS = [(s['name'], s['photo'], s['id']) for s in SECTORS_FULL]
+SECTORS = [(s['name'], s['photo'], s['id']) for s in SECTORS_FULL if s['id'] not in ('sector-formativos', 'sector-culturales')]
 
 WHY = [
   ('Cercanía y trato personal', 'Un responsable que conoce su servicio y responde cuando lo necesita.'),
