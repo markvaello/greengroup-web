@@ -120,8 +120,8 @@ def contact_form(subject=''):
     usr = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
     chk = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     return f'''<section class="form-sec reveal" id="formulario"><div class="wrap form-grid">
-<div class="form-intro"><p class="eyebrow">Contacto</p><h2>Pongámonos en contacto</h2><p>Cuéntenos sus necesidades para recibir una propuesta a medida, sin compromiso.</p>
-<ul class="contact-list"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li></ul>
+<div class="form-intro"><h2>Pongámonos en contacto</h2><p>Cuéntenos sus necesidades para recibir una propuesta a medida, sin compromiso.</p>
+<ul class="contact-list"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li><li>{ico('clock')}<span>Horario de oficina: de 10.00h a 14.00h</span></li></ul>
 </div>
 <form class="cf" data-cf novalidate>
 <div class="cf-q"><p class="cf-qt">¿Es usted una empresa?<i>*</i></p>
@@ -313,12 +313,6 @@ def post(p):
 def contacto():
     return f'''<main class="view" id="view-contacto" data-title="Contacto · Grupo Green" hidden>
 {page_head('Contacto', 'Estamos a su disposición para cualquier consulta o presupuesto.', ('gg-azul', 'center 70%'), [('Inicio', '#/'), ('Contacto', None)])}
-<section class="cdata reveal"><div class="wrap cdata-grid">
-<div>{ico('phone')}<b>Teléfono y WhatsApp</b><a href="tel:{PHONE_TEL}">{PHONE}</a></div>
-<div>{ico('mail')}<b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-<div>{ico('pin')}<b>Oficina</b><span>{ADDR}</span></div>
-<div>{ico('clock')}<b>Horario</b><span>Lunes a viernes, de 10:00 a 14:00</span></div>
-</div></section>
 {contact_form()}
 </main>'''
 
@@ -332,14 +326,15 @@ def legal():
 </main>'''
 
 def footer():
-    svc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
-    comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in c["offer"])}</ul></div>' for c in COMPANIES)
+    svc = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for r, n in NAV_SVC)
+    ft_tags = {'Green Group': BANNER_TAGS[1], 'Green Seguridad': BANNER_TAGS[0], 'City Serveis': BANNER_TAGS[2], 'Trego Group': BANNER_TAGS[3]}
+    comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in ft_tags.get(c["name"], c["offer"]))}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>GRUPO GREEN</b></span></a><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
+<div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>GRUPO GREEN</b></span></a><p>Seguridad y vigilancia, servicios auxiliares, limpieza e higiene industrial y servicios integrales.</p></div>
 <div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
-<div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul>
-<p class="ft-call">Si tiene alguna pregunta, llámenos al <a href="tel:{PHONE_TEL}"><b>{PHONE}</b></a></p></div>
+<div><p class="ft-h">Contacto</p><ul class="ft-contact"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li><li>{ico('clock')}<span>Horario de oficina:<br/>de 10.00h a 14.00h</span></li></ul></div>
+<div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul></div>
 </div><div class="wrap ft-comps"><p class="ft-h">Empresas del grupo</p><div class="ft-comps-grid">{comps}</div></div><div class="wrap ft-bottom"><span>© 2026 Grupo Green · Green Group Serveis Integrals S.L.</span><span><a href="#/aviso-legal">Aviso legal</a><a href="#/aviso-legal">Política de privacidad</a><a href="#/aviso-legal">Uso de cookies</a></span></div></footer>'''
 
 # ---------------------------------------------------------------- montaje

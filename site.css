@@ -344,7 +344,7 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 
 /* ---------- pie ---------- */
 .site-footer{background:#F7F6F2;padding:70px 0 0;color:var(--ink)}
-.ft-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px}
+.ft-grid{display:grid;grid-template-columns:1.1fr .8fr 1fr 1.3fr .7fr;gap:36px}
 .ft-gg{margin-bottom:16px}
 .ft-gg .cn-logo{width:84px;height:84px}
 .ft-gg b{font-size:24px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
@@ -733,7 +733,7 @@ main.view[hidden]{display:none}
   .form-sec .form-grid{grid-template-columns:1fr;gap:38px}
   .form-intro{display:grid;grid-template-columns:1fr auto;column-gap:70px;align-items:end}
   .form-intro > *{grid-column:1}
-  .form-intro .contact-list{grid-column:2;grid-row:1 / span 3;align-self:end;margin:0}
+  .form-intro .contact-list{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0}
   .form-intro h2{margin-bottom:12px}
   .form-intro > p:not(.eyebrow){margin-bottom:0}
   .cf{padding:34px 40px 30px;gap:22px}
@@ -749,3 +749,7 @@ main.view[hidden]{display:none}
   .cf-end{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:end}
   .cf-end .cf-foot{flex-direction:column;align-items:flex-end;gap:10px}
 }
+
+.ft-contact li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.ft-contact .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--green)}
+.site-footer .ft-contact a{font-size:14.5px}
