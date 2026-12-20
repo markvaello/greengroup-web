@@ -164,19 +164,21 @@
     var top = Infinity, bot = -Infinity;
     g.segs.forEach(function(s){ var q = (s.kind === 'h' || s.kind === 'v') ? s.el.parentNode.parentNode.getBoundingClientRect() : s.el.getBoundingClientRect(); if (q.height || q.width) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
     if (top === Infinity) return;
-    /* avance: empieza cuando la zona asoma por abajo y termina cuando está centrada */
-    var mid = (top + bot) / 2, start = vh + (bot - top) / 2 + vh * .15, end = vh * .42;
-    var P = reduce ? 1 : Math.max(0, Math.min(1, (start - mid) / (start - end)));
+    /* la animación arranca una sola vez, cuando la zona de las líneas ya se ve bien */
+    if (!g.t0 && !reduce && top < vh * .8 && bot > vh * .15) { g.t0 = performance.now(); g.D = Math.max(1600, g.segs.length * 1100); follow(g.D + 300); }
+    var P = reduce ? 1 : (g.t0 ? Math.min(1, (performance.now() - g.t0) / g.D) : 0);
+    P = P < .5 ? 2 * P * P : 1 - Math.pow(-2 * P + 2, 2) / 2;
     var n = g.segs.length, wingAt = null;
     g.segs.forEach(function(s, i){
-      var f = Math.max(0, Math.min(1, P * n - i)) * (reduce ? 1 : horiz(s.el));
+      var hid = horiz(s.el) < .5;
+      var f = hid ? 1 : Math.max(0, Math.min(1, P * n - i));
       var el = s.el;
       if (s.kind === 'h') el.style.transform = 'scaleX(' + f + ')';
       else if (s.kind === 'v') el.style.transform = 'scaleY(' + f + ')';
       else if (s.kind === 'u') {
         var rects = geom(s), tot = 0; rects.forEach(function(q){ tot += q.x2 - q.x1; });
         el.style.backgroundSize = (f * tot) + 'px 100%';
-        if (f > 0 && f < 1 && !wingAt) {
+        if (f > 0 && f < 1 && !wingAt && !hid) {
           var d = f * tot;
           for (var k = 0; k < rects.length; k++) { var q = rects[k], L = q.x2 - q.x1; if (d <= L || k === rects.length - 1) { wingAt = {x: q.x1 + Math.min(d, L), y: q.y1, a: 0}; break; } d -= L; }
         }
