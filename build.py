@@ -141,7 +141,7 @@ def home():
 <div class="cols-txt"><p>En <b>Grupo Green</b> reunimos cuatro empresas especializadas para ofrecer <b>externalización de servicios</b> a su empresa con un único interlocutor.</p>
 <p>Nuestro trabajo se basa en <b>personas formadas y comprometidas</b>, en la cercanía con cada cliente y en un servicio serio y de calidad, <b>año tras año</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{comp}</div>{car_nav(True)}</div></div></section>
-<section class="figures reveal"><div class="wrap"><h2>Grupo Green lo componen <u>personas</u></h2>
+<section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
 <svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 4c10 40 30 70 60 58 22-9 6-38-10-24-14 12 4 40 52 40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M104 70l8 8-10 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 <div class="fig-row">
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="100">+100</p><p class="fig-u">profesionales</p><small>En Cataluña y en el resto de España</small></div>
