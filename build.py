@@ -141,6 +141,8 @@ BANNER_TAGS = [
     ['Ingeniería', 'Mantenimiento', 'Montadores', 'Jardinería'],
 ]
 
+SUBS_TITLE = {'eventos': 'Nuestros servicios integrales'}
+
 def home():
     banners = [
       ('circ-gs', 'Seguridad y vigilancia', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
@@ -197,7 +199,7 @@ def service(s):
 {statement(f'En <b>Grupo Green</b> le ofrecemos {s["name"].lower()} <b>con personal propio, formado y cercano</b>, adaptado a lo que usted necesita.')}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{s['h2']}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['title'])}</div></div></section>
-<section class="subs reveal"><div class="wrap"><h2 class="h-mid">Nuestros servicios de {s["name"].lower()}</h2><div class="tiles">{tiles}</div></div></section>
+<section class="subs reveal"><div class="wrap"><h2 class="h-mid">{SUBS_TITLE.get(s["id"], "Nuestros servicios de " + s["name"].lower())}</h2><div class="tiles">{tiles}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
 <div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['photo'] or ('gs-dos', 'center 25%'), '')}<span class="why-bar"></span></div></div></section>
 {contact_form(s['id'])}
