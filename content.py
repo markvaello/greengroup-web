@@ -107,3 +107,6 @@ WHY = [
   ('Disponibilidad 24/7', 'También noches, fines de semana y festivos.'),
   ('Todo en un mismo grupo', 'Seguridad, auxiliares, limpieza, jardinería y mantenimiento con un único interlocutor.'),
 ]
+
+# Fotos de la portada, en el orden en que salen (número K = archivo hero-K; no cambia nunca)
+HERO_ORDER = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]

@@ -100,11 +100,10 @@
     });
   }
 
-  /* inicio: fotos de fondo en orden aleatorio, cada 4 s */
+  /* inicio: fotos de fondo en el orden fijado (HERO_ORDER), cada 4 s */
   (function(){
     var box = document.querySelector('.hero-slides'); if (!box) return;
     var imgs = [].slice.call(box.children);
-    for (var k = imgs.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = imgs[k]; imgs[k] = imgs[j]; imgs[j] = t; }
     var i = 0, prev = null;
     function next(){
       var cur = imgs[i % imgs.length];
