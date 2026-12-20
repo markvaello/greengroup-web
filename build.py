@@ -126,7 +126,7 @@ def home():
       ('circ-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
       ('circ-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
     ]
-    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg), banner=True)}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
+    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(next(c for c in COMPANIES if c["circ"]==lg))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i) for i, c in enumerate(COMPANIES))
     svc = ''.join(card(s['photo'], s['name'], s['card'], f'#/{s["id"]}', i=i) for i, s in enumerate(SERVICES))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
