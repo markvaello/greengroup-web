@@ -122,7 +122,7 @@ def other_services(cur):
 def home():
     banners = [
       ('circ-gs', 'Seguridad Privada', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
-      ('circ-gg', 'Su evento, de principio a fin', 'control de accesos, seguridad, montaje y parking', ('gs-confeti', 'center 40%'), 'eventos'),
+      ('circ-gg', 'Su evento, de principio a fin', 'control de accesos, seguridad, montaje y parking', ('gg-estadio', '70% 45%'), 'eventos'),
       ('circ-city', 'Espacios limpios y cuidados', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
       ('circ-trego', 'Mantenimiento y jardinería', 'para comunidades, empresas e instalaciones', None, 'mantenimiento'),
     ]
