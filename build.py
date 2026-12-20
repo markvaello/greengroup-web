@@ -88,8 +88,8 @@ def card(photo, title, text, href, more='Ver detalles', i=0):
 <h3><a href="{href}">{title}</a></h3><p>{text}</p><a class="more" href="{href}">{more} {ARROW}</a>
 </article>'''
 
-def statement(t):
-    return f'<section class="statement reveal"><div class="wrap"><p>{t}</p></div></section>'
+def statement(t, sid=''):
+    return f'<section class="statement reveal"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="wrap"><p>{t}</p></div></section>'
 
 def news_card(p):
     return f'''<article class="ncard"><a class="ncard-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
@@ -135,7 +135,7 @@ def home():
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
-{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>')}
+{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="intro reveal"><div class="wrap"><p class="eyebrow">Compromiso</p><h2 class="h-big">Nuestro compromiso es <br/>su tranquilidad.</h2>
 <div class="cols-txt"><p>En <b>Grupo Green</b> reunimos cuatro empresas especializadas para ofrecer <b>externalización de servicios</b> a su empresa con un único interlocutor.</p>
