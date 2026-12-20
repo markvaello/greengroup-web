@@ -727,3 +727,25 @@ main.view[hidden]{display:none}
   .cf-2{grid-template-columns:1fr}
   .cf-btn{width:100%;justify-content:center}
 }
+
+/* formulario ancho y compacto (ordenador) */
+@media (min-width:821px){
+  .form-sec .form-grid{grid-template-columns:1fr;gap:38px}
+  .form-intro{display:grid;grid-template-columns:1fr auto;column-gap:70px;align-items:end}
+  .form-intro > *{grid-column:1}
+  .form-intro .contact-list{grid-column:2;grid-row:1 / span 3;align-self:end;margin:0}
+  .form-intro h2{margin-bottom:12px}
+  .form-intro > p:not(.eyebrow){margin-bottom:0}
+  .cf{padding:34px 40px 30px;gap:22px}
+  .cf-q{display:grid;grid-template-columns:auto minmax(0,620px);align-items:center;column-gap:40px}
+  .cf-q .cf-qt{margin:0}
+  .cf-q .cf-hint{grid-column:2}
+  .cf-body{grid-template-columns:1fr 1fr;column-gap:34px;row-gap:22px}
+  .cf-contact,.cf-end{grid-column:1/-1}
+  .cf-contact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cf-contact > .cf-st,.cf-contact > .cf-ta{grid-column:1/-1}
+  .cf-contact > .cf-2{display:contents}
+  .cf[data-tipo=empresa] .cf-contact .cf-name{grid-column:span 2}
+  .cf-end{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:end}
+  .cf-end .cf-foot{flex-direction:column;align-items:flex-end;gap:10px}
+}

@@ -120,9 +120,9 @@ def contact_form(subject=''):
     usr = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
     chk = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     return f'''<section class="form-sec reveal" id="formulario"><div class="wrap form-grid">
-<div class="form-intro"><p class="eyebrow">Contacto</p><h2>¿Hablamos?</h2><p>Cuéntenos qué necesita y le preparamos una propuesta a medida, sin compromiso.</p>
+<div class="form-intro"><p class="eyebrow">Contacto</p><h2>Pongámonos en contacto</h2><p>Cuéntenos sus necesidades para recibir una propuesta a medida, sin compromiso.</p>
 <ul class="contact-list"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li></ul>
-<ul class="cf-trust"><li>{chk}Respuesta en menos de 24 horas laborables</li><li>{chk}Presupuesto sin compromiso</li><li>{chk}Un único responsable para todos sus servicios</li></ul></div>
+</div>
 <form class="cf" data-cf novalidate>
 <div class="cf-q"><p class="cf-qt">¿Es usted una empresa?<i>*</i></p>
 <div class="cf-seg" role="radiogroup" aria-label="¿Es usted una empresa?">
@@ -130,21 +130,21 @@ def contact_form(subject=''):
 <label class="cf-opt"><input type="radio" name="tipo" value="particular" required/><span class="cf-ic">{usr}</span><span class="cf-ot"><b>No</b><small>Soy un particular</small></span><span class="cf-tick">{chk}</span></label>
 </div><p class="cf-hint">Elija una opción para continuar.</p></div>
 <div class="cf-body">
-<div class="cf-sec"><p class="cf-st"><span>1</span>Servicio</p>
+<div class="cf-sec cf-svc"><p class="cf-st"><span>1</span>Servicio</p>
 <div class="cf-2"><label class="cf-f cf-sel"><select name="servicio" required data-gen><option value="" disabled{"" if subject else " selected"} hidden></option>{gen}</select><span>Servicio general<i>*</i></span></label>
 <label class="cf-f cf-sel"><select name="servicio_especifico" data-spec disabled><option value="" selected></option></select><span>Servicio específico</span></label></div></div>
 <div class="cf-sec" data-only="empresa"><p class="cf-st"><span>2</span>Datos de la empresa</p>
 <div class="cf-2">{fld('Nombre de la empresa', 'empresa')}{fld('NIF', 'nif', extra='maxlength="9" pattern="[A-Za-z0-9]{{8,9}}" autocapitalize="characters" data-nif')}</div></div>
 <div class="cf-sec" data-only="particular"><p class="cf-st"><span>2</span>Motivo</p>
 <label class="cf-f cf-sel"><select name="motivo" required><option value="" selected disabled hidden></option><option>Solicitar presupuesto</option><option>Solicitar información</option></select><span>Motivo de la consulta<i>*</i></span></label></div>
-<div class="cf-sec"><p class="cf-st"><span>3</span>Datos de contacto</p>
+<div class="cf-sec cf-contact"><p class="cf-st"><span>3</span>Datos de contacto</p>
 <div class="cf-2">{fld('Nombre', 'nombre', cls='cf-name')}<span data-only="particular">{fld('Apellidos', 'apellidos')}</span></div>
 <div class="cf-2">{fld('Correo electrónico', 'email', 'email')}{fld('Teléfono', 'telefono', 'tel', extra='inputmode="tel"')}</div>
-<label class="cf-f cf-ta"><textarea name="mensaje" rows="4" placeholder=" "></textarea><span>Mensaje (opcional)</span></label></div>
-<div class="cf-legal">
+<label class="cf-f cf-ta"><textarea name="mensaje" rows="3" placeholder=" "></textarea><span>Mensaje (opcional)</span></label></div>
+<div class="cf-end"><div class="cf-legal">
 <label class="cf-chk"><input type="checkbox" name="privacidad" required/><span class="cf-box">{chk}</span><span>He leído y entendido la información facilitada y consiento el tratamiento de mis datos de carácter personal, según la <a href="#/aviso-legal">política de privacidad</a>.<i>*</i></span></label>
 <label class="cf-chk"><input type="checkbox" name="comunicaciones"/><span class="cf-box">{chk}</span><span>Autorizo a Grupo Green a enviarme información relativa a las actividades, productos o servicios de las empresas del grupo.</span></label></div>
-<div class="cf-foot"><button class="cf-btn" type="submit"><span>Enviar solicitud</span>{ARROW}</button><p class="cf-req"><i>*</i> Campos obligatorios</p></div>
+<div class="cf-foot"><button class="cf-btn" type="submit"><span>Enviar solicitud</span>{ARROW}</button><p class="cf-req"><i>*</i> Campos obligatorios</p></div></div>
 </div>
 <div class="cf-ok" hidden><span class="cf-ok-ic">{chk}</span><h3>¡Gracias! Hemos recibido su solicitud</h3><p>Le responderemos en menos de 24 horas laborables.</p></div>
 </form>
