@@ -168,16 +168,16 @@ def other_services(cur):
 SHORT = {'sector-museos': 'Museos'}
 # Inicio · «Servicios para cada necesidad»: una tarjeta por servicio principal
 SVC_CARDS = [
+    ('Limpieza industrial', 'Naves, plantas de producción, maquinaria e instalaciones solares.', 'limpieza', ('hero-09', 'center 40%')),
     ('Seguridad y vigilancia', 'Vigilantes de seguridad habilitados de Green Seguridad, de día y de noche.', 'seguridad', ('gs-tres', 'center 30%')),
     ('Aerovigilancia', 'Vigilancia con drones para grandes superficies, polígonos y plantas.', 'seguridad', ('hero-20', 'center 40%')),
-    ('Videovigilancia', 'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo.', 'seguridad', ('sec-video', 'center 50%')),
-    ('Housekeeping', 'Limpieza de habitaciones y zonas de hotel con los estándares que piden sus huéspedes.', 'limpieza', ('gg-limpieza', 'center 30%')),
+    ('Conserjería', 'Conserjes y porteros para comunidades, oficinas y edificios corporativos.', 'auxiliares', ('gg-portada', 'center 50%')),
     ('Limpieza y desinfección', 'Espacios de trabajo, zonas comunes y superficies de contacto limpios y seguros.', 'limpieza', ('hero-11', 'center 40%')),
-    ('Limpieza industrial', 'Naves, plantas de producción, maquinaria e instalaciones solares.', 'limpieza', ('hero-09', 'center 40%')),
+    ('Videovigilancia', 'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo.', 'seguridad', ('sec-video', 'center 50%')),
+    ('Jardinería', 'Cuidado de jardines y zonas verdes durante todo el año.', 'jardineria', ('hero-03', 'center 40%')),
+    ('Housekeeping', 'Limpieza de habitaciones y zonas de hotel con los estándares que piden sus huéspedes.', 'limpieza', ('gg-limpieza', 'center 30%')),
     ('Ingeniería y mantenimiento', 'Mantenimiento de instalaciones, climatización y personal de montaje.', 'mantenimiento', ('hero-14', 'center 30%')),
     ('Auxiliares de servicio', 'Control de accesos, información y apoyo en edificios, recintos y eventos.', 'auxiliares', ('gg-estadio', 'center 40%')),
-    ('Conserjería', 'Conserjes y porteros para comunidades, oficinas y edificios corporativos.', 'auxiliares', ('gg-portada', 'center 50%')),
-    ('Jardinería', 'Cuidado de jardines y zonas verdes durante todo el año.', 'jardineria', ('hero-03', 'center 40%')),
 ]
 TICKER = [n for n, _, _ in SECTORS]
 
