@@ -203,7 +203,7 @@ def home():
       ('circ-gs', 'Seguridad y vigilancia', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
       ('circ-gg', 'Servicios auxiliares', 'control de accesos, conserjería, portería y parking', ('gg-estadio', '70% 45%'), 'auxiliares'),
       ('circ-city', 'Limpieza e higiene industrial', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
-      ('circ-trego', 'Servicios integrales', 'para comunidades, empresas e instalaciones', None, 'eventos'),
+      ('circ-trego', 'Servicios integrales', 'para comunidades, empresas e instalaciones', ('hero-12', 'center 45%'), 'eventos'),
     ]
     bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(dict(next(c for c in COMPANIES if c["circ"]==lg), **({'short': 'Servicios de seguridad'} if lg == 'circ-gs' else {})))}</span><h3>{t}</h3><p class="banner-sub">{''.join(f'<span><i class="bdot"></i>{x}</span>' for x in tags)}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for (lg, t, s, ph, r), tags in zip(banners, BANNER_TAGS))
     svc_n = dict(NAV_SVC)
