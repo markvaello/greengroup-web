@@ -58,7 +58,7 @@ NAV_SVC = [('seguridad', 'Seguridad'), ('limpieza', 'Limpieza'), ('eventos', 'Se
 
 def header():
     svc = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}</a></li>' for r, n in NAV_SVC)
-    sec = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for n, _, r in SECTORS)
+    sec = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}</a></li>' for n, _, r in SECTORS)
     msvc = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for r, n in NAV_SVC)
     return f'''<header class="site-header" id="top">
 <div class="hd-in">
@@ -66,9 +66,9 @@ def header():
 <nav class="hd-nav" aria-label="Principal">
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SERVICIOS {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">NUESTROS SERVICIOS</p><ul class="dd-cols">{svc}</ul></div></div>
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">DÓNDE PRESTAMOS NUESTROS SERVICIOS</p><ul class="dd-cols">{sec}</ul></div></div>
-<a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a><a class="hd-link" href="#/contacto" data-route="contacto">CONTACTO</a>
+<a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a>
 </nav>
-<div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="hd-quote" href="#/contacto">PRESUPUESTO</a></div>
+<div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="hd-quote" href="#/contacto" data-route="contacto">CONTACTO</a></div>
 <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false">{ico('menu')}</button>
 </div>
 </header>
@@ -121,11 +121,11 @@ def other_services(cur):
     return f'<section class="others reveal"><div class="wrap"><p class="eyebrow">Otros servicios del grupo</p><div class="others-row">{items}</div></div></section>'
 
 # ---------------------------------------------------------------- inicio
-TICKER = ['Seguridad privada', 'Vigilantes de seguridad', 'Controladores de acceso', 'Auxiliares de servicio', 'Conserjería y portería', 'Eventos', 'Personal de montaje', 'Parking', 'Limpieza y desinfección', 'Jardinería', 'Mantenimiento']
+TICKER = [n for n, _, _ in SECTORS]
 
 def ticker():
     one = ''.join(f'<span>{t}</span><i></i>' for t in TICKER)
-    return f'<section class="ticker" aria-label="Nuestros servicios"><div class="ticker-in"><div class="ticker-run">{one}</div><div class="ticker-run" aria-hidden="true">{one}</div></div></section>'
+    return f'<section class="ticker" aria-label="Nuestros clientes"><div class="ticker-in"><div class="ticker-run">{one}</div><div class="ticker-run" aria-hidden="true">{one}</div></div></section>'
 
 def home():
     banners = [
@@ -189,6 +189,25 @@ def service(s):
 <div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['photo'] or ('gs-dos', 'center 25%'), '')}<span class="why-bar"></span></div></div></section>
 {contact_form(s['id'])}
 {other_services(s['id'])}
+</main>'''
+
+TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 40%')]
+
+def sector_page(s):
+    names = {x['id']: x['name'] for x in SERVICES}
+    cards = ''.join(f'''<a class="sec-svc" href="#/{sid}"><span class="sec-svc-n">{i+1:02d}</span><b>{t}</b><p>{d}</p><span class="more">Ver servicio {ARROW}</span></a>''' for i, (sid, t, d) in enumerate(s['svcs']))
+    why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
+    paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
+    others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
+    return f'''<main class="view" id="view-{s["id"]}" data-title="{s["name"]} · Grupo Green" hidden>
+{page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)])}
+<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>Servicios para {s['name'].lower()}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
+<div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
+<section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Lo que hacemos en {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
+<section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
+<div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(TEAM[SECTORS_FULL.index(s) % len(TEAM)], '')}<span class="why-bar"></span></div></div></section>
+{contact_form()}
+<section class="others reveal"><div class="wrap"><p class="eyebrow">Otros sectores</p><div class="others-row">{others}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- otras páginas
@@ -275,7 +294,7 @@ def footer():
 def build():
     css = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read()
     js = open(os.path.join(ROOT, 'site.js'), encoding='utf-8').read()
-    views = home() + ''.join(service(s) for s in SERVICES) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + contacto() + legal()
+    views = home() + ''.join(service(s) for s in SERVICES) + ''.join(sector_page(s) for s in SECTORS_FULL) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + contacto() + legal()
     page = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento</title>
