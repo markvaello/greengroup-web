@@ -165,7 +165,7 @@
     g.segs.forEach(function(s){ var q = (s.kind === 'h' || s.kind === 'v') ? s.el.parentNode.parentNode.getBoundingClientRect() : s.el.getBoundingClientRect(); if (q.height || q.width) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
     if (top === Infinity) return;
     /* avance: empieza cuando la zona asoma por abajo y termina cuando está centrada */
-    var mid = (top + bot) / 2, start = vh + (bot - top) / 2 - 40, end = vh * .5;
+    var mid = (top + bot) / 2, start = vh + (bot - top) / 2 + vh * .15, end = vh * .42;
     var P = reduce ? 1 : Math.max(0, Math.min(1, (start - mid) / (start - end)));
     var n = g.segs.length, wingAt = null;
     g.segs.forEach(function(s, i){

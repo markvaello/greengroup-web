@@ -500,12 +500,10 @@ main.view[hidden]{display:none}
 /* ================= EL VUELO DE GREEN =================
    Por donde iban las líneas pasa el ala dorada y deja una estela verde.
    La animación sigue al desplazamiento: hacia abajo avanza, hacia arriba retrocede. */
-.fcard-img img,.fcard-img .ph-empty,.split-img img,.split-img .ph-empty,.why-img img,.why-img .ph-empty{clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%)}
-.fcard-r .fcard-img img,.fcard-r .fcard-img .ph-empty{clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 64px)}
-.bracket{position:absolute;z-index:3;inset:-24px -14px -18px -14px;pointer-events:none}
+.bracket{position:absolute;z-index:0;inset:-24px -14px -18px -14px;pointer-events:none}
 .bk{position:absolute}
-.bk-t{top:0;left:28%;width:32%;height:42px}
-.bk-b{bottom:0;left:0;width:46%;height:20px}
+.bk-t{top:0;left:28%;width:32%;height:18px}
+.bk-b{bottom:0;left:0;width:46%;height:12px}
 .fcard-r .bk-b{left:auto;right:0}
 .split-img .bk-t,.why-img .bk-t{left:auto;right:6%}
 .split-img .bk-b,.why-img .bk-b{display:none}
@@ -1006,7 +1004,7 @@ html{background:#24302A}body{max-width:390px;margin:0 auto;overflow-x:clip;box-s
     g.segs.forEach(function(s){ var q = (s.kind === 'h' || s.kind === 'v') ? s.el.parentNode.parentNode.getBoundingClientRect() : s.el.getBoundingClientRect(); if (q.height || q.width) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
     if (top === Infinity) return;
     /* avance: empieza cuando la zona asoma por abajo y termina cuando está centrada */
-    var mid = (top + bot) / 2, start = vh + (bot - top) / 2 - 40, end = vh * .5;
+    var mid = (top + bot) / 2, start = vh + (bot - top) / 2 + vh * .15, end = vh * .42;
     var P = reduce ? 1 : Math.max(0, Math.min(1, (start - mid) / (start - end)));
     var n = g.segs.length, wingAt = null;
     g.segs.forEach(function(s, i){
