@@ -148,7 +148,7 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .banner p.banner-sub{font-size:21px;line-height:1.5;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;align-items:center;column-gap:36px;row-gap:6px}
 .banner-sub span{white-space:nowrap}
 .banner-sub .bdot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:8px;vertical-align:middle}
-@media (max-width:820px){.banner p.banner-sub{font-size:16px;column-gap:18px}.banner-sub span{white-space:normal}.banner-sub .bdot{width:5px;height:5px}}
+@media (max-width:820px) and (pointer:coarse){.banner p.banner-sub{font-size:16px;column-gap:18px}.banner-sub span{white-space:normal}.banner-sub .bdot{width:5px;height:5px}}
 .banner-img{position:relative;overflow:hidden}
 .banner-img img,.banner-img .ph-empty{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .banner:hover .banner-img img{transform:scale(1.04)}
@@ -167,7 +167,7 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .fcard-list li{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .fcard-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
 .fcard-r .fcard-list{justify-content:flex-end}
-@media (max-width:820px){.fcard-r .fcard-list{justify-content:flex-start}.fcard-list{font-size:14px;gap:5px 16px}.fcard-list li{white-space:normal}}
+@media (max-width:820px) and (pointer:coarse){.fcard-r .fcard-list{justify-content:flex-start}.fcard-list{font-size:14px;gap:5px 16px}.fcard-list li{white-space:normal}}
 .ph-empty{background:linear-gradient(135deg,var(--ink2),var(--ink3));position:relative;overflow:hidden}
 .ph-empty .ph-wing{position:absolute;right:-6%;bottom:-10%;width:46%;aspect-ratio:1;opacity:.12;background:url(assets/logo-grupo-green-blanco.svg) left center/auto 100% no-repeat}
 
@@ -303,13 +303,13 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .why-img.why-play .bk-b .h{animation:whyH .8s .6s cubic-bezier(.65,0,.35,1) both}
 @keyframes whyH{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes whyV{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@media (max-width:820px){.why-wing{width:28px;height:25px;--wr:78deg}}
+@media (max-width:820px) and (pointer:coarse){.why-wing{width:28px;height:25px;--wr:78deg}}
 @media (prefers-reduced-motion:reduce){.why-i[open] .why-wing,.why-img.why-play img,.why-img.why-play .ph-empty,.why-img.why-play .why-bar,.why-img.why-play .bk i{animation:none}.why-wing{transform:rotate(var(--wr))}}
 .form-sec{background:var(--cream);padding:90px 0}
 .form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
 .form-intro h2{font-size:48px;margin-bottom:18px}
 .cf-legal .cf-chk > span:last-child{max-width:60ch;text-wrap:balance}
-@media (min-width:821px){.form-sec .form-intro h2{white-space:nowrap;font-size:clamp(32px,3.6vw,48px)}}
+@media (min-width:821px), (pointer:fine){.form-sec .form-intro h2{white-space:nowrap;font-size:clamp(32px,3.6vw,48px)}}
 .form-intro > p{color:var(--ink);margin-bottom:28px}
 .form-intro > p.eyebrow{color:var(--green);margin-bottom:10px}
 .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
@@ -334,12 +334,23 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .comp:hover{border-color:var(--green);transform:translateY(-4px)}
 .comp p{font-size:14.5px}
 .comp .more{margin-top:auto;padding-top:10px;font-size:15px}
-.vals{padding:30px 0 90px}
-.vals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
-.val{padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
-.val b{font-size:38px;font-weight:600;color:var(--green)}
-.val h3{font-size:22px;margin:6px 0 6px;font-weight:600}
-.val p{color:var(--dim)}
+.vals{background:var(--ink3);color:#fff;padding:72px 0;position:relative;overflow:hidden}
+.vals-in{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:start}
+.vals-head{position:sticky;top:calc(var(--head) + 40px)}
+.vals h2{color:#fff;font-size:44px;margin-bottom:22px;white-space:nowrap}
+.vals h2 u{background-image:linear-gradient(transparent 86%,var(--green) 86%,var(--green) 96%,transparent 96%)}
+.vals-head p{color:rgba(255,255,255,.75);font-size:16px;max-width:300px}
+.vals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}
+.val{background:var(--ink3);padding:22px 24px 24px;transition:background .3s}
+.val:hover{background:#28493A}
+.val-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.val-ic{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(143,217,174,.4);display:grid;place-items:center;color:var(--green-l);transition:background .3s,border-color .3s,color .3s}
+.val-ic svg{width:20px;height:20px}
+.val:hover .val-ic{background:var(--green);border-color:var(--green);color:#fff}
+.val b{font-size:34px;font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--green-l);letter-spacing:.02em}
+.val h3{color:#fff;font-size:20px;font-weight:600;margin:0 0 6px}
+.val p{color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.45}
+@media (max-width:1100px) and (pointer:coarse){.vals-grid{grid-template-columns:1fr 1fr}}
 .center-cta{text-align:center;margin-top:46px}
 .press-all{row-gap:50px}
 .post{max-width:820px;padding:70px 0 90px}
@@ -382,7 +393,7 @@ main.view{display:block}
 main.view[hidden]{display:none}
 
 /* ---------- móvil ---------- */
-@media (max-width:820px){
+@media (max-width:820px) and (pointer:coarse){
   :root{--head:70px}
   .wrap{width:calc(100% - 40px)}
   .hd-in{width:calc(100% - 40px);gap:10px}
@@ -480,8 +491,18 @@ main.view[hidden]{display:none}
   .f2{grid-template-columns:1fr}
   .others-row a{padding:10px 14px;font-size:12.5px}
   .comps-grid{grid-template-columns:1fr;gap:14px}
-  .vals-grid{grid-template-columns:1fr}
-  .val{padding:22px 0}
+  .vals{padding:56px 0}
+  .vals-in{grid-template-columns:1fr;gap:28px}
+  .vals-head{position:static}
+  .vals h2{font-size:30px;margin-bottom:14px}
+  .vals-grid{grid-template-columns:1fr 1fr}
+  .val{padding:22px 16px 24px}
+  .val-top{margin-bottom:18px}
+  .val-ic{width:40px;height:40px}
+  .val-ic svg{width:20px;height:20px}
+  .val b{font-size:32px}
+  .val h3{font-size:17px}
+  .val p{font-size:14px}
   .post{padding:44px 0 60px}
   .post p{font-size:16px}
   .post .post-lede{font-size:19px}
@@ -506,8 +527,8 @@ main.view[hidden]{display:none}
 .ft-comp .cn-tx b{font-size:17px}
 .ft-comp ul{margin-top:14px;padding-left:70px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dim)}
 .ft-comp a:hover b{color:var(--green)}
-@media (min-width:821px){.ft-comp .cn-tx small{font-size:11px;letter-spacing:.04em;white-space:nowrap}}
-@media (max-width:820px){
+@media (min-width:821px), (pointer:fine){.ft-comp .cn-tx small{font-size:11px;letter-spacing:.04em;white-space:nowrap}}
+@media (max-width:820px) and (pointer:coarse){
   .ft-comps-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
   .ft-comp .cn-logo{width:44px;height:44px}
   .ft-comp .cn{gap:10px}
@@ -522,6 +543,28 @@ main.view[hidden]{display:none}
 /* Trabaje con nosotros dentro de Nosotros */
 .emp-anchor{padding-top:90px;scroll-margin-top:var(--head)}
 .emp-lead{font-size:18px;color:var(--dim);margin-top:10px}
+.emp-sec{margin-top:40px}
+.cf-jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cf-jobs .cf-opt{padding:16px 40px 16px 16px;align-items:flex-start}
+.cf-jobs .cf-ic{width:42px;height:42px}
+.cf-jobs .cf-ic svg{width:22px;height:22px}
+.cf-jobs .cf-ot b{font-size:16.5px;line-height:1.25}
+.cf-jobs .cf-ot small{font-size:13px;line-height:1.4}
+.cf-jobs.is-err .cf-opt{border-color:#d9534f}
+.cf-file{position:relative;display:flex;align-items:center;gap:16px;padding:18px;border:1.5px dashed #c5ccc8;border-radius:14px;background:#fafbfa;cursor:pointer;transition:border-color .2s,background .2s}
+.cf-file:hover{border-color:var(--green)}
+.cf-file input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.cf-file:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.cf-file-ic{width:48px;height:48px;border-radius:12px;background:#eef3f0;color:var(--ink);display:grid;place-items:center;flex:none;transition:background .2s,color .2s}
+.cf-file-ic svg{width:24px;height:24px}
+.cf-file .cf-ot b{font-size:16.5px;word-break:break-all}
+.cf-file-btn{margin-left:auto;flex:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.cf-file.has{border-style:solid;border-color:var(--green);background:#f1faf5}
+.cf-file.has .cf-file-ic{background:var(--green);color:#fff}
+.cf-file.is-err{border-color:#d9534f;background:#fdf4f3}
+@media (min-width:821px), (pointer:fine){.cf-job .cf-jobsec,.cf-job .cf-cvsec{grid-column:1/-1}}
+@media (max-width:1100px) and (pointer:coarse){.cf-jobs{grid-template-columns:1fr 1fr}}
+@media (max-width:820px) and (pointer:coarse){.emp-sec{margin-top:20px}.cf-jobs{grid-template-columns:1fr;gap:10px}.cf-jobs .cf-opt{flex-direction:row;align-items:center}.cf-file{flex-wrap:wrap}.cf-file-btn{margin-left:0}}
 
 
 /* ================= líneas verdes que se dibujan al aparecer ================= */
@@ -548,7 +591,7 @@ main.view[hidden]{display:none}
 .reveal.in u,.reveal.in .fig-u{background-size:100% 100%}
 .reveal .news-wave path{transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1) .3s}
 .reveal.in .news-wave path{stroke-dashoffset:0!important}
-@media (max-width:820px){
+@media (max-width:820px) and (pointer:coarse){
   .fcard-r .bk-b{left:0;right:auto}.fcard-r .bk-b .v{left:0;right:auto}.fcard-r .bk-b .h{transform-origin:left}
 }
 @media (prefers-reduced-motion:reduce){.bk .h,.bk .v{transform:none!important;transition:none}.reveal u,.reveal .fig-u{background-size:100% 100%;transition:none}.reveal .news-wave path{stroke-dashoffset:0!important;transition:none}}
@@ -569,7 +612,7 @@ main.view[hidden]{display:none}
 .fcard-n{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--green);margin-bottom:6px}
 /* barra de contacto fija en el móvil */
 .m-bar{display:none}
-@media (max-width:820px){
+@media (max-width:820px) and (pointer:coarse){
   .hd-tools{display:none}
   .ticker{padding:13px 0}
   .ticker span{font-size:12.5px;padding:0 16px}
@@ -591,8 +634,8 @@ main.view[hidden]{display:none}
 .press-4{grid-template-columns:repeat(4,1fr);gap:28px;row-gap:44px}
 .press-4 .ncard h3{font-size:17px}
 #view-actualidad .press-month:last-of-type{padding-bottom:80px}
-@media (max-width:1100px){.press-4{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:820px){.press-month{padding:34px 0 0}.press-mh{font-size:24px}.press-4{grid-template-columns:1fr}}
+@media (max-width:1100px) and (pointer:coarse){.press-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px) and (pointer:coarse){.press-month{padding:34px 0 0}.press-mh{font-size:24px}.press-4{grid-template-columns:1fr}}
 
 /* páginas de sector */
 .sec-svcs{padding:30px 0 70px}
@@ -606,8 +649,8 @@ main.view[hidden]{display:none}
 .sec-svc:hover img{transform:scale(1.06)}
 .sec-svc:hover .sec-svc-sh{background:linear-gradient(180deg,rgba(14,26,20,.3) 0%,rgba(14,26,20,.8) 100%)}
 .sec-svc:hover .sec-svc-go{background:var(--green);border-color:var(--green)}
-@media (max-width:1100px){.sec-svc-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:820px){.sec-svcs{padding:20px 0 50px}.sec-svc-grid{grid-template-columns:1fr;gap:14px}.sec-svc{aspect-ratio:1.6}}
+@media (max-width:1100px) and (pointer:coarse){.sec-svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px) and (pointer:coarse){.sec-svcs{padding:20px 0 50px}.sec-svc-grid{grid-template-columns:1fr;gap:14px}.sec-svc{aspect-ratio:1.6}}
 
 /* franja de sectores (sustituye a la tira en movimiento) */
 .sect-band{background:var(--ink);color:#fff;border-top:3px solid var(--green);padding:14px 0}
@@ -627,7 +670,7 @@ main.view[hidden]{display:none}
 .sect-band-list a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
 .sect-band-list a:hover{background:var(--ink3)}
 .sect-band-list a:hover svg{transform:translateX(4px)}
-@media (max-width:820px){.sect-band{padding:14px 0}.sect-band-in{grid-template-columns:1fr;gap:10px}.sect-band-h{font-size:17px}.sect-band-track{animation-duration:30s}.sect-band-list{gap:10px;padding-right:10px}.sect-band-list a{padding:0 16px;font-size:13.5px;gap:10px;min-height:40px}.sect-band-list a svg{width:14px;height:14px}}
+@media (max-width:820px) and (pointer:coarse){.sect-band{padding:14px 0}.sect-band-in{grid-template-columns:1fr;gap:10px}.sect-band-h{font-size:17px}.sect-band-track{animation-duration:30s}.sect-band-list{gap:10px;padding-right:10px}.sect-band-list a{padding:0 16px;font-size:13.5px;gap:10px;min-height:40px}.sect-band-list a svg{width:14px;height:14px}}
 @media (prefers-reduced-motion:reduce){.sect-band-track{animation:none}.sect-band-mq{overflow-x:auto}}
 .sec-svc.zoom img,.sec-svc.zoom .ph-empty{transform:scale(1.08);transition-duration:1.2s}
 .sec-svc.zoom .sec-svc-go{background:var(--green);border-color:var(--green)}
@@ -660,7 +703,7 @@ main.view[hidden]{display:none}
 .m-box{fill:var(--ink)}
 .m-hq{font-family:var(--sans);font-weight:700;font-size:17px;fill:#fff;text-anchor:middle;letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.m-pulse{animation:none}}
-@media (max-width:820px){
+@media (max-width:820px) and (pointer:coarse){
   .zonas{padding:56px 0}
   .zonas-grid{grid-template-columns:1fr;gap:30px}
   .zonas-tx>p{margin:16px 0 22px}
@@ -736,7 +779,7 @@ main.view[hidden]{display:none}
 .cf-ok-ic{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
 .cf-ok-ic svg{width:32px;height:32px}
 .cf-ok h3{font-size:26px;margin-bottom:8px}
-@media (max-width:820px){
+@media (max-width:820px) and (pointer:coarse){
   .cf{padding:24px 18px 22px;border-radius:14px;gap:22px}
   .cf-qt{font-size:19px}
   .cf-seg{gap:10px}
@@ -748,7 +791,7 @@ main.view[hidden]{display:none}
 }
 
 /* formulario ancho y compacto (ordenador) */
-@media (min-width:821px){
+@media (min-width:821px), (pointer:fine){
   .form-sec .form-grid{grid-template-columns:1fr;gap:38px}
   .form-intro{display:grid;grid-template-columns:1fr auto;column-gap:70px;align-items:end}
   .form-intro > *{grid-column:1}
@@ -775,7 +818,7 @@ main.view[hidden]{display:none}
 .phead-slides img.on{opacity:1;transform:scale(1);z-index:1}
 .phead-slides img.off{opacity:0;transform:scale(1);z-index:0;transition:opacity 1.6s ease}
 @media (prefers-reduced-motion:reduce){.phead-slides img{transition:opacity 1.2s ease;transform:none!important}}
-@media (min-width:821px){
+@media (min-width:821px), (pointer:fine){
   .form-sec .form-intro{grid-template-rows:1fr auto auto 1fr}
   .form-sec .form-intro > h2{grid-row:2;align-self:end}
   .form-sec .form-intro > p:not(.eyebrow){grid-row:3;align-self:start}
@@ -784,9 +827,9 @@ main.view[hidden]{display:none}
 .fcard-list li.sv-go{cursor:pointer;transition:color .2s}
 .fcard-list li.sv-go:hover,.fcard-list li.sv-go:focus-visible{color:var(--green);outline:none;text-decoration:underline;text-underline-offset:4px}
 .sv-bg{position:fixed;inset:0;z-index:90;background:rgba(14,26,20,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.sv-panel{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(520px,100%);background:#fff;display:flex;flex-direction:column;overflow:auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.3,.7,.2,1);box-shadow:-20px 0 60px -30px rgba(14,26,20,.5)}
+.sv-panel{visibility:hidden;position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(520px,100%);background:#fff;display:flex;flex-direction:column;overflow:auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.3,.7,.2,1);box-shadow:-20px 0 60px -30px rgba(14,26,20,.5)}
 body.sv-open .sv-bg{opacity:1;visibility:visible}
-body.sv-open .sv-panel{transform:none}
+body.sv-open .sv-panel{transform:none;visibility:visible}
 body.sv-open{overflow:hidden}
 .sv-img{position:relative;flex:none;aspect-ratio:16/10;overflow:hidden;background:var(--ink2)}
 .sv-img img,.sv-img .ph-empty{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -800,14 +843,14 @@ body.sv-open{overflow:hidden}
 .sv-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:8px}
 .sv-nav{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:26px;border-top:1px solid var(--line)}
 .sv-nav span{font-size:13px;font-weight:600;color:var(--dim);margin-right:auto}
-@media (max-width:820px){.sv-body{padding:24px 22px 28px}.sv-body h3{font-size:27px}}
+@media (max-width:820px) and (pointer:coarse){.sv-body{padding:24px 22px 28px}.sv-body h3{font-size:27px}}
 @media (prefers-reduced-motion:reduce){.sv-panel,.sv-bg{transition:none}}
 .ft-contact li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
 .ft-contact .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--green)}
 .site-footer .ft-contact a{font-size:14.5px}
-@media (min-width:821px){#view-sector-parques .phead h1{white-space:nowrap;max-width:none;font-size:58px}}
+@media (min-width:821px), (pointer:fine){#view-sector-parques .phead h1{white-space:nowrap;max-width:none;font-size:58px}}
 
-</style></head><body>
+</style><script>(function(){var d=document.documentElement;function f(){if(matchMedia('(pointer:coarse)').matches){d.style.zoom='';return}var ref=Math.max(1280,screen.width||1440),w=window.innerWidth;d.style.zoom=w<ref?String(w/ref):'';}f();addEventListener('resize',f);})();</script></head><body>
 <header class="site-header" id="top">
 <div class="hd-in">
 <a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
@@ -1602,21 +1645,38 @@ body.sv-open{overflow:hidden}
 </div></section>
 <section class="others reveal"><div class="wrap"><p class="eyebrow">Otros sectores</p><div class="others-row"><a href="#/sector-oficinas">Oficinas</a><a href="#/sector-edificios">Edificios corporativos</a><a href="#/sector-industria">Industria</a><a href="#/sector-parques">Complejos empresariales</a><a href="#/sector-hoteles">Hostelería y turismo</a><a href="#/sector-comunidades">Comunidades</a><a href="#/sector-urbanizaciones">Urbanizaciones privadas</a><a href="#/sector-administracion">Administración pública</a><a href="#/sector-retail">Retail y centros comerciales</a><a href="#/sector-museos">Museos y centros formativos</a><a href="#/sector-formativos">Centros formativos</a></div></div></section>
 </main><main class="view" id="view-grupo" data-title="Nosotros · Grupo Green" hidden>
-<section class="phead"><img class="phead-bg" src="assets/gg-malalts.webp" alt="Nosotros" style="object-position:center 60%" decoding="async"/><div class="phead-sh"></div>
+<section class="phead"><img class="phead-bg" src="assets/gg-malalts.webp" alt="Nosotros" style="object-position:center 85%" decoding="async"/><div class="phead-sh"></div>
 <div class="wrap phead-in"><p class="crumbs"><a href="#/">Inicio</a> <span>›</span> <span>Nosotros</span></p><h1>Nosotros</h1><p class="phead-lede">Cuatro empresas especializadas, un mismo equipo y una misma forma de trabajar.</p></div></section>
 <section class="statement reveal"><div class="wrap"><p><b>Grupo Green</b> reúne cuatro empresas para dar a cada cliente <b>todos los servicios que necesita</b> con un único interlocutor.</p></div></section>
 <section class="comps reveal"><div class="wrap"><h2 class="h-mid">Empresas del grupo</h2><div class="comps-grid"><a class="comp" href="#/auxiliares"><span class="cn"><img class="cn-logo" src="assets/circ-gg.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx"><b>Green Group</b><small>Servicios auxiliares</small></span></span><p>Controladores de acceso, auxiliares de servicio, portería, conserjería y parking.</p><span class="more">Ver servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="comp" href="#/seguridad"><span class="cn"><img class="cn-logo" src="assets/circ-gs.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx"><b>Green Seguridad</b><small>Seguridad privada</small></span></span><p>Empresa de seguridad privada autorizada, con nº de inscripción RSP 2026/003.</p><span class="more">Ver servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="comp" href="#/limpieza"><span class="cn"><img class="cn-logo" src="assets/circ-city.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx"><b>City Serveis</b><small>Servicios de limpieza</small></span></span><p>Limpieza industrial, oficinas, hospitales, comunidades y cristales.</p><span class="more">Ver servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="comp" href="#/mantenimiento"><span class="cn"><img class="cn-logo" src="assets/circ-trego.webp" alt="" loading="lazy" width="160" height="160"/><span class="cn-tx"><b>Trego Group</b><small>Servicios integrales</small></span></span><p>Personal de montaje, jardinería y mantenimiento de instalaciones.</p><span class="more">Ver servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></section>
-<section class="vals reveal"><div class="wrap"><h2 class="h-mid">Nuestros valores</h2><div class="vals-grid"><div class="val"><b>01</b><h3>Cercanía</h3><p>Relaciones cercanas y de confianza.</p></div><div class="val"><b>02</b><h3>Responsabilidad</h3><p>Trabajo ético y sostenible.</p></div><div class="val"><b>03</b><h3>Transparencia</h3><p>Comunicación abierta y sincera.</p></div><div class="val"><b>04</b><h3>Compromiso</h3><p>Con la tranquilidad de nuestros clientes.</p></div><div class="val"><b>05</b><h3>Seriedad</h3><p>Un servicio eficaz y de calidad.</p></div><div class="val"><b>06</b><h3>Formación</h3><p>Personal motivado y en formación continua.</p></div></div></div></section>
-<div id="empleo" class="emp-anchor"><div class="wrap"><h2 class="h-mid">Trabaje con nosotros</h2><p class="emp-lead">Buscamos personas responsables, motivadas y con ganas de trabajar.</p></div></div>
-<section class="statement reveal"><div class="wrap"><p>Si tiene experiencia o quiere iniciarse en el sector, <b>envíenos su currículum</b> a <a href="mailto:info@greengroupsl.com">info@greengroupsl.com</a>.</p></div></section>
-<section class="vals reveal"><div class="wrap"><div class="vals-grid">
-<div class="val"><b>01</b><h3>Controladores de acceso</h3><p>Eventos, salas, hoteles y recintos.</p></div>
-<div class="val"><b>02</b><h3>Vigilantes de seguridad</h3><p>Con habilitación de vigilante de seguridad privada.</p></div>
-<div class="val"><b>03</b><h3>Auxiliares y conserjes</h3><p>Comunidades, empresas y edificios.</p></div>
-<div class="val"><b>04</b><h3>Limpieza</h3><p>Oficinas, comunidades y eventos.</p></div>
-<div class="val"><b>05</b><h3>Jardinería</h3><p>Mantenimiento de zonas verdes.</p></div>
-<div class="val"><b>06</b><h3>Mantenimiento</h3><p>Reparaciones, electricidad y fontanería.</p></div>
-</div><p class="center-cta"><a class="btn" href="mailto:info@greengroupsl.com?subject=Curr%C3%ADculum">ENVIAR MI CURRÍCULUM</a></p></div></section>
+<section class="vals reveal"><div class="wrap vals-in"><div class="vals-head"><h2 class="h-mid">Nuestros <u>valores</u></h2><p>Seis principios que forman los pilares de GRUPO GREEN en cada servicio prestado.</p></div><div class="vals-grid"><div class="val"><div class="val-top"><span class="val-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.4 0 4 1.6 4.5 4.5"/></svg></span><b>01</b></div><h3>Cercanía</h3><p>Relaciones cercanas y de confianza.</p></div><div class="val"><div class="val-top"><span class="val-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg></span><b>02</b></div><h3>Responsabilidad</h3><p>Trabajo ético y sostenible.</p></div><div class="val"><div class="val-top"><span class="val-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>03</b></div><h3>Transparencia</h3><p>Comunicación abierta y sincera.</p></div><div class="val"><div class="val-top"><span class="val-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>04</b></div><h3>Compromiso</h3><p>Con la tranquilidad de nuestros clientes.</p></div><div class="val"><div class="val-top"><span class="val-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg></span><b>05</b></div><h3>Seriedad</h3><p>Un servicio eficaz y de calidad.</p></div><div class="val"><div class="val-top"><span class="val-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg></span><b>06</b></div><h3>Formación</h3><p>Personal motivado y en formación continua.</p></div></div></div></section>
+<section id="empleo" class="form-sec emp-anchor emp-sec"><div class="wrap form-grid">
+<div class="form-intro"><h2>Trabaje con nosotros</h2><p>Buscamos personas responsables, motivadas y con ganas de trabajar. Si tiene experiencia o quiere iniciarse en el sector, envíenos su candidatura.</p>
+<ul class="contact-list"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:info@greengroupsl.com?subject=Curr%C3%ADculum">info@greengroupsl.com</a></li></ul></div>
+<form class="cf cf-job" data-job data-tipo="empleo" novalidate>
+<div class="cf-body">
+<div class="cf-sec cf-jobsec"><p class="cf-st"><span>1</span>¿Qué puesto le interesa?<i>*</i></p>
+<div class="cf-jobs" role="radiogroup" aria-label="Puesto">
+<label class="cf-opt"><input type="radio" name="puesto" value="Controladores de acceso" required/><span class="cf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span><span class="cf-ot"><b>Controladores de acceso</b><small>Eventos, salas, hoteles y recintos.</small></span><span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+<label class="cf-opt"><input type="radio" name="puesto" value="Vigilantes de seguridad" required/><span class="cf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg></span><span class="cf-ot"><b>Vigilantes de seguridad</b><small>Con habilitación de vigilante de seguridad privada.</small></span><span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+<label class="cf-opt"><input type="radio" name="puesto" value="Auxiliares y conserjes" required/><span class="cf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg></span><span class="cf-ot"><b>Auxiliares y conserjes</b><small>Comunidades, empresas y edificios.</small></span><span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+<label class="cf-opt"><input type="radio" name="puesto" value="Limpieza" required/><span class="cf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><span class="cf-ot"><b>Limpieza</b><small>Oficinas, comunidades y eventos.</small></span><span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+<label class="cf-opt"><input type="radio" name="puesto" value="Jardinería" required/><span class="cf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg></span><span class="cf-ot"><b>Jardinería</b><small>Mantenimiento de zonas verdes.</small></span><span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+<label class="cf-opt"><input type="radio" name="puesto" value="Mantenimiento" required/><span class="cf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a5 5 0 0 0-4.5 7L4 17.5 6.5 20l6.5-6.5A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/></svg></span><span class="cf-ot"><b>Mantenimiento</b><small>Reparaciones, electricidad y fontanería.</small></span><span class="cf-tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+</div></div>
+<div class="cf-sec cf-contact"><p class="cf-st"><span>2</span>Sus datos</p>
+<div class="cf-2"><label class="cf-f"><input type="text" name="nombre" placeholder=" " required /><span>Nombre<i>*</i></span></label><label class="cf-f"><input type="text" name="apellidos" placeholder=" " required /><span>Apellidos<i>*</i></span></label></div>
+<div class="cf-2"><label class="cf-f"><input type="email" name="email" placeholder=" " required /><span>Correo electrónico<i>*</i></span></label><label class="cf-f"><input type="tel" name="telefono" placeholder=" " required inputmode="tel"/><span>Teléfono<i>*</i></span></label></div>
+<label class="cf-f cf-ta"><textarea name="mensaje" rows="3" placeholder=" "></textarea><span>Cuéntenos su experiencia (opcional)</span></label></div>
+<div class="cf-sec cf-cvsec"><p class="cf-st"><span>3</span>Currículum</p>
+<label class="cf-file"><input type="file" name="cv" accept=".pdf,.doc,.docx" required/><span class="cf-file-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span class="cf-ot"><b class="cf-file-n">Adjunte su currículum<i>*</i></b><small>PDF o Word</small></span><span class="cf-file-btn">Elegir archivo</span></label></div>
+<div class="cf-end"><div class="cf-legal">
+<label class="cf-chk"><input type="checkbox" name="privacidad" required/><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>He leído y entendido la información facilitada y consiento el tratamiento de mis datos de carácter personal para procesos de selección, según la <a href="#/aviso-legal">política de privacidad</a>.<i>*</i></span></label></div>
+<div class="cf-foot"><button class="cf-btn" type="submit"><span>Enviar candidatura</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="cf-req"><i>*</i> Campos obligatorios</p></div></div>
+</div>
+<div class="cf-ok" hidden><span class="cf-ok-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>¡Gracias! Hemos recibido su candidatura</h3><p>Si su perfil encaja con alguna vacante, nos pondremos en contacto con usted.</p></div>
+</form>
+</div></section>
 </main><main class="view" id="view-actualidad" data-title="Blog · Grupo Green" hidden>
 <section class="phead"><img class="phead-bg" src="assets/hero-14.webp" alt="Actualidad y noticias" style="object-position:center 40%" decoding="async"/><div class="phead-sh"></div>
 <div class="wrap phead-in"><p class="crumbs"><a href="#/">Inicio</a> <span>›</span> <span>Blog</span></p><h1>Actualidad y noticias</h1><p class="phead-lede">Actualidad de la industria, las grandes empresas y los hoteles, y cómo le ayudamos con limpieza, seguridad privada y mantenimiento.</p></div></section>
@@ -2041,5 +2101,29 @@ document.addEventListener('keydown',function(e){if(!document.body.classList.cont
 var sx=null;p.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});p.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(dx<0?1:-1);sx=null;});
 })();
 
+
+/* ---------- formulario de empleo (Nosotros) ---------- */
+(function(){
+  var f = document.querySelector('[data-job]'); if (!f) return;
+  var file = f.querySelector('input[type=file]'), box = f.querySelector('.cf-file'), fn = f.querySelector('.cf-file-n'), jobs = f.querySelector('.cf-jobs');
+  file.addEventListener('change', function(){ var x = file.files && file.files[0]; fn.textContent = x ? x.name : 'Adjunte su currículum'; if (!x) fn.insertAdjacentHTML('beforeend', '<i>*</i>'); box.classList.toggle('has', !!x); if (x) box.classList.remove('is-err'); });
+  function clr(e){ var t = e.target; if (t.name === 'puesto') jobs.classList.remove('is-err'); var b = t.closest('.cf-f,.cf-chk'); if (b && t.checkValidity()) b.classList.remove('is-err'); }
+  f.addEventListener('input', clr); f.addEventListener('change', clr);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var first = null;
+    f.querySelectorAll('input,select,textarea').forEach(function(i){
+      var bad = !i.checkValidity();
+      var b = i.type === 'radio' ? jobs : (i.type === 'file' ? box : i.closest('.cf-f,.cf-chk'));
+      if (b) b.classList.toggle('is-err', bad);
+      if (bad && !first) first = b || i;
+    });
+    if (first){ first.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    var lines = [];
+    new FormData(f).forEach(function(v, k){ if (k === 'cv') { if (v && v.name) lines.push('cv: ' + v.name + ' (adjuntar a este correo)'); } else if (v) lines.push(k + ': ' + v); });
+    try { window.open('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Candidatura web: ' + (f.puesto.value || '')) + '&body=' + encodeURIComponent(lines.join('\n')), '_blank'); } catch (err) {}
+    f.querySelector('.cf-body').hidden = true; f.querySelector('.cf-ok').hidden = false;
+  });
+})();
 
 </script></body></html>

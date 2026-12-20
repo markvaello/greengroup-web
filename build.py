@@ -286,26 +286,8 @@ def sector_page(s):
 
 # ---------------------------------------------------------------- otras páginas
 def grupo():
-    comp = ''.join(f'''<a class="comp" href="#/{c["link"]}">{cname(c)}<p>{c["text"]}</p><span class="more">Ver servicios {ARROW}</span></a>''' for c in COMPANIES)
-    vals = [('Cercanía', 'Relaciones cercanas y de confianza.'), ('Responsabilidad', 'Trabajo ético y sostenible.'), ('Transparencia', 'Comunicación abierta y sincera.'),
-            ('Compromiso', 'Con la tranquilidad de nuestros clientes.'), ('Seriedad', 'Un servicio eficaz y de calidad.'), ('Formación', 'Personal motivado y en formación continua.')]
-    v = ''.join(f'<div class="val"><b>{i+1:02d}</b><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(vals))
-    return f'''<main class="view" id="view-grupo" data-title="Nosotros · Grupo Green" hidden>
-{page_head('Nosotros', 'Cuatro empresas especializadas, un mismo equipo y una misma forma de trabajar.', ('gg-malalts', 'center 60%'), [('Inicio', '#/'), ('Nosotros', None)])}
-{statement('<b>Grupo Green</b> reúne cuatro empresas para dar a cada cliente <b>todos los servicios que necesita</b> con un único interlocutor.')}
-<section class="comps reveal"><div class="wrap"><h2 class="h-mid">Empresas del grupo</h2><div class="comps-grid">{comp}</div></div></section>
-<section class="vals reveal"><div class="wrap"><h2 class="h-mid">Nuestros valores</h2><div class="vals-grid">{v}</div></div></section>
-<div id="empleo" class="emp-anchor"><div class="wrap"><h2 class="h-mid">Trabaje con nosotros</h2><p class="emp-lead">Buscamos personas responsables, motivadas y con ganas de trabajar.</p></div></div>
-{statement('Si tiene experiencia o quiere iniciarse en el sector, <b>envíenos su currículum</b> a <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.')}
-<section class="vals reveal"><div class="wrap"><div class="vals-grid">
-<div class="val"><b>01</b><h3>Controladores de acceso</h3><p>Eventos, salas, hoteles y recintos.</p></div>
-<div class="val"><b>02</b><h3>Vigilantes de seguridad</h3><p>Con habilitación de vigilante de seguridad privada.</p></div>
-<div class="val"><b>03</b><h3>Auxiliares y conserjes</h3><p>Comunidades, empresas y edificios.</p></div>
-<div class="val"><b>04</b><h3>Limpieza</h3><p>Oficinas, comunidades y eventos.</p></div>
-<div class="val"><b>05</b><h3>Jardinería</h3><p>Mantenimiento de zonas verdes.</p></div>
-<div class="val"><b>06</b><h3>Mantenimiento</h3><p>Reparaciones, electricidad y fontanería.</p></div>
-</div><p class="center-cta"><a class="btn" href="mailto:{EMAIL}?subject=Curr%C3%ADculum">ENVIAR MI CURRÍCULUM</a></p></div></section>
-</main>'''
+    # Página Nosotros: rediseñada desde la propia web (valores y formulario de empleo)
+    return open(os.path.join(ROOT, 'view-grupo.html'), encoding='utf-8').read()
 
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
@@ -382,7 +364,18 @@ def build():
     os.makedirs(DIST, exist_ok=True)
     if os.path.exists(os.path.join(DIST, 'assets')): shutil.rmtree(os.path.join(DIST, 'assets'))
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
-    open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8').write(page)
+    # ordenador: mismo formato que a pantalla completa aunque la ventana sea más pequeña
+    # (las reglas de móvil solo se aplican en pantallas táctiles; en ordenador la página se escala)
+    desk = page.replace('@media (max-width:820px)', '@media (max-width:820px) and (pointer:coarse)')
+    desk = desk.replace('@media (max-width:1100px)', '@media (max-width:1100px) and (pointer:coarse)')
+    desk = desk.replace('@media (min-width:821px)', '@media (min-width:821px), (pointer:fine)')
+    fit = ("<script>(function(){var d=document.documentElement;function f(){"
+           "if(matchMedia('(pointer:coarse)').matches){d.style.zoom='';return}"
+           "var ref=Math.max(1280,screen.width||1440),w=window.innerWidth;"
+           "d.style.zoom=w<ref?String(w/ref):'';}"
+           "f();addEventListener('resize',f);})();</script>")
+    desk = desk.replace('</head>', fit + '</head>', 1)
+    open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8').write(desk)
     # vista previa de móvil: el diseño de móvil siempre activo, en un marco de 390 px
     m = page.replace('@media (max-width:820px)', '@media all').replace('@media (min-width:821px)', '@media not all')
     m = m.replace('</style>', 'html{background:#24302A}body{max-width:390px;margin:0 auto;overflow-x:clip;box-shadow:0 0 0 1px rgba(47,168,102,.4),0 30px 80px rgba(0,0,0,.5)}'

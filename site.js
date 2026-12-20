@@ -292,3 +292,27 @@ document.addEventListener('keydown',function(e){if(!document.body.classList.cont
 var sx=null;p.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});p.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(dx<0?1:-1);sx=null;});
 })();
 
+
+/* ---------- formulario de empleo (Nosotros) ---------- */
+(function(){
+  var f = document.querySelector('[data-job]'); if (!f) return;
+  var file = f.querySelector('input[type=file]'), box = f.querySelector('.cf-file'), fn = f.querySelector('.cf-file-n'), jobs = f.querySelector('.cf-jobs');
+  file.addEventListener('change', function(){ var x = file.files && file.files[0]; fn.textContent = x ? x.name : 'Adjunte su currículum'; if (!x) fn.insertAdjacentHTML('beforeend', '<i>*</i>'); box.classList.toggle('has', !!x); if (x) box.classList.remove('is-err'); });
+  function clr(e){ var t = e.target; if (t.name === 'puesto') jobs.classList.remove('is-err'); var b = t.closest('.cf-f,.cf-chk'); if (b && t.checkValidity()) b.classList.remove('is-err'); }
+  f.addEventListener('input', clr); f.addEventListener('change', clr);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var first = null;
+    f.querySelectorAll('input,select,textarea').forEach(function(i){
+      var bad = !i.checkValidity();
+      var b = i.type === 'radio' ? jobs : (i.type === 'file' ? box : i.closest('.cf-f,.cf-chk'));
+      if (b) b.classList.toggle('is-err', bad);
+      if (bad && !first) first = b || i;
+    });
+    if (first){ first.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    var lines = [];
+    new FormData(f).forEach(function(v, k){ if (k === 'cv') { if (v && v.name) lines.push('cv: ' + v.name + ' (adjuntar a este correo)'); } else if (v) lines.push(k + ': ' + v); });
+    try { window.open('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Candidatura web: ' + (f.puesto.value || '')) + '&body=' + encodeURIComponent(lines.join('\n')), '_blank'); } catch (err) {}
+    f.querySelector('.cf-body').hidden = true; f.querySelector('.cf-ok').hidden = false;
+  });
+})();
