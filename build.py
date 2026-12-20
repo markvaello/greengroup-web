@@ -56,22 +56,16 @@ def link(r): return f'#/{r}' if r != 'home' else '#/'
 # ---------------------------------------------------------------- cabecera
 def header():
     svc = ''.join(f'<li><a href="#/{s["id"]}" data-route="{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
-    comp = ''.join(f'<li><a href="#/{c["link"]}">{c["name"]}<small>{c["short"]}</small></a></li>' for c in COMPANIES)
     sec = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for n, _, r in SECTORS)
     msvc = ''.join(f'<li><a href="#/{s["id"]}">{s["name"]}</a></li>' for s in SERVICES)
     return f'''<header class="site-header" id="top">
 <div class="hd-in">
 <a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
-<div class="hd-nav">
-<nav class="hd-top" aria-label="Grupo">
-<a href="#/grupo" data-route="grupo">EL GRUPO</a><a href="#/actualidad" data-route="actualidad">ACTUALIDAD</a><a href="#/empleo" data-route="empleo">TRABAJE CON NOSOTROS</a><a href="#/contacto" data-route="contacto">CONTACTO</a>
-</nav>
-<nav class="hd-main" aria-label="Principal">
+<nav class="hd-nav" aria-label="Principal">
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SERVICIOS {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">SERVICIOS QUE OFRECEMOS</p><ul class="dd-cols">{svc}</ul></div></div>
-<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">EMPRESAS DEL GRUPO {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">CUATRO EMPRESAS, UN MISMO GRUPO</p><ul class="dd-cols dd-comp">{comp}</ul></div></div>
-<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">SECTORES EN LOS QUE TRABAJAMOS</p><ul class="dd-cols">{sec}</ul></div></div>
+<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">DÓNDE PRESTAMOS NUESTROS SERVICIOS</p><ul class="dd-cols">{sec}</ul></div></div>
+<a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a><a class="hd-link" href="#/contacto" data-route="contacto">CONTACTO</a>
 </nav>
-</div>
 <div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="hd-ic" href="#/contacto" aria-label="Contacto">{ico('mail')}</a></div>
 <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false">{ico('menu')}</button>
 </div>
@@ -81,9 +75,8 @@ def header():
 <nav class="m-nav">
 <a href="#/">Inicio</a>
 <details><summary>Servicios {CARET}</summary><ul>{msvc}</ul></details>
-<details><summary>Empresas del grupo {CARET}</summary><ul>{comp}</ul></details>
 <details><summary>Sectores {CARET}</summary><ul>{sec}</ul></details>
-<a href="#/grupo">El grupo</a><a href="#/actualidad">Actualidad</a><a href="#/empleo">Trabaje con nosotros</a><a href="#/contacto">Contacto</a>
+<a href="#/grupo">Nosotros</a><a href="#/actualidad">Blog</a><a href="#/contacto">Contacto</a>
 </nav>
 <a class="m-call" href="tel:{PHONE_TEL}">{ico('phone')} {PHONE}</a>
 </div>'''
@@ -141,12 +134,11 @@ def home():
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
-<section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div><a class="scroll-cue" href="#intro">{CARET} SCROLL</a></section>
-<section class="video-band" id="intro">{img(('hero-poster', 'center 45%'), 'Personal de Grupo Green en un evento', 'vb-img')}<div class="vb-sh"></div></section>
+<section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar. <b>Hacerlo bien</b> es adaptarnos a cada cliente.<br/><span>Cercanía, seriedad y compromiso</span>')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="intro reveal"><div class="wrap"><p class="eyebrow">Compromiso</p><h2 class="h-big">Nuestro compromiso es <br/>su tranquilidad.</h2>
-<div class="cols-txt"><p>En <b>Grupo Green</b> reunimos cuatro empresas especializadas para ofrecer <b>seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento</b> con un único interlocutor.</p>
+<div class="cols-txt"><p>En <b>Grupo Green</b> reunimos cuatro empresas especializadas para ofrecer <b>externalización de servicios</b> a su empresa con un único interlocutor.</p>
 <p>Nuestro trabajo se basa en <b>personas formadas y comprometidas</b>, en la cercanía con cada cliente y en un servicio serio y de calidad, <b>año tras año</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{comp}</div>{car_nav(True)}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green lo componen <u>personas</u></h2>
@@ -156,7 +148,7 @@ def home():
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Al servicio de empresas, comunidades y eventos</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="200">+200</p><p class="fig-u">clientes</p><small>Que confían en nosotros cada día</small></div>
 </div></div></section>
-<section class="news reveal"><div class="wrap"><p class="eyebrow">Actualidad</p><div class="car car-news" data-per="1"><div class="car-track">{news}</div>{car_nav()}</div></div><svg class="news-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C320 140 620 0 940 40s380 60 500 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></section>
+<section class="news reveal"><div class="wrap"><p class="eyebrow">Blog</p><div class="car car-news" data-per="1"><div class="car-track">{news}</div>{car_nav()}</div></div><svg class="news-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C320 140 620 0 940 40s380 60 500 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></section>
 <section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios <u>para cada</u> necesidad, <br/>todo en un mismo grupo.</h2>
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
@@ -196,30 +188,12 @@ def grupo():
     vals = [('Cercanía', 'Relaciones cercanas y de confianza.'), ('Responsabilidad', 'Trabajo ético y sostenible.'), ('Transparencia', 'Comunicación abierta y sincera.'),
             ('Compromiso', 'Con la tranquilidad de nuestros clientes.'), ('Seriedad', 'Un servicio eficaz y de calidad.'), ('Formación', 'Personal motivado y en formación continua.')]
     v = ''.join(f'<div class="val"><b>{i+1:02d}</b><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(vals))
-    return f'''<main class="view" id="view-grupo" data-title="El grupo · Grupo Green" hidden>
-{page_head('El grupo', 'Cuatro empresas especializadas, un mismo equipo y una misma forma de trabajar.', ('gg-malalts', 'center 60%'), [('Inicio', '#/'), ('El grupo', None)])}
+    return f'''<main class="view" id="view-grupo" data-title="Nosotros · Grupo Green" hidden>
+{page_head('Nosotros', 'Cuatro empresas especializadas, un mismo equipo y una misma forma de trabajar.', ('gg-malalts', 'center 60%'), [('Inicio', '#/'), ('Nosotros', None)])}
 {statement('<b>Grupo Green</b> nace en Terrassa para dar a cada cliente <b>todos los servicios que necesita</b> con un único interlocutor.')}
 <section class="comps reveal"><div class="wrap"><h2 class="h-mid">Empresas del grupo</h2><div class="comps-grid">{comp}</div></div></section>
 <section class="vals reveal"><div class="wrap"><h2 class="h-mid">Nuestros valores</h2><div class="vals-grid">{v}</div></div></section>
-</main>'''
-
-def actualidad():
-    return f'''<main class="view" id="view-actualidad" data-title="Actualidad · Grupo Green" hidden>
-{page_head('Actualidad', 'Noticias de Grupo Green y del sector de la seguridad y los servicios auxiliares.', ('gs-ig-festival', 'center 30%'), [('Inicio', '#/'), ('Actualidad', None)])}
-<section class="press reveal"><div class="wrap"><div class="press-row press-all">{''.join(news_card(p) for p in BLOG)}</div></div></section>
-</main>'''
-
-def post(p):
-    body = ''.join(f'<p>{x}</p>' for x in p['body'])
-    src = ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in p.get('sources', []))
-    return f'''<main class="view" id="view-{p["id"]}" data-title="{esc(p["title"])} · Grupo Green" hidden>
-{page_head(esc(p['title']), fecha(p['date']), (p['img'], p.get('pos', 'center')), [('Inicio', '#/'), ('Actualidad', '#/actualidad'), ('Noticia', None)])}
-<article class="post wrap reveal"><p class="post-lede">{esc(p['excerpt'])}</p>{body}{f'<div class="post-src"><b>Fuentes</b><ul>{src}</ul></div>' if src else ''}<a class="btn-line" href="#/actualidad">Volver a actualidad</a></article>
-</main>'''
-
-def empleo():
-    return f'''<main class="view" id="view-empleo" data-title="Trabaje con nosotros · Grupo Green" hidden>
-{page_head('Trabaje con nosotros', 'Buscamos personas responsables, con buena presencia y ganas de trabajar.', ('gg-igualada', 'center 40%'), [('Inicio', '#/'), ('Trabaje con nosotros', None)])}
+<div id="empleo" class="emp-anchor"><div class="wrap"><h2 class="h-mid">Trabaje con nosotros</h2><p class="emp-lead">Buscamos personas responsables, con buena presencia y ganas de trabajar.</p></div></div>
 {statement('Si tiene experiencia o quiere iniciarse en el sector, <b>envíenos su currículum</b> a <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.')}
 <section class="vals reveal"><div class="wrap"><div class="vals-grid">
 <div class="val"><b>01</b><h3>Controladores de acceso</h3><p>Eventos, salas, hoteles y recintos.</p></div>
@@ -229,6 +203,20 @@ def empleo():
 <div class="val"><b>05</b><h3>Jardinería</h3><p>Mantenimiento de zonas verdes.</p></div>
 <div class="val"><b>06</b><h3>Mantenimiento</h3><p>Reparaciones, electricidad y fontanería.</p></div>
 </div><p class="center-cta"><a class="btn" href="mailto:{EMAIL}?subject=Curr%C3%ADculum">ENVIAR MI CURRÍCULUM</a></p></div></section>
+</main>'''
+
+def actualidad():
+    return f'''<main class="view" id="view-actualidad" data-title="Blog · Grupo Green" hidden>
+{page_head('Blog', 'Noticias de Grupo Green y del sector de la seguridad y los servicios auxiliares.', ('gs-ig-festival', 'center 30%'), [('Inicio', '#/'), ('Blog', None)])}
+<section class="press reveal"><div class="wrap"><div class="press-row press-all">{''.join(news_card(p) for p in BLOG)}</div></div></section>
+</main>'''
+
+def post(p):
+    body = ''.join(f'<p>{x}</p>' for x in p['body'])
+    src = ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in p.get('sources', []))
+    return f'''<main class="view" id="view-{p["id"]}" data-title="{esc(p["title"])} · Grupo Green" hidden>
+{page_head(esc(p['title']), fecha(p['date']), (p['img'], p.get('pos', 'center')), [('Inicio', '#/'), ('Blog', '#/actualidad'), ('Noticia', None)])}
+<article class="post wrap reveal"><p class="post-lede">{esc(p['excerpt'])}</p>{body}{f'<div class="post-src"><b>Fuentes</b><ul>{src}</ul></div>' if src else ''}<a class="btn-line" href="#/actualidad">Volver al blog</a></article>
 </main>'''
 
 def contacto():
@@ -257,7 +245,7 @@ def footer():
     comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in c["offer"])}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
 <div class="ft-brand"><a class="cn ft-gg" href="#/grupo"><img class="cn-logo" src="assets/circ-grupo.webp" alt="" width="160" height="160"/><span class="cn-tx"><b>Grupo Green</b><small>Un grupo, cuatro empresas</small></span></a><p>Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento.</p></div>
-<div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">El grupo</a></li><li><a href="#/actualidad">Actualidad</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
+<div><p class="ft-h">Descubra Grupo Green</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Síganos</p><ul class="ft-social"><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ico('insta')} Instagram</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">{ico('fb')} Facebook</a></li></ul>
 <p class="ft-call">Si tiene alguna pregunta, llámenos al <a href="tel:{PHONE_TEL}"><b>{PHONE}</b></a></p></div>
@@ -267,7 +255,7 @@ def footer():
 def build():
     css = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read()
     js = open(os.path.join(ROOT, 'site.js'), encoding='utf-8').read()
-    views = home() + ''.join(service(s) for s in SERVICES) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + empleo() + contacto() + legal()
+    views = home() + ''.join(service(s) for s in SERVICES) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + contacto() + legal()
     page = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento</title>
