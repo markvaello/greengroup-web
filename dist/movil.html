@@ -685,7 +685,7 @@ html{background:#24302A}body{max-width:390px;margin:0 auto;overflow-x:clip;box-s
 <section class="statement reveal"><div class="wrap"><p>En <b>Grupo Green</b> le ofrecemos limpieza <b>con personal propio, formado y cercano</b>, adaptado a lo que usted necesita.</p></div></section>
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>Espacios limpios, cuidados y a punto</h2><p>Con <b>City Serveis</b>, la empresa de limpieza del grupo, mantenemos sus instalaciones limpias con <b>personal cualificado, productos específicos y maquinaria adaptada</b>.</p><p>Trabajamos con limpieza diaria, por horas o servicios puntuales, siempre con un responsable que supervisa la calidad.</p><a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span><img class="" src="assets/gg-limpieza.webp" alt="Servicios de limpieza" style="object-position:center 30%" loading="lazy" decoding="async"/></div></div></section>
-<section class="subs reveal"><div class="wrap"><h2 class="h-mid">Nuestros servicios de limpieza</h2><div class="tiles"><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Oficinas y empresas</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Comunidades de vecinos</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpieza de cristales</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpieza de fin de obra</b></div><div class="tile"><img class="" src="assets/gg-limpieza.webp" alt="Limpieza en eventos" style="object-position:center 30%" loading="lazy" decoding="async"/><span class="tile-sh"></span><b>Limpieza en eventos</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpiezas puntuales</b></div></div></div></section>
+<section class="subs reveal"><div class="wrap"><h2 class="h-mid">Nuestros servicios de limpieza</h2><div class="tiles"><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpieza y desinfección</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Comunidades de vecinos</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpieza de cristales</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpieza de fin de obra</b></div><div class="tile"><img class="" src="assets/gg-limpieza.webp" alt="Limpieza en eventos" style="object-position:center 30%" loading="lazy" decoding="async"/><span class="tile-sh"></span><b>Limpieza en eventos</b></div><div class="tile tile-empty"><div class="ph-empty " aria-hidden="true"><span class="ph-wing"></span></div><span class="tile-sh"></span><b>Limpiezas puntuales</b></div></div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list"><details class="why-i" open><summary><span>Cercanía y trato personal</span><b>01</b></summary><p>Un responsable que conoce su servicio y responde cuando lo necesita.</p></details><details class="why-i"><summary><span>Personal formado</span><b>02</b></summary><p>Equipos seleccionados y en formación continua.</p></details><details class="why-i"><summary><span>Disponibilidad 24/7</span><b>03</b></summary><p>También noches, fines de semana y festivos.</p></details><details class="why-i"><summary><span>Todo en un mismo grupo</span><b>04</b></summary><p>Seguridad, auxiliares, limpieza, jardinería y mantenimiento con un único interlocutor.</p></details></div></div>
 <div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span><img class="" src="assets/gg-limpieza.webp" alt="" style="object-position:center 40%" loading="lazy" decoding="async"/><span class="why-bar"></span></div></div></section>
 <section class="form-sec reveal" id="formulario"><div class="wrap form-grid">
@@ -848,6 +848,7 @@ html{background:#24302A}body{max-width:390px;margin:0 auto;overflow-x:clip;box-s
     var anchor = null;
     if (h && !views[h]) { var el = document.getElementById(h); if (el) { anchor = el; h = (el.closest('main.view') || {}).id; h = h ? h.replace('view-', '') : 'home'; } else h = 'home'; }
     var r = h || 'home';
+    try { sessionStorage.setItem('gg-ruta', location.hash.replace(/^#\/?/, '')); if (!firstLoad) sessionStorage.setItem('gg-y', '0'); } catch (e) {}
     Object.keys(views).forEach(function(k){ views[k].hidden = k !== r; });
     var v = views[r];
     document.title = v.getAttribute('data-title') || document.title;
@@ -955,7 +956,22 @@ html{background:#24302A}body{max-width:390px;margin:0 auto;overflow-x:clip;box-s
     next(); setInterval(next, 4000);
   })();
 
+  /* al recargar la página (por ejemplo, tras un cambio), volver a la misma página y al mismo punto */
+  var firstLoad = true;
+  try {
+    if (!location.hash || location.hash === '#' || location.hash === '#/') {
+      var saved = sessionStorage.getItem('gg-ruta');
+      if (saved) history.replaceState(null, '', '#/' + saved);
+    }
+  } catch (e) {}
   show();
+  try {
+    var y0 = +sessionStorage.getItem('gg-y') || 0;
+    if (y0) { setTimeout(function(){ window.scrollTo(0, y0); }, 60); setTimeout(function(){ window.scrollTo(0, y0); }, 400); }
+  } catch (e) {}
+  firstLoad = false;
+  var yTimer = null;
+  window.addEventListener('scroll', function(){ clearTimeout(yTimer); yTimer = setTimeout(function(){ try { sessionStorage.setItem('gg-y', String(Math.round(window.scrollY))); } catch (e) {} }, 150); }, {passive: true});
 
   /* ---------- línea ondulada del blog: se dibuja al aparecer ---------- */
   document.querySelectorAll('.news-wave path').forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });

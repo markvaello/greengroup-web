@@ -57,7 +57,7 @@ SERVICES = [
        h2='Espacios limpios, cuidados y a punto',
        paras=['Con <b>City Serveis</b>, la empresa de limpieza del grupo, mantenemos sus instalaciones limpias con <b>personal cualificado, productos específicos y maquinaria adaptada</b>.',
               'Trabajamos con limpieza diaria, por horas o servicios puntuales, siempre con un responsable que supervisa la calidad.'],
-       subs=[('Oficinas y empresas', None), ('Comunidades de vecinos', None),
+       subs=[('Limpieza y desinfección', None), ('Comunidades de vecinos', None),
              ('Limpieza de cristales', None), ('Limpieza de fin de obra', None),
              ('Limpieza en eventos', ('gg-limpieza', 'center 30%')), ('Limpiezas puntuales', None)]),
   dict(id='jardineria', name='Jardinería', title='Servicios de jardinería',

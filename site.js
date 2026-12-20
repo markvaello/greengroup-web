@@ -8,6 +8,7 @@
     var anchor = null;
     if (h && !views[h]) { var el = document.getElementById(h); if (el) { anchor = el; h = (el.closest('main.view') || {}).id; h = h ? h.replace('view-', '') : 'home'; } else h = 'home'; }
     var r = h || 'home';
+    try { sessionStorage.setItem('gg-ruta', location.hash.replace(/^#\/?/, '')); if (!firstLoad) sessionStorage.setItem('gg-y', '0'); } catch (e) {}
     Object.keys(views).forEach(function(k){ views[k].hidden = k !== r; });
     var v = views[r];
     document.title = v.getAttribute('data-title') || document.title;
@@ -115,7 +116,22 @@
     next(); setInterval(next, 4000);
   })();
 
+  /* al recargar la página (por ejemplo, tras un cambio), volver a la misma página y al mismo punto */
+  var firstLoad = true;
+  try {
+    if (!location.hash || location.hash === '#' || location.hash === '#/') {
+      var saved = sessionStorage.getItem('gg-ruta');
+      if (saved) history.replaceState(null, '', '#/' + saved);
+    }
+  } catch (e) {}
   show();
+  try {
+    var y0 = +sessionStorage.getItem('gg-y') || 0;
+    if (y0) { setTimeout(function(){ window.scrollTo(0, y0); }, 60); setTimeout(function(){ window.scrollTo(0, y0); }, 400); }
+  } catch (e) {}
+  firstLoad = false;
+  var yTimer = null;
+  window.addEventListener('scroll', function(){ clearTimeout(yTimer); yTimer = setTimeout(function(){ try { sessionStorage.setItem('gg-y', String(Math.round(window.scrollY))); } catch (e) {} }, 150); }, {passive: true});
 
   /* ---------- línea ondulada del blog: se dibuja al aparecer ---------- */
   document.querySelectorAll('.news-wave path').forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
