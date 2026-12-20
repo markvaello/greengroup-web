@@ -173,7 +173,9 @@ SECTORS_FULL = [
         ('limpieza', 'Limpieza', 'Limpieza de salas, vestíbulos y baños.'),
         ('mantenimiento', 'Mantenimiento', 'Iluminación, climatización e instalaciones.')]),
 ]
-SECTORS = [(s['name'], s['photo'], s['id']) for s in SECTORS_FULL if s['id'] not in ('sector-formativos', 'sector-culturales')]
+# foto de la tarjeta de Inicio (si no se indica, la de la cabecera del sector)
+CARD_PHOTO = {'sector-retail': ('sec-retail', 'center 30%')}
+SECTORS = [(s['name'], CARD_PHOTO.get(s['id'], s['photo']), s['id']) for s in SECTORS_FULL if s['id'] not in ('sector-formativos', 'sector-culturales')]
 
 WHY = [
   ('Cercanía y trato personal', 'Un responsable que conoce su servicio y responde cuando lo necesita.'),
