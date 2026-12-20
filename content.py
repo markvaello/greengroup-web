@@ -109,4 +109,4 @@ WHY = [
 ]
 
 # Fotos de la portada, en el orden en que salen (número K = archivo hero-K; no cambia nunca)
-HERO_ORDER = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+HERO_ORDER = [9, 18, 16, 6, 8, 12, 10, 5, 17, 2, 11, 13, 14, 15, 19, 7, 4]
