@@ -99,7 +99,7 @@ SECTORS_FULL = [
   svcs=[('auxiliares', 'Recepción y atención', 'Personal de recepción, control de visitas y gestión de paquetería.'),
         ('limpieza', 'Limpieza de oficinas', 'Limpieza diaria, por horas o a fondo de puestos, salas y baños.'),
         ('mantenimiento', 'Mantenimiento', 'Pequeñas reparaciones, electricidad, fontanería y climatización.'),
-        ('seguridad', 'Seguridad privada', 'Vigilantes de seguridad de Green Seguridad cuando la oficina lo necesita.')]),
+        ('seguridad', 'Seguridad privada', 'Vigilantes de seguridad de Green Seguridad cuando la oficina lo necesita.', ('sec-tornos', 'center 45%'))]),
  dict(id='sector-edificios', name='Edificios corporativos', photo=('hero-05', 'center 45%'), side=('hero-04', 'center 40%'),
   lede='Servicios integrales para sedes corporativas con un único interlocutor.',
   paras=['Una sede corporativa recibe a diario empleados, clientes, proveedores y visitas. La primera impresión empieza en la entrada y continúa en cada planta, en cada sala y en cada baño.',
