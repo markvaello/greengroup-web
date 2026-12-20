@@ -138,7 +138,18 @@
   document.querySelectorAll('.why-list').forEach(function(list){
     var grid = list.closest('.why-grid'), img = grid && grid.querySelector('.why-img');
     var items = list.querySelectorAll('.why-i');
-    items.forEach(function(d){
+    /* cada punto muestra una foto distinta, sacada de la propia página */
+    var view = list.closest('main.view'), pic = img && img.querySelector('img'), pool = [], seen = {};
+    function addPic(el){ var s = el && el.getAttribute('src'); if (!s || seen[s]) return; seen[s] = 1; pool.push({src:s, pos:el.style.objectPosition || 'center 40%'}); }
+    addPic(pic);
+    if (view) view.querySelectorAll('.phead-bg, .split-img img, .tile img, .sec-svc img, .banner-img img').forEach(addPic);
+    function setPic(k){
+      if (!img || !pool.length) return;
+      if (!pic) { pic = document.createElement('img'); pic.alt = ''; pic.decoding = 'async'; var ph = img.querySelector('.ph-empty'); if (ph) ph.remove(); img.insertBefore(pic, img.querySelector('.why-bar')); }
+      var p = pool[k % pool.length]; pic.src = p.src; pic.style.objectPosition = p.pos;
+    }
+    items.forEach(function(d, k){
+      d.addEventListener('toggle', function(){ if (d.open) setPic(k); });
       var b = d.querySelector('summary b'); if (b) b.insertAdjacentHTML('afterend', WING);
       d.addEventListener('toggle', function(){
         if (!d.open) return;
@@ -152,4 +163,57 @@
   (function(){var t=-1;function tick(){t++;document.querySelectorAll('.sec-svc-grid').forEach(function(g){var c=g.querySelectorAll('.sec-svc');if(!c.length)return;c.forEach(function(e,i){e.classList.toggle('zoom',i===t%c.length)})})}tick();setInterval(tick,3000)})();
   /* ---------- línea ondulada del blog: se dibuja al aparecer ---------- */
   document.querySelectorAll('.news-wave path').forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+})();
+/* ---------- formulario de contacto (empresa / particular) ---------- */
+(function(){
+  var SVC = window.GG_SVC || {};
+  function fill(form){
+    var g = form.querySelector('[data-gen]'), s = form.querySelector('[data-spec]');
+    var list = SVC[g.value] || [];
+    s.innerHTML = '<option value="" selected></option>' + list.map(function(x){ return '<option>' + x + '</option>'; }).join('');
+    s.disabled = !list.length;
+    s.closest('.cf-f').classList.toggle('is-off', !list.length);
+  }
+  function setTipo(form, tipo){
+    form.dataset.tipo = tipo;
+    form.querySelectorAll('[data-only]').forEach(function(el){
+      var on = el.getAttribute('data-only') === tipo;
+      el.hidden = !on;
+      el.querySelectorAll('input,select,textarea').forEach(function(i){ i.disabled = !on; });
+    });
+  }
+  function valid(form){
+    var ok = true, first = null;
+    form.querySelectorAll('input,select,textarea').forEach(function(i){
+      if (i.disabled) return;
+      var bad = !i.checkValidity();
+      var box = i.closest('.cf-f,.cf-chk,.cf-q');
+      if (box && !box.classList.contains('cf-q')) box.classList.toggle('is-err', bad);
+      if (bad){ ok = false; if (!first) first = i; }
+    });
+    if (first){ var t = first.closest('.cf-f,.cf-chk,.cf-q') || first; t.scrollIntoView({behavior:'smooth', block:'center'}); if (first.type !== 'radio' && first.type !== 'checkbox') setTimeout(function(){ first.focus({preventScroll:true}); }, 350); }
+    return ok;
+  }
+  document.querySelectorAll('[data-cf]').forEach(function(form){
+    form.querySelectorAll('input[name=tipo]').forEach(function(r){
+      r.addEventListener('change', function(){ setTipo(form, r.value); form.querySelector('.cf-q').classList.remove('is-err'); });
+    });
+    var g = form.querySelector('[data-gen]');
+    g.addEventListener('change', function(){ fill(form); });
+    fill(form);
+    form.querySelectorAll('[data-only]').forEach(function(el){ el.querySelectorAll('input,select,textarea').forEach(function(i){ i.disabled = true; }); });
+    var nif = form.querySelector('[data-nif]');
+    if (nif) nif.addEventListener('input', function(){ nif.value = nif.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
+    form.addEventListener('input', function(e){ var b = e.target.closest('.cf-f,.cf-chk'); if (b && e.target.checkValidity()) b.classList.remove('is-err'); });
+    form.addEventListener('change', function(e){ var b = e.target.closest('.cf-f,.cf-chk'); if (b && e.target.checkValidity()) b.classList.remove('is-err'); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.dataset.tipo){ form.querySelector('.cf-q').classList.add('is-err'); form.querySelector('.cf-q').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+      if (!valid(form)) return;
+      var lines = [];
+      new FormData(form).forEach(function(v, k){ if (v) lines.push(k + ': ' + v); });
+      try { window.open('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Solicitud web (' + form.dataset.tipo + ')') + '&body=' + encodeURIComponent(lines.join('\n')), '_blank'); } catch (err) {}
+      form.querySelector('.cf-body').hidden = true; form.querySelector('.cf-q').hidden = true; form.querySelector('.cf-ok').hidden = false;
+    });
+  });
 })();

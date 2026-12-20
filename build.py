@@ -101,18 +101,53 @@ def news_card(p):
     return f'''<article class="ncard"><a class="ncard-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><a class="btn-line" href="#/{p["id"]}">Leer noticia</a></article>'''
 
+FORM_SVC = [
+    ('seguridad', 'Seguridad y vigilancia', ['Vigilancia de instalaciones', 'Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control', 'Seguridad para eventos', 'Recintos deportivos']),
+    ('limpieza', 'Limpieza e higiene industrial', ['Housekeeping', 'Limpieza industrial', 'Higiene y control', 'Bioseguridad', 'Limpieza y desinfección', 'Limpieza de fin de obra', 'Limpieza convencional', 'Limpiezas puntuales']),
+    ('eventos', 'Servicios integrales', ['Mantenimiento de instalaciones', 'Instalaciones técnicas', 'Climatización', 'Servicios energéticos', 'Edificios', 'Personal de montaje y desmontaje']),
+    ('auxiliares', 'Servicios auxiliares', ['Conserjería', 'Portería', 'Aparcamientos', 'Controladores de acceso', 'Auxiliares de servicio', 'Recepción y atención al público']),
+    ('mantenimiento', 'Ingeniería y mantenimiento', ['Mantenimiento de edificios', 'Mantenimiento preventivo', 'Electricidad', 'Fontanería', 'Pintura', 'Pequeñas reparaciones']),
+    ('jardineria', 'Jardinería', ['Mantenimiento de jardines', 'Poda y desbroce', 'Sistemas de riego', 'Zonas verdes', 'Plantación y reposición', 'Limpieza de zonas exteriores']),
+]
+FORM_SVC_JSON = json.dumps({n: subs for _, n, subs in FORM_SVC}, ensure_ascii=False)
+
+def fld(label, name, typ='text', req=True, extra='', cls=''):
+    return f'<label class="cf-f{(" " + cls) if cls else ""}"><input type="{typ}" name="{name}" placeholder=" "{" required" if req else ""} {extra}/><span>{label}{"<i>*</i>" if req else ""}</span></label>'
+
 def contact_form(subject=''):
-    opts = ''.join(f'<option{" selected" if s["id"] == subject else ""}>{s["name"]}</option>' for s in SERVICES)
+    gen = ''.join(f'<option value="{n}"{" selected" if sid == subject else ""}>{n}</option>' for sid, n, _ in FORM_SVC)
+    bld = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5l8-2v18M13 8h6v13M8 8h2M8 12h2M8 16h2M16 12h1M16 16h1"/></svg>'
+    usr = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
+    chk = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     return f'''<section class="form-sec reveal" id="formulario"><div class="wrap form-grid">
 <div class="form-intro"><p class="eyebrow">Contacto</p><h2>¿Hablamos?</h2><p>Cuéntenos qué necesita y le preparamos una propuesta a medida, sin compromiso.</p>
-<ul class="contact-list"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li></ul></div>
-<form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
-<div class="f2"><label><span>Nombre*</span><input name="nombre" required/></label><label><span>Empresa</span><input name="empresa"/></label></div>
-<div class="f2"><label><span>Email*</span><input type="email" name="email" required/></label><label><span>Teléfono*</span><input type="tel" name="telefono" required/></label></div>
-<label><span>Servicio</span><select name="servicio">{opts}<option>Otro</option></select></label>
-<label><span>Mensaje</span><textarea name="mensaje" rows="4"></textarea></label>
-<label class="chk"><input type="checkbox" required/><span>He leído y acepto la <a href="#/aviso-legal">política de privacidad</a>.</span></label>
-<button class="btn" type="submit">Enviar</button></form>
+<ul class="contact-list"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li></ul>
+<ul class="cf-trust"><li>{chk}Respuesta en menos de 24 horas laborables</li><li>{chk}Presupuesto sin compromiso</li><li>{chk}Un único responsable para todos sus servicios</li></ul></div>
+<form class="cf" data-cf novalidate>
+<div class="cf-q"><p class="cf-qt">¿Es usted una empresa?<i>*</i></p>
+<div class="cf-seg" role="radiogroup" aria-label="¿Es usted una empresa?">
+<label class="cf-opt"><input type="radio" name="tipo" value="empresa" required/><span class="cf-ic">{bld}</span><span class="cf-ot"><b>Sí</b><small>Soy una empresa</small></span><span class="cf-tick">{chk}</span></label>
+<label class="cf-opt"><input type="radio" name="tipo" value="particular" required/><span class="cf-ic">{usr}</span><span class="cf-ot"><b>No</b><small>Soy un particular</small></span><span class="cf-tick">{chk}</span></label>
+</div><p class="cf-hint">Elija una opción para continuar.</p></div>
+<div class="cf-body">
+<div class="cf-sec"><p class="cf-st"><span>1</span>Servicio</p>
+<div class="cf-2"><label class="cf-f cf-sel"><select name="servicio" required data-gen><option value="" disabled{"" if subject else " selected"} hidden></option>{gen}</select><span>Servicio general<i>*</i></span></label>
+<label class="cf-f cf-sel"><select name="servicio_especifico" data-spec disabled><option value="" selected></option></select><span>Servicio específico</span></label></div></div>
+<div class="cf-sec" data-only="empresa"><p class="cf-st"><span>2</span>Datos de la empresa</p>
+<div class="cf-2">{fld('Nombre de la empresa', 'empresa')}{fld('NIF', 'nif', extra='maxlength="9" pattern="[A-Za-z0-9]{{8,9}}" autocapitalize="characters" data-nif')}</div></div>
+<div class="cf-sec" data-only="particular"><p class="cf-st"><span>2</span>Motivo</p>
+<label class="cf-f cf-sel"><select name="motivo" required><option value="" selected disabled hidden></option><option>Solicitar presupuesto</option><option>Solicitar información</option></select><span>Motivo de la consulta<i>*</i></span></label></div>
+<div class="cf-sec"><p class="cf-st"><span>3</span>Datos de contacto</p>
+<div class="cf-2">{fld('Nombre', 'nombre', cls='cf-name')}<span data-only="particular">{fld('Apellidos', 'apellidos')}</span></div>
+<div class="cf-2">{fld('Correo electrónico', 'email', 'email')}{fld('Teléfono', 'telefono', 'tel', extra='inputmode="tel"')}</div>
+<label class="cf-f cf-ta"><textarea name="mensaje" rows="4" placeholder=" "></textarea><span>Mensaje (opcional)</span></label></div>
+<div class="cf-legal">
+<label class="cf-chk"><input type="checkbox" name="privacidad" required/><span class="cf-box">{chk}</span><span>He leído y entendido la información facilitada y consiento el tratamiento de mis datos de carácter personal, según la <a href="#/aviso-legal">política de privacidad</a>.<i>*</i></span></label>
+<label class="cf-chk"><input type="checkbox" name="comunicaciones"/><span class="cf-box">{chk}</span><span>Autorizo a Grupo Green a enviarme información relativa a las actividades, productos o servicios de las empresas del grupo.</span></label></div>
+<div class="cf-foot"><button class="cf-btn" type="submit"><span>Enviar solicitud</span>{ARROW}</button><p class="cf-req"><i>*</i> Campos obligatorios</p></div>
+</div>
+<div class="cf-ok" hidden><span class="cf-ok-ic">{chk}</span><h3>¡Gracias! Hemos recibido su solicitud</h3><p>Le responderemos en menos de 24 horas laborables.</p></div>
+</form>
 </div></section>'''
 
 def page_head(title, lede, photo, crumbs):
@@ -130,7 +165,7 @@ TICKER = [n for n, _, _ in SECTORS]
 def ticker():
     items = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}{ARROW}</a></li>' for n, _, r in SECTORS)
     js = "(function(){var l=document.querySelector('.sect-band-list');if(!l||l.closest('.sect-band-track'))return;var m=document.createElement('div');m.className='sect-band-mq';var t=document.createElement('div');t.className='sect-band-track';l.parentNode.insertBefore(m,l);m.appendChild(t);t.appendChild(l);var c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});t.appendChild(c)})();"
-    return f'<section class="sect-band" aria-label="Nuestros clientes"><div class="wrap sect-band-in"><p class="sect-band-h">Sectores en los que <b>trabajamos</b></p><ul class="sect-band-list">{items}</ul></div></section>\n<script>{js}</script>'
+    return f'<section class="sect-band" aria-label="Nuestros clientes"><div class="wrap sect-band-in"><p class="sect-band-h">Especialización en <b>sectores</b></p><ul class="sect-band-list">{items}</ul></div></section>\n<script>{js}</script>'
 
 MAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapa-cat.svg'), encoding='utf-8').read()
 
@@ -323,6 +358,7 @@ def build():
 {views}
 {footer()}
 <nav class="m-bar" aria-label="Contacto rápido"><a class="m-bar-call" href="tel:{PHONE_TEL}">{ico('phone')}<span><small>24 h</small>Llámenos</span></a><a class="m-bar-quote" href="#/contacto">Pedir presupuesto</a></nav>
+<script>window.GG_SVC={FORM_SVC_JSON};</script>
 <script>
 {js}
 </script></body></html>'''
