@@ -134,14 +134,21 @@ def ticker():
 
 MAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapa-cat.svg'), encoding='utf-8').read()
 
+BANNER_TAGS = [
+    ['Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control'],
+    ['Conserjería', 'Portería', 'Aparcamientos', 'Auxiliares de servicios'],
+    ['Housekeeping', 'Limpieza industrial', 'Higiene y control'],
+    ['Ingeniería', 'Mantenimiento', 'Montadores', 'Jardinería'],
+]
+
 def home():
     banners = [
       ('circ-gs', 'Seguridad y vigilancia', 'para empresas, establecimientos y eventos', ('gs-dos', 'center 25%'), 'seguridad'),
       ('circ-gg', 'Servicios auxiliares', 'control de accesos, conserjería, portería y parking', ('gg-estadio', '70% 45%'), 'auxiliares'),
       ('circ-city', 'Limpieza e higiene industrial', 'limpieza diaria, por horas o puntual', ('gg-limpieza', 'center 35%'), 'limpieza'),
-      ('circ-trego', 'Servicios integrales', 'montaje, mantenimiento y jardinería para comunidades, empresas e instalaciones', None, 'eventos'),
+      ('circ-trego', 'Servicios integrales', 'para comunidades, empresas e instalaciones', None, 'eventos'),
     ]
-    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(dict(next(c for c in COMPANIES if c["circ"]==lg), **({'short': 'Servicios de seguridad'} if lg == 'circ-gs' else {})))}</span><h3>{t}</h3><p>{s}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for lg, t, s, ph, r in banners)
+    bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(dict(next(c for c in COMPANIES if c["circ"]==lg), **({'short': 'Servicios de seguridad'} if lg == 'circ-gs' else {})))}</span><h3>{t}</h3><p>{s}</p><ul class="banner-tags">{''.join(f'<li>{x}</li>' for x in tags)}</ul><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for (lg, t, s, ph, r), tags in zip(banners, BANNER_TAGS))
     svc_n = dict(NAV_SVC)
     comp_svc = {'Green Group': ['auxiliares'], 'Green Seguridad': ['seguridad'], 'City Serveis': ['limpieza'], 'Trego Group': ['eventos', 'mantenimiento', 'jardineria']}
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i, num=' · '.join(svc_n[k] for k in comp_svc.get(c['name'], [])).upper() or None) for i, c in enumerate(COMPANIES))
