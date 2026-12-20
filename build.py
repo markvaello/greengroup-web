@@ -197,7 +197,7 @@ def home():
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {ticker()}
-{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
+{statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
 <svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 4c10 40 30 70 60 58 22-9 6-38-10-24-14 12 4 40 52 40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M104 70l8 8-10 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
