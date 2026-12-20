@@ -166,6 +166,19 @@ def other_services(cur):
 
 # ---------------------------------------------------------------- inicio
 SHORT = {'sector-museos': 'Museos'}
+# Inicio · «Servicios para cada necesidad»: una tarjeta por servicio principal
+SVC_CARDS = [
+    ('Seguridad y vigilancia', 'Vigilantes de seguridad habilitados de Green Seguridad, de día y de noche.', 'seguridad', ('gs-tres', 'center 30%')),
+    ('Aerovigilancia', 'Vigilancia con drones para grandes superficies, polígonos y plantas.', 'seguridad', ('hero-20', 'center 40%')),
+    ('Videovigilancia', 'Cámaras y supervisión remota de sus instalaciones, conectadas con nuestro equipo.', 'seguridad', ('gs-ig-noche', 'center 40%')),
+    ('Housekeeping', 'Limpieza de habitaciones y zonas de hotel con los estándares que piden sus huéspedes.', 'limpieza', ('hero-13', 'center 40%')),
+    ('Limpieza y desinfección', 'Espacios de trabajo, zonas comunes y superficies de contacto limpios y seguros.', 'limpieza', ('gg-limpieza', 'center 30%')),
+    ('Limpieza industrial', 'Naves, plantas de producción, maquinaria e instalaciones solares.', 'limpieza', ('hero-09', 'center 40%')),
+    ('Ingeniería y mantenimiento', 'Mantenimiento de instalaciones, climatización y personal de montaje.', 'mantenimiento', ('hero-14', 'center 30%')),
+    ('Auxiliares de servicio', 'Control de accesos, información y apoyo en edificios, recintos y eventos.', 'auxiliares', ('gg-estadio', 'center 40%')),
+    ('Conserjería', 'Conserjes y porteros para comunidades, oficinas y edificios corporativos.', 'auxiliares', ('gg-conserje-1', 'center 18%')),
+    ('Jardinería', 'Cuidado de jardines y zonas verdes durante todo el año.', 'jardineria', ('hero-03', 'center 40%')),
+]
 TICKER = [n for n, _, _ in SECTORS]
 
 def ticker():
@@ -195,10 +208,10 @@ def home():
     svc_n = dict(NAV_SVC)
     comp_svc = {'Green Group': ['auxiliares'], 'Green Seguridad': ['seguridad'], 'City Serveis': ['limpieza'], 'Trego Group': ['eventos', 'mantenimiento', 'jardineria']}
     comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i, num=' · '.join(svc_n[k] for k in comp_svc.get(c['name'], [])).upper() or None) for i, c in enumerate(COMPANIES))
-    svc = ''.join(card(s['photo'], svc_n.get(s['id'], s['name']), s['card'], f'#/{s["id"]}', i=i, items=[x[0] for x in s.get('subs', [])]) for i, s in enumerate(SERVICES))
+    svc = ''.join(card(ph, t, tx, f'#/{r}', i=i) for i, (t, tx, r, ph) in enumerate(SVC_CARDS))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
-    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, SHORT.get(r, n))}<span class="sector-sh"></span><b>{SHORT.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
+    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{n}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
@@ -216,7 +229,7 @@ def home():
 <p>Nuestra <b>sede principal está en Barcelona</b>. Desde aquí damos servicio en las cuatro provincias de Cataluña, con equipos que conocen cada zona.</p>
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div></section>
-<section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios <u>para cada</u> <br/>necesidad.</h2>
+<section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios para <u>cada necesidad</u>.</h2>
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
