@@ -1885,7 +1885,11 @@ body.sv-open{overflow:hidden}
     st.i = k;
     var item = st.track.children[0];
     var gap = parseFloat(getComputedStyle(st.track).columnGap) || 0;
-    var step = item ? item.getBoundingClientRect().width + gap : 0;
+    /* medida en px de la propia página (no cambia aunque la web esté escalada) */
+    var step = 0;
+    if (item) { var cs = getComputedStyle(item), w = parseFloat(cs.width) || item.offsetWidth;
+      if (cs.boxSizing !== 'border-box') w += parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+      step = w + gap; }
     var maxShift = Math.max(0, st.track.scrollWidth - st.c.clientWidth);
     st.track.style.transform = 'translateX(' + (-Math.min(k * step, maxShift)) + 'px)';
     [].forEach.call(st.dots.children, function(d, j){ d.classList.toggle('on', j === k); });
