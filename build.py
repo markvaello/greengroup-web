@@ -220,7 +220,7 @@ def home():
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
-<svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><circle cx="12" cy="6" r="4" fill="currentColor"/><path class="fig-curl-p" d="M12 12C8 50 42 80 100 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M98 64l15 7-14 8z" fill="var(--green)"/></svg>
+<svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="figCurlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--green)"/></linearGradient></defs><path class="fig-curl-p" pathLength="1" d="M16 8C2 34 14 66 46 70C68 73 86 62 104 50" fill="none" stroke="url(#figCurlG)" stroke-width="4" stroke-linecap="round"/><path class="fig-curl-h" pathLength="1" d="M90 46L106 49L100 64" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="fig-row">
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="150">+150</p><p class="fig-u">profesionales</p><small>En toda Cataluña</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>

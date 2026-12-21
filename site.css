@@ -169,6 +169,10 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .figures{background:var(--ink);color:#fff;padding:84px 0 96px;position:relative}
 .figures h2{color:#fff;font-size:44px;margin-bottom:56px}
 .figures h2 u{background:linear-gradient(transparent 86%,var(--green) 86%,var(--green) 96%,transparent 96%)}
+.fig-curl-p,.fig-curl-h{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) .3s}
+.fig-curl-h{transition-delay:1.2s;transition-duration:.35s}
+.reveal.in .fig-curl-p,.reveal.in .fig-curl-h{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.fig-curl-p,.fig-curl-h{stroke-dashoffset:0;transition:none}}
 .fig-curl{position:absolute;left:max(24px,calc((100% - 1180px)/2 - 10px));top:190px;width:120px;color:var(--gold)}
 .fig-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-left:120px}
 .fig{text-align:center}
