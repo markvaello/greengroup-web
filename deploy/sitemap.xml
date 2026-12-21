@@ -1,114 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://greengroup-demo.netlify.app/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority>
+<url><loc>https://greengroup-demo.netlify.app/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/servicios/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority>
+<url><loc>https://greengroup-demo.netlify.app/servicios/</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/servicios/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/servicios/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/controladores-de-acceso/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/controladores-de-acceso/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/controladores-de-acceso/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/controladores-de-acceso/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/auxiliares-de-servicio/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/auxiliares-de-servicio/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/auxiliares-de-servicio/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/auxiliares-de-servicio/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/porteria-y-conserjeria/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/porteria-y-conserjeria/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/porteria-y-conserjeria/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/porteria-y-conserjeria/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/parking/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/parking/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/parking/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/parking/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/limpieza/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/limpieza/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/limpieza/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/limpieza/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/vigilantes-de-seguridad/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/vigilantes-de-seguridad/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/vigilantes-de-seguridad/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/vigilantes-de-seguridad/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/servicios/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/servicios/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/servicios/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/servicios/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-para-eventos/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-para-eventos/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-para-eventos/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-para-eventos/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-para-empresas/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-para-empresas/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-para-empresas/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-para-empresas/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-para-comunidades/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-para-comunidades/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-para-comunidades/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-para-comunidades/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-para-hoteles-y-establecimientos/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-para-hoteles-y-establecimientos/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-para-hoteles-y-establecimientos/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-para-hoteles-y-establecimientos/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/contacto-seguridad-privada/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/contacto-seguridad-privada/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/contacto-seguridad-privada/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/contacto-seguridad-privada/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/sobre-nosotros/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/sobre-nosotros/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/sobre-nosotros/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/sobre-nosotros/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/contacto/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/contacto/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/contacto/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/contacto/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/aviso-legal/</loc><lastmod>2026-12-15</lastmod><priority>0.2</priority>
+<url><loc>https://greengroup-demo.netlify.app/aviso-legal/</loc><lastmod>2026-12-21</lastmod><priority>0.2</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/aviso-legal/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/aviso-legal/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/blog/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/blog/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/blog/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/blog/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/blog/cenas-de-empresa-y-fin-de-ano-control-de-acceso/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/blog/reyes-y-rebajas-accesos-colas-aforo/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/blog/reyes-y-rebajas-accesos-colas-aforo/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/blog/reyes-y-rebajas-accesos-colas-aforo/"/>
+</url>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/rebajas-de-enero-prevenir-hurtos/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/rebajas-de-enero-prevenir-hurtos/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/rebajas-de-enero-prevenir-hurtos/"/>
+</url>
+<url><loc>https://greengroup-demo.netlify.app/blog/cenas-de-empresa-y-fin-de-ano-control-de-acceso/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/blog/cenas-de-empresa-y-fin-de-ano-control-de-acceso/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/blog/cenas-de-empresa-y-fin-de-ano-control-de-acceso/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/vacaciones-de-navidad-instalaciones-vacias/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/vacaciones-de-navidad-instalaciones-vacias/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/vacaciones-de-navidad-instalaciones-vacias/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/vacaciones-de-navidad-instalaciones-vacias/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/blog/falta-de-controladores-de-acceso/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/blog/falta-de-controladores-de-acceso/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/blog/falta-de-controladores-de-acceso/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/blog/falta-de-controladores-de-acceso/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/blog/convenio-servicios-auxiliares-2026/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/blog/convenio-servicios-auxiliares-2026/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/blog/convenio-servicios-auxiliares-2026/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/blog/convenio-servicios-auxiliares-2026/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/blog/habilitacion-control-de-acceso-cataluna-2026/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/blog/habilitacion-control-de-acceso-cataluna-2026/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/blog/habilitacion-control-de-acceso-cataluna-2026/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/blog/habilitacion-control-de-acceso-cataluna-2026/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/vigilantes-de-seguridad-en-navidad/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/vigilantes-de-seguridad-en-navidad/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/vigilantes-de-seguridad-en-navidad/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/vigilantes-de-seguridad-en-navidad/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/reglamento-de-seguridad-privada-pendiente/"/>
 </url>
-<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/convenio-seguridad-privada-2026-2030/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+<url><loc>https://greengroup-demo.netlify.app/seguridad-privada/blog/convenio-seguridad-privada-2026-2030/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/convenio-seguridad-privada-2026-2030/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://greengroup-demo.netlify.app/seguridad-privada/blog/convenio-seguridad-privada-2026-2030/"/>
 </url>
