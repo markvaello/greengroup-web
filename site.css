@@ -173,7 +173,7 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .fig-curl-h{transition-delay:1.2s;transition-duration:.35s}
 .reveal.in .fig-curl-p,.reveal.in .fig-curl-h{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.fig-curl-p,.fig-curl-h{stroke-dashoffset:0;transition:none}}
-.fig-curl{position:absolute;left:max(24px,calc((100% - 1180px)/2 - 10px));top:208px;width:120px;color:var(--gold)}
+.fig-curl{position:absolute;left:max(24px,calc((100% - 1180px)/2 - 10px));top:186px;width:120px;color:var(--gold)}
 .fig-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-left:120px}
 .fig{text-align:center}
 .fig-k{font-size:34px;font-weight:500}
