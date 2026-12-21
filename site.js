@@ -39,6 +39,7 @@
   function closeDd(){ document.querySelectorAll('.dd.open').forEach(function(d){ d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); }
   document.querySelectorAll('.dd-btn').forEach(function(b){
     b.addEventListener('click', function(e){
+      if (b.tagName === 'A') { closeDd(); return; }
       e.stopPropagation();
       var d = b.parentNode, open = !d.classList.contains('open');
       closeDd(); if (open) { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
@@ -223,10 +224,9 @@
 })();
 
 /* ---------- carrusel de Inicio en la cabecera de Contacto ---------- */
-(function(){
-  var box = document.querySelector('#view-contacto .phead-slides');
-  if (!box) return;
+document.querySelectorAll('main.view .phead-slides').forEach(function(box){
   var imgs = box.querySelectorAll('img'), i = 0;
+  if (!imgs.length) return;
   imgs[0].classList.add('on');
   setInterval(function(){
     if (box.closest('main.view').hidden) return;
@@ -235,7 +235,7 @@
     cur.classList.remove('on'); cur.classList.add('off');
     imgs[i].classList.add('on');
   }, 5000);
-})();
+});
 
 /* ---------- panel de servicios específicos (tarjetas de Inicio) ---------- */
 (function(){

@@ -63,12 +63,12 @@ NAV_SVC = [('seguridad', 'Seguridad y vigilancia'), ('limpieza', 'Limpieza'), ('
 def header():
     svc = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}</a></li>' for r, n in NAV_SVC)
     sec = ''.join(f'<li><a href="#/{r}" data-route="{r}">{n}</a></li>' for n, _, r in SECTORS)
-    msvc = ''.join(f'<li><a href="#/{r}">{n}</a></li>' for r, n in NAV_SVC)
+    msvc = '<li><a href="#/servicios">Todos los servicios</a></li>' + ''.join(f'<li><a href="#/{r}">{n}</a></li>' for r, n in NAV_SVC)
     return f'''<header class="site-header" id="top">
 <div class="hd-in">
 <a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
 <nav class="hd-nav" aria-label="Principal">
-<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SERVICIOS {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">NUESTROS SERVICIOS</p><ul class="dd-cols">{svc}</ul></div></div>
+<div class="dd"><a class="dd-btn" href="#/servicios" data-route="servicios">SERVICIOS {CARET}</a><div class="dd-panel"><p class="dd-eyebrow">NUESTROS SERVICIOS</p><ul class="dd-cols">{svc}</ul></div></div>
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">DÓNDE PRESTAMOS NUESTROS SERVICIOS</p><ul class="dd-cols">{sec}</ul></div></div>
 <a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a>
 </nav>
@@ -106,7 +106,7 @@ FORM_SVC = [
     ('seguridad', 'Seguridad y vigilancia', ['Vigilancia de instalaciones', 'Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control', 'Seguridad para eventos', 'Recintos deportivos']),
     ('limpieza', 'Limpieza e higiene industrial', ['Housekeeping', 'Limpieza industrial', 'Higiene y control', 'Bioseguridad', 'Limpieza y desinfección', 'Limpieza de fin de obra', 'Limpieza convencional', 'Limpiezas puntuales']),
     ('eventos', 'Servicios integrales', ['Mantenimiento de instalaciones', 'Instalaciones técnicas', 'Climatización', 'Servicios energéticos', 'Edificios', 'Personal de montaje y desmontaje']),
-    ('auxiliares', 'Servicios auxiliares', ['Conserjería', 'Portería', 'Aparcamientos', 'Controladores de acceso', 'Auxiliares de servicio', 'Recepción y atención al público']),
+    ('auxiliares', 'Servicios auxiliares', ['Conserjería', 'Portería', 'Aparcamientos', 'Controladores de accesos', 'Socorristas', 'Auxiliares de servicio', 'Recepción y atención al público']),
     ('mantenimiento', 'Ingeniería y mantenimiento', ['Mantenimiento de edificios', 'Mantenimiento preventivo', 'Electricidad', 'Fontanería', 'Pintura', 'Pequeñas reparaciones']),
     ('jardineria', 'Jardinería', ['Mantenimiento de jardines', 'Poda y desbroce', 'Sistemas de riego', 'Zonas verdes', 'Plantación y reposición', 'Limpieza de zonas exteriores']),
 ]
@@ -285,6 +285,32 @@ def sector_page(s):
 </main>'''
 
 # ---------------------------------------------------------------- otras páginas
+
+# ---------------------------------------------------------------- página general de servicios
+SVC_OVERVIEW = [
+    ('seguridad', 'Seguridad y vigilancia', 'Vigilantes de seguridad habilitados de Green Seguridad, videovigilancia y aerovigilancia, de día y de noche.', ('gs-tres', 'center 30%')),
+    ('limpieza', 'Limpieza', 'Limpieza de oficinas, naves e industria, housekeeping para hoteles y limpieza y desinfección con City Serveis.', ('gg-limpieza', 'center 35%')),
+    ('eventos', 'Servicios integrales', 'Trego Group: instalaciones técnicas, climatización, servicios energéticos y personal de montaje y desmontaje.', ('hero-08', 'center 45%')),
+    ('auxiliares', 'Servicios auxiliares', 'Controladores de accesos, conserjería, recepción, socorristas y gestión de parking con GreenGroup.', ('gg-portada', 'center 50%')),
+    ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de edificios: electricidad, fontanería, pintura y reparaciones.', ('hero-14', 'center 40%')),
+    ('jardineria', 'Jardinería', 'Mantenimiento de jardines y zonas verdes, poda, desbroce y sistemas de riego.', ('hero-03', 'center 45%')),
+]
+CLIENT_SLOTS = 10
+
+def servicios():
+    tiles = ''.join(f'''<a class="svx" href="#/{r}">{img(ph, n)}<span class="svx-sh"></span><span class="svx-tx"><b>{n}</b><span class="svx-d">{d}</span><span class="svx-go">Ver servicio {ARROW}</span></span></a>''' for r, n, d, ph in SVC_OVERVIEW)
+    slot = ''.join('<li class="cl-slot"><span>Logo de cliente</span></li>' for _ in range(CLIENT_SLOTS))
+    return f'''<main class="view" id="view-servicios" data-title="Servicios · Grupo Green" hidden>
+{page_head('Nuestros servicios', 'Seguridad, limpieza, servicios integrales, auxiliares, mantenimiento y jardinería, con un solo interlocutor.', None, [('Inicio', '#/'), ('Servicios', None)], slides=True)}
+<section class="svo-intro reveal"><div class="wrap svo-grid"><div class="svo-tx"><p class="eyebrow">Grupo Green</p><h2 class="h-big">Todo lo que su empresa necesita, <u>en un solo grupo</u></h2>
+<p>En Grupo Green reunimos cuatro empresas especializadas para que usted tenga <b>todos sus servicios con un único contrato y un responsable</b> que conoce su edificio. Trabajamos en <b>toda Cataluña</b> y seguimos creciendo: estamos en plena expansión para llegar a nuevas zonas y nuevos clientes.</p></div>
+<div class="svo-stats"><div><b data-count="6">+6</b><span>servicios especializados</span></div><div><b data-count="200">+200</b><span>clientes confían en nosotros</span></div><div><b data-count="150">+150</b><span>profesionales en plantilla</span></div><div><b class="svo-cat">4</b><span>provincias: toda Cataluña, y en expansión</span></div></div></div></section>
+<section class="svo-list reveal"><div class="wrap"><h2 class="h-big">Servicios que ofrecemos <u>a las empresas</u></h2><div class="svx-grid">{tiles}</div></div></section>
+<section class="svo-clients reveal"><div class="wrap"><h2 class="h-big">Más de <u>200 clientes</u> en toda Cataluña</h2><p class="svo-cl-sub">Empresas, hoteles, comunidades y administraciones que confían en Grupo Green.</p></div>
+<div class="cl-mq"><div class="cl-track"><ul class="cl-list">{slot}</ul><ul class="cl-list" aria-hidden="true">{slot}</ul></div></div></section>
+</main>
+'''
+
 def grupo():
     # Página Nosotros: rediseñada desde la propia web (valores y formulario de empleo)
     return open(os.path.join(ROOT, 'view-grupo.html'), encoding='utf-8').read()
@@ -345,7 +371,7 @@ def footer():
 def build():
     css = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read()
     js = open(os.path.join(ROOT, 'site.js'), encoding='utf-8').read()
-    views = home() + ''.join(service(s) for s in SERVICES) + ''.join(sector_page(s) for s in SECTORS_FULL) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + contacto() + legal()
+    views = home() + servicios() + ''.join(service(s) for s in SERVICES) + ''.join(sector_page(s) for s in SECTORS_FULL) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + contacto() + legal()
     page = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento</title>
