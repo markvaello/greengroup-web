@@ -220,7 +220,7 @@ def home():
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
-<svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 4c10 40 30 70 60 58 22-9 6-38-10-24-14 12 4 40 52 40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M104 70l8 8-10 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+<svg class="fig-curl" viewBox="0 0 120 90" aria-hidden="true"><circle cx="12" cy="6" r="4" fill="currentColor"/><path class="fig-curl-p" d="M12 12C8 50 42 80 100 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M98 64l15 7-14 8z" fill="var(--green)"/></svg>
 <div class="fig-row">
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="100">+100</p><p class="fig-u">profesionales</p><small>En toda Cataluña</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>

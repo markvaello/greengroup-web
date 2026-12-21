@@ -649,15 +649,16 @@ main.view[hidden]{display:none}
 
 /* franja de sectores (sustituye a la tira en movimiento) */
 .sect-band{background:var(--ink);color:#fff;border-top:3px solid var(--green);padding:14px 0}
-.sect-band-in{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.sect-band-in{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
 .sect-band-h{font-size:19px;font-weight:500;line-height:1.2;color:#fff;white-space:nowrap}
 .sect-band-h b{color:var(--green-l);font-weight:600}
-.sect-band-mq{overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sect-band-mq{overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.sect-band .wrap{width:calc(100% - 48px);max-width:none}
 .sect-band-track{display:flex;width:max-content;animation:ticker 40s linear infinite}
 .sect-band-mq:hover .sect-band-track,.sect-band-mq:focus-within .sect-band-track{animation-play-state:paused}
-.sect-band-list{list-style:none;margin:0;padding:0 14px 0 0;display:flex;gap:14px;flex:none}
+.sect-band-list{list-style:none;margin:0;padding:0 10px 0 0;display:flex;gap:10px;flex:none}
 .sect-band-list li{flex:none}
-.sect-band-list a{display:flex;align-items:center;gap:14px;height:100%;min-height:44px;padding:0 20px;white-space:nowrap;border:1px solid rgba(255,255,255,.16);background:var(--ink2);font-size:15px;font-weight:600;line-height:1.25;color:#fff;transition:background .25s,border-color .25s}
+.sect-band-list a{display:flex;align-items:center;gap:14px;height:100%;min-height:44px;padding:0 15px;white-space:nowrap;border:1px solid rgba(255,255,255,.16);background:var(--ink2);font-size:15px;font-weight:600;line-height:1.25;color:#fff;transition:background .25s,border-color .25s}
 .sect-band-list a:hover{border-color:var(--green)}
 .sect-band-list a span{flex:none;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--green)}
 .sect-band-list a svg{display:none}
