@@ -892,3 +892,7 @@ a.dd-btn{text-decoration:none}
   .svx-d,.svx-go{max-height:120px;opacity:1}
   .cl-slot{width:150px;height:86px}
 }
+/* inicio: sectores tras la frase y las 4 empresas tras «talento» */
+.statement + .sectors{padding-top:40px}
+.join + .banners{padding-top:70px;padding-bottom:20px}
+@media (max-width:900px){.statement + .sectors{padding-top:24px}.join + .banners{padding-top:40px}}

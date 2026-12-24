@@ -218,7 +218,9 @@ def home():
 <section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
-<section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
+<section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
+<p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
+<div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
 <svg class="fig-curl" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="figCurlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--green)"/></linearGradient></defs><path class="fig-curl-p" pathLength="1" d="M24 3C12 28 10 56 22 76C34 95 56 102 80 101C90 101 98 100 106 99" fill="none" stroke="url(#figCurlG)" stroke-width="4" stroke-linecap="round"/><path class="fig-curl-h" pathLength="1" d="M94 89L108 99L94 109" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="fig-row">
@@ -238,9 +240,7 @@ def home():
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn-ghost" href="#/empleo">ACCEDA A SU NUEVA OPORTUNIDAD LABORAL</a></div></section>
-<section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
-<p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
-<div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
+<section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
 </main>'''
 
