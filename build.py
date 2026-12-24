@@ -279,7 +279,7 @@ def sector_page(s):
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
 <section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Soluciones integrales para {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
-<div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(TEAM[SECTORS_FULL.index(s) % len(TEAM)], '')}<span class="why-bar"></span></div></div></section>
+<div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img((TEAM[0] if s['id'] == 'sector-logistica' else TEAM[[x for x in SECTORS_FULL if x['id'] != 'sector-logistica'].index(s) % len(TEAM)]), '')}<span class="why-bar"></span></div></div></section>
 {contact_form()}
 <section class="others reveal"><div class="wrap"><p class="eyebrow">Otros sectores</p><div class="others-row">{others}</div></div></section>
 </main>'''
