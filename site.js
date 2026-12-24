@@ -148,6 +148,8 @@
     function addPic(el){ var s = el && el.getAttribute('src'); if (!s || seen[s]) return; seen[s] = 1; pool.push({src:s, pos:el.style.objectPosition || 'center 40%'}); }
     addPic(pic);
     if (view) view.querySelectorAll('.phead-bg, .split-img img, .tile img, .sec-svc img, .banner-img img').forEach(addPic);
+    var p4 = img && img.getAttribute('data-p4');
+    if (p4) { p4 = p4.split('|'); pool = pool.filter(function(p){ return p.src !== p4[0]; }); pool.splice(3, 0, {src:p4[0], pos:p4[1]}); }
     function setPic(k){
       if (!img || !pool.length) return;
       if (!pic) { pic = document.createElement('img'); pic.alt = ''; pic.decoding = 'async'; var ph = img.querySelector('.ph-empty'); if (ph) ph.remove(); img.insertBefore(pic, img.querySelector('.why-bar')); }

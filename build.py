@@ -247,6 +247,9 @@ def home():
 # ---------------------------------------------------------------- páginas de servicio
 def service(s):
     tiles = ''.join(f'''<div class="tile{'' if ph else ' tile-empty'}">{img(ph, t)}<span class="tile-sh"></span><b>{t}</b></div>''' for t, ph in s['subs'])
+    # why: foto del punto 01; why4: foto fija del punto 04
+    w4 = s.get('why4')
+    why4 = f' data-p4="assets/{w4[0]}.webp|{w4[1]}"' if w4 else ''
     why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["title"]} · Grupo Green" hidden>
@@ -256,7 +259,7 @@ def service(s):
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['title'])}</div></div></section>
 <section class="subs reveal"><div class="wrap"><h2 class="h-mid">{SUBS_TITLE.get(s["id"], "Nuestros servicios de " + s["name"].lower())}</h2><div class="tiles">{tiles}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
-<div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['photo'] or ('gs-dos', 'center 25%'), '')}<span class="why-bar"></span></div></div></section>
+<div class="why-img"{why4}><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s.get('why') or s['photo'] or ('gs-dos', 'center 25%'), '')}<span class="why-bar"></span></div></div></section>
 {contact_form(s['id'])}
 {other_services(s['id'])}
 </main>'''
