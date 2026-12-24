@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Genera dist/index.html (ordenador y móvil, adaptable) y dist/movil.html (vista previa de móvil)
+"""Genera dist/adaptable.html (web real, ordenador y móvil), dist/index.html (vista previa de ordenador) y dist/movil.html (vista previa de móvil)
 de la web de Grupo Green. Estructura inspirada en la organización de la web de Grupo Eulen,
 con contenido, fotos y marca de Grupo Green."""
 import json, os, re, shutil, html
@@ -390,15 +390,17 @@ def build():
     os.makedirs(DIST, exist_ok=True)
     if os.path.exists(os.path.join(DIST, 'assets')): shutil.rmtree(os.path.join(DIST, 'assets'))
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
-    # ordenador: mismo formato que a pantalla completa aunque la ventana sea más pequeña
-    # (las reglas de móvil solo se aplican en pantallas táctiles; en ordenador la página se escala)
-    desk = page.replace('@media (max-width:820px)', '@media (max-width:820px) and (pointer:coarse)')
-    desk = desk.replace('@media (max-width:1100px)', '@media (max-width:1100px) and (pointer:coarse)')
-    desk = desk.replace('@media (min-width:821px)', '@media (min-width:821px), (pointer:fine)')
+    # web adaptable normal (la que hay que publicar en el dominio: cambia sola entre ordenador y móvil)
+    open(os.path.join(DIST, 'adaptable.html'), 'w', encoding='utf-8').write(page)
+    # vista previa de ordenador: siempre el diseño de ordenador, también al abrirla desde un móvil
+    # (la página entera se escala al ancho de la pantalla)
+    desk = page
+    for q in ('820', '900', '1100'): desk = desk.replace(f'@media (max-width:{q}px)', '@media not all')
+    desk = desk.replace('@media (min-width:821px)', '@media all')
+    desk = desk.replace('</style>', 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html.tactil .hero{height:820px}</style>', 1)
     fit = ("<script>(function(){var d=document.documentElement;function f(){"
-           "if(matchMedia('(pointer:coarse)').matches){d.style.zoom='';return}"
-           "var ref=Math.max(1280,screen.width||1440),w=window.innerWidth;"
-           "d.style.zoom=w<ref?String(w/ref):'';}"
+           "var t=matchMedia('(pointer:coarse)').matches,ref=t?1440:Math.max(1280,screen.width||1440),w=window.innerWidth;"
+           "d.classList.toggle('tactil',t);d.style.zoom=w<ref?String(w/ref):'';}"
            "f();addEventListener('resize',f);})();</script>")
     desk = desk.replace('</head>', fit + '</head>', 1)
     open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8').write(desk)
