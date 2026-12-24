@@ -236,11 +236,11 @@ def home():
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
+<section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><h2>En constante búsqueda de talento</h2>
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn-ghost" href="#/empleo">ACCEDA A SU NUEVA OPORTUNIDAD LABORAL</a></div></section>
-<section class="banners reveal"><div class="wrap"><div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
 <section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
 </main>'''
 
