@@ -105,7 +105,7 @@ def news_card(p):
 FORM_SVC = [
     ('seguridad', 'Seguridad y vigilancia', ['Vigilancia de instalaciones', 'Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control', 'Seguridad para eventos', 'Recintos deportivos']),
     ('limpieza', 'Limpieza e higiene industrial', ['Housekeeping', 'Limpieza industrial', 'Higiene y control', 'Bioseguridad', 'Limpieza y desinfección', 'Limpieza de fin de obra', 'Limpieza convencional', 'Limpiezas puntuales']),
-    ('eventos', 'Servicios integrales', ['Mantenimiento de instalaciones', 'Instalaciones técnicas', 'Climatización', 'Servicios energéticos', 'Edificios', 'Personal de montaje y desmontaje']),
+    ('eventos', 'Servicios integrales', ['Mantenimiento de instalaciones', 'Instalaciones técnicas', 'Climatización', 'Servicios energéticos', 'Edificios', 'Operarios de logística']),
     ('auxiliares', 'Servicios auxiliares', ['Conserjería', 'Portería', 'Aparcamientos', 'Controladores de accesos', 'Socorristas', 'Auxiliares de servicio', 'Recepción y atención al público']),
     ('mantenimiento', 'Ingeniería y mantenimiento', ['Mantenimiento de edificios', 'Mantenimiento preventivo', 'Electricidad', 'Fontanería', 'Pintura', 'Pequeñas reparaciones']),
     ('jardineria', 'Jardinería', ['Mantenimiento de jardines', 'Poda y desbroce', 'Sistemas de riego', 'Zonas verdes', 'Plantación y reposición', 'Limpieza de zonas exteriores']),
@@ -290,9 +290,9 @@ def sector_page(s):
 SVC_OVERVIEW = [
     ('seguridad', 'Seguridad y vigilancia', 'Vigilantes de seguridad habilitados de Green Seguridad, videovigilancia y aerovigilancia, de día y de noche.', ('gs-tres', 'center 30%')),
     ('limpieza', 'Limpieza', 'Limpieza de oficinas, naves e industria, housekeeping para hoteles y limpieza y desinfección con City Serveis.', ('gg-limpieza', 'center 35%')),
-    ('eventos', 'Servicios integrales', 'Trego Group: instalaciones técnicas, climatización, servicios energéticos y personal de montaje y desmontaje.', ('hero-08', 'center 45%')),
+    ('eventos', 'Servicios integrales', 'Trego Group: instalaciones técnicas, climatización, servicios energéticos y operarios de logística.', ('sec-logistica', '60% 60%')),
     ('auxiliares', 'Servicios auxiliares', 'Controladores de accesos, conserjería, recepción, socorristas y gestión de parking con GreenGroup.', ('gg-portada', 'center 50%')),
-    ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de edificios: electricidad, fontanería, pintura y reparaciones.', ('hero-14', 'center 40%')),
+    ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de edificios: electricidad, fontanería, pintura y reparaciones.', ('hero-08', 'center 45%')),
     ('jardineria', 'Jardinería', 'Mantenimiento de jardines y zonas verdes, poda, desbroce y sistemas de riego.', ('hero-03', 'center 45%')),
 ]
 CLIENT_SLOTS = 10
