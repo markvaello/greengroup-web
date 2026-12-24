@@ -893,14 +893,15 @@ a.dd-btn{text-decoration:none}
   .cl-slot{width:150px;height:86px}
 }
 /* inicio: sectores tras la frase */
-.statement + .sectors{padding-top:40px}
+.statement:has(+ .sectors){padding-bottom:0}
+.statement + .sectors{padding-top:30px}
 /* inicio: mapa y 4 empresas en un solo bloque (mismas columnas y márgenes) */
 .zonas-emp{padding:10px 0 80px}
 .zonas-emp .zonas-grid{grid-template-columns:1fr 1fr;gap:0;border:1px solid #e3e6e4;border-bottom:0}
 .zonas-emp .zonas-tx{padding:56px 48px}
 .zonas-emp .zonas-map{padding:40px 36px}
 @media (max-width:900px){
-  .statement + .sectors{padding-top:24px}
+  .statement + .sectors{padding-top:20px}
   .zonas-emp{padding:0 0 50px}
   .zonas-emp .zonas-grid{grid-template-columns:1fr}
   .zonas-emp .zonas-tx{padding:32px 22px 8px}
