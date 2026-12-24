@@ -262,8 +262,8 @@ def service(s):
 </main>'''
 
 SVC_NAME = {'seguridad': 'Seguridad y vigilancia', 'mantenimiento': 'Ingeniería y mantenimiento'}
-SVC_IMG = {'seguridad': ('sec-tornos', 'center 45%'), 'auxiliares': ('gg-conserje-2', 'center 40%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
-TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 40%')]
+SVC_IMG = {'seguridad': ('sec-tornos', 'center 45%'), 'auxiliares': ('gg-conserje-2', 'center 85%'), 'limpieza': ('gg-limpieza', 'center 40%'), 'mantenimiento': ('hero-14', 'center 40%'), 'jardineria': ('hero-15', 'center 40%'), 'eventos': ('gg-estadio', '70% 45%')}
+TEAM = [('gs-tres', 'center 30%'), ('gg-malalts', 'center 60%'), ('gs-dos', 'center 25%'), ('gg-azul', 'center 40%'), ('gg-conserje-2', 'center 85%')]
 
 SPLIT_TITLE = {'sector-industria': 'Servicios industriales'}
 

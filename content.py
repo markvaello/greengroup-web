@@ -140,7 +140,7 @@ SECTORS_FULL = [
         ('auxiliares', 'Recepción y conserjería', 'Atención al huésped, control de accesos y apoyo en eventos.'),
         ('seguridad', 'Seguridad privada', 'Vigilantes de Green Seguridad para hotel, congresos y eventos de empresa.'),
         ('mantenimiento', 'Mantenimiento', 'Climatización, fontanería, electricidad y revisiones periódicas.')]),
- dict(id='sector-comunidades', name='Comunidades', photo=('gg-conserje-2', 'center 45%'), side=('hero-12', 'center 40%'),
+ dict(id='sector-comunidades', name='Comunidades', photo=('gg-conserje-2', 'center 59%'), side=('hero-12', 'center 40%'),
   lede='Conserjería, limpieza y mantenimiento para comunidades de vecinos.',
   paras=['Una comunidad bien atendida es una comunidad tranquila: portería cuidada, escaleras limpias y averías resueltas a tiempo.',
          'En Grupo Green ponemos a su disposición conserjes y auxiliares, limpieza de zonas comunes y mantenimiento, con un responsable que atiende a la junta y a los vecinos.'],
